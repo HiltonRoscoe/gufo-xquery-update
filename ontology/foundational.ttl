@@ -24,7 +24,6 @@
 
         False owner axioms, named before any domain axiom:
         xquery31:XQuery31Language skos:definition states that the language is the XQuery 3.1 recommendation and that it embeds XPath 3.1.
-        xquery31:QueryBody skos:definition states that its value is one sequence.
         xquery31:QueryRun skos:definition states that a run obtains one sequence, and xquery31:hasQueryResult rdfs:range xdm:Sequence.
         xquery31:XQueryStaticContext skos:definition states that the context has every component of an XPath 3.1 static context.
         xquery31:XQueryProcessor skos:definition states that the processor evaluates the XPath 3.1 expressions the query embeds.
@@ -32,6 +31,11 @@
         xquery31:FunctionDeclaration skos:definition states that the function item is the XDM class, and xquery31:declaresFunction rdfs:range xdm:FunctionItem.
         xml1:Element rdfs:subClassOf gufo:FunctionalComplex, and its definition states that it is a tagged logical node. This recommendation does not name XML 1.0 Fifth Edition, 26 November 2008. That class is not subclassed.
 
+        https://hiltonroscoe.com/ns/gufo/xqsem# models XQuery 1.0 and XPath 2.0 Formal Semantics (Second Edition), 14 December 2010.
+        Head 8afd14eb466cefe0a801612d18abfd0d7c594ec5 is rejected, so that ontology is not imported.
+        xqsem:QueryModule is a prolog plus one query body and is disjoint from a core expression, a library module, and a prolog. Those owner axioms hold of xqup:UpdateModule.
+        xqsem:FunctionDeclaration has a signature and a body and is disjoint from a core expression, an auxiliary function, and a variable declaration. Those owner axioms hold of xqup:UpdatingFunctionDeclaration.
+        xqsem:XQuery10Language is the 2010 language that embeds XPath 2.0.
         XDM Second Edition, 14 December 2010, is not the XDM 3.1 edition modeled at https://hiltonroscoe.com/ns/gufo/xdm#. That IRI is not imported.
         Functions and Operators Second Edition, 14 December 2010, has no ontology here. fn:put is defined by this recommendation.
         The requirements Note of 25 January 2011 and the requirements CR of 14 March 2008 are requirements, not the language.

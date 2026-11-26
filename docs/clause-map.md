@@ -19,13 +19,20 @@ The catalog `dependsOn` is gufo-xquery31 at `c99fe3e18f7c6c388a0f9e24cd2f2409383
 These owner axioms are false of an updating expression, an updating function, or this recommendation's static context. Each one is named again on the citation individual and on `markup:alignsWith`.
 
 - `xquery31:XQuery31Language` skos:definition: "The formal language defined by the XQuery 3.1 recommendation. It embeds XPath 3.1 and supplies the static context and the dynamic context."
-- `xquery31:QueryBody` skos:definition: "The expression that follows the prolog of a main module. Its value is one sequence."
 - `xquery31:QueryRun` skos:definition: "An event in which a processor executes one query against one dynamic context and obtains one sequence." And `xquery31:hasQueryResult` rdfs:range `xdm:Sequence`.
 - `xquery31:XQueryStaticContext` skos:definition: "The static context of an XQuery module. It has every component of an XPath 3.1 static context, and it also carries boundary space, construction, ordering, empty order, and copy-namespaces."
 - `xquery31:XQueryProcessor` skos:definition: "A processor that analyzes a query and runs it. It also analyzes and evaluates the XPath 3.1 expressions the query embeds."
 - `xquery31:FlworExpression` skos:definition: "An expression that builds a stream of tuples from for, let, and window clauses, then filters, counts, groups, and orders that stream, and returns one sequence."
 - `xquery31:FunctionDeclaration` skos:definition: "A prolog declaration that names a function, its parameters, and either a body expression or an external implementation. The function item is the XDM class." And `xquery31:declaresFunction` rdfs:range `xdm:FunctionItem`.
 - `xml1:Element` rdfs:subClassOf `gufo:FunctionalComplex`, skos:definition: "A node of the logical tree, delimited by a start-tag and an end-tag or by an empty-element tag, and classified by exactly one element type. Tags are not omitted." Modeled edition: XML 1.0 (Fifth Edition), 26 November 2008. This recommendation does not name that dated edition. The element that spells an update is aligned, not subclassed. `https://hiltonroscoe.com/ns/gufo/xml#` is not imported.
+
+`xqup:Expression` is not aligned with `xquery31:QueryBody`. A query body is the one expression after the prolog. `xqup:PendingUpdateList` is not aligned with `xdm:Sequence`.
+
+`https://hiltonroscoe.com/ns/gufo/xqsem#` models XQuery 1.0 and XPath 2.0 Formal Semantics (Second Edition), 14 December 2010, the edition this recommendation cites. Head `8afd14eb466cefe0a801612d18abfd0d7c594ec5` is rejected, so that ontology is not imported and no class here is a subclass of a class there.
+
+- `xqup:UpdateModule` `markup:alignsWith` `xqsem:QueryModule`. `xqsem:QueryModule` is a prolog plus one query body and is disjoint from a core expression, a library module, and a prolog. Those owner axioms hold.
+- `xqup:UpdatingFunctionDeclaration` `markup:alignsWith` `xqsem:FunctionDeclaration`. `xqsem:FunctionDeclaration` has a signature and a body and is disjoint from a core expression, an auxiliary function, and a variable declaration. Those owner axioms hold.
+- `xqup:UpdateFacilityLanguage` `markup:alignsWith` `xqsem:XQuery10Language`. The owner definition is that `xqsem:XQuery10Language` is the 2010 language that embeds XPath 2.0.
 
 ## Incorporated documents
 
@@ -37,7 +44,7 @@ These owner axioms are false of an updating expression, an updating function, or
 | XDM Second Edition, 14 December 2010 | Citation. `https://hiltonroscoe.com/ns/gufo/xdm#` models XDM 3.1, 21 March 2017 | `ontology/references.ttl`. Node, item, sequence, and atomic value are not redeclared |
 | Functions and Operators Second Edition, 14 December 2010 | Citation. No ontology of that edition. `fn:put` is defined in this recommendation | `ontology/language.ttl` (`xqup:PutCall`) |
 | XQueryX Second Edition, 14 December 2010 | Citation and alignment, not a second language | `ontology/alignment.ttl` |
-| Formal Semantics Second Edition, 14 December 2010 | Citation. Section 4 inference rules are recorded | `ontology/coverage.ttl` |
+| Formal Semantics Second Edition, 14 December 2010 | Citation, not an import. Head `8afd14eb466cefe0a801612d18abfd0d7c594ec5` is rejected. Three `markup:alignsWith` links, no subclass. Section 4 inference rules are recorded | `ontology/alignment.ttl`, `ontology/coverage.ttl` |
 | Requirements Note, 25 January 2011 | Citation. Not the language | `ontology/references.ttl` |
 | Requirements CR, 14 March 2008, https://www.w3.org/TR/2008/CR-xquery-update-10-requirements-20080314/ | Citation. Not the language. The recommendation's "latest version" link does not make this CR the incorporated edition | `ontology/references.ttl` |
 | Use Cases Note, 25 January 2011 | Non-normative citation | `ontology/references.ttl` |

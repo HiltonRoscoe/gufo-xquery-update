@@ -5,22 +5,26 @@
 @prefix dc: <http://purl.org/dc/elements/1.1/> .
 
 # Alignment only. markup:alignsWith is not redeclared and has no local twin.
-# No import of https://hiltonroscoe.com/ns/gufo/xquery#, xdm#, or xml#.
-# No subclass of those classes. Each axiom annotation names the false owner axiom.
+# No import of https://hiltonroscoe.com/ns/gufo/xquery#, xdm#, xml#, or xqsem#.
+# No subclass of those classes.
+# A comment names a false owner axiom, or it says the 2010 formal-semantics axioms hold.
+# https://hiltonroscoe.com/ns/gufo/xqsem# head 8afd14eb466cefe0a801612d18abfd0d7c594ec5 is rejected.
 
 <https://hiltonroscoe.com/ns/gufo/xqup#alignment> a owl:Ontology ;
     owl:imports <https://hiltonroscoe.com/ns/gufo/markup#> ;
     dc:title "gUFO-XQuery Update Facility 1.0 alignment"@en ;
     rdfs:comment """
-        Same-idea links under axioms that are false for this recommendation.
+        Same-idea links. https://hiltonroscoe.com/ns/gufo/xquery#, https://hiltonroscoe.com/ns/gufo/xdm#, https://hiltonroscoe.com/ns/gufo/xml#, and https://hiltonroscoe.com/ns/gufo/xqsem# are not imported. No subclass of those classes.
         xquery31:XQuery31Language skos:definition: The formal language defined by the XQuery 3.1 recommendation. It embeds XPath 3.1 and supplies the static context and the dynamic context.
-        xquery31:QueryBody skos:definition: The expression that follows the prolog of a main module. Its value is one sequence.
         xquery31:QueryRun skos:definition: An event in which a processor executes one query against one dynamic context and obtains one sequence. xquery31:hasQueryResult rdfs:range xdm:Sequence.
         xquery31:XQueryStaticContext skos:definition: The static context of an XQuery module. It has every component of an XPath 3.1 static context, and it also carries boundary space, construction, ordering, empty order, and copy-namespaces.
         xquery31:XQueryProcessor skos:definition: A processor that analyzes a query and runs it. It also analyzes and evaluates the XPath 3.1 expressions the query embeds.
         xquery31:FunctionDeclaration skos:definition: A prolog declaration that names a function, its parameters, and either a body expression or an external implementation. The function item is the XDM class. xquery31:declaresFunction rdfs:range xdm:FunctionItem.
         xml1:Element rdfs:subClassOf gufo:FunctionalComplex. skos:definition: A node of the logical tree, delimited by a start-tag and an end-tag or by an empty-element tag, and classified by exactly one element type. Tags are not omitted.
-        xdm:Sequence is the range of a 3.1 query result. A pending update list is not that sequence. XDM here is the Second Edition of 14 December 2010, not XDM 3.1.
+        xqsem:QueryModule is a prolog plus one query body and is disjoint from a core expression, a library module, and a prolog. Those owner axioms hold of xqup:UpdateModule.
+        xqsem:FunctionDeclaration has a signature and a body and is disjoint from a core expression, an auxiliary function, and a variable declaration. Those owner axioms hold of xqup:UpdatingFunctionDeclaration.
+        xqsem:XQuery10Language is the 2010 language that embeds XPath 2.0.
+        The formal-semantics head 8afd14eb466cefe0a801612d18abfd0d7c594ec5 is rejected.
     """@en .
 
 [ a owl:Axiom ;
@@ -30,11 +34,12 @@
     rdfs:comment "False axiom: xquery31:XQuery31Language skos:definition states that the language is the XQuery 3.1 recommendation and that it embeds XPath 3.1."
 ] .
 
+xqup:UpdateFacilityLanguage markup:alignsWith <https://hiltonroscoe.com/ns/gufo/xqsem#XQuery10Language> .
 [ a owl:Axiom ;
-    owl:annotatedSource xqup:Expression ;
+    owl:annotatedSource xqup:UpdateFacilityLanguage ;
     owl:annotatedProperty markup:alignsWith ;
-    owl:annotatedTarget <https://hiltonroscoe.com/ns/gufo/xquery#QueryBody> ;
-    rdfs:comment "False axiom: xquery31:QueryBody skos:definition states that its value is one sequence."
+    owl:annotatedTarget <https://hiltonroscoe.com/ns/gufo/xqsem#XQuery10Language> ;
+    rdfs:comment "xqsem:XQuery10Language is the 2010 language that embeds XPath 2.0."
 ] .
 
 [ a owl:Axiom ;
@@ -42,6 +47,14 @@
     owl:annotatedProperty markup:alignsWith ;
     owl:annotatedTarget <https://hiltonroscoe.com/ns/gufo/xquery#Query> ;
     rdfs:comment "False axiom: xquery31:QueryBody skos:definition states that the body of a main module has a value that is one sequence. An update module is the same idea of a main-module text under that false result."
+] .
+
+xqup:UpdateModule markup:alignsWith <https://hiltonroscoe.com/ns/gufo/xqsem#QueryModule> .
+[ a owl:Axiom ;
+    owl:annotatedSource xqup:UpdateModule ;
+    owl:annotatedProperty markup:alignsWith ;
+    owl:annotatedTarget <https://hiltonroscoe.com/ns/gufo/xqsem#QueryModule> ;
+    rdfs:comment "xqsem:QueryModule is a prolog plus one query body and is disjoint from a core expression, a library module, and a prolog. Those owner axioms hold of xqup:UpdateModule."
 ] .
 
 [ a owl:Axiom ;
@@ -72,11 +85,12 @@
     rdfs:comment "False axiom: xquery31:FunctionDeclaration skos:definition states that the function item is the XDM class, and xquery31:declaresFunction rdfs:range xdm:FunctionItem. An updating function returns a pending update list and must not declare a return type."
 ] .
 
+xqup:UpdatingFunctionDeclaration markup:alignsWith <https://hiltonroscoe.com/ns/gufo/xqsem#FunctionDeclaration> .
 [ a owl:Axiom ;
-    owl:annotatedSource xqup:PendingUpdateList ;
+    owl:annotatedSource xqup:UpdatingFunctionDeclaration ;
     owl:annotatedProperty markup:alignsWith ;
-    owl:annotatedTarget <https://hiltonroscoe.com/ns/gufo/xdm#Sequence> ;
-    rdfs:comment "False axiom: xquery31:hasQueryResult rdfs:range xdm:Sequence. The cited data model is XDM Second Edition, 14 December 2010, not the modeled XDM 3.1. A pending update list is not that sequence."
+    owl:annotatedTarget <https://hiltonroscoe.com/ns/gufo/xqsem#FunctionDeclaration> ;
+    rdfs:comment "xqsem:FunctionDeclaration has a signature and a body and is disjoint from a core expression, an auxiliary function, and a variable declaration. Those owner axioms hold of xqup:UpdatingFunctionDeclaration."
 ] .
 
 [ a owl:Axiom ;

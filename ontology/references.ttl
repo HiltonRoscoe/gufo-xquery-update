@@ -68,7 +68,7 @@ xqup:xqueryx10 a markup:ReferencedPublication ;
 xqup:formalSemantics10 a markup:ReferencedPublication ;
     cit:citedEdition "XQuery 1.0 and XPath 2.0 Formal Semantics (Second Edition), 14 December 2010" ;
     rdfs:label "Formal Semantics Second Edition"@en ;
-    rdfs:comment "Section 4 of this recommendation is normalization and inference. OWL 2 DL does not state those rules. They are recorded, not encoded as classes. This version is http://www.w3.org/TR/2010/REC-xquery-semantics-20101214/."@en .
+    rdfs:comment "Section 4 of this recommendation is normalization and inference. OWL 2 DL does not state those rules. They are recorded, not encoded as classes. https://hiltonroscoe.com/ns/gufo/xqsem# models this edition. Head 8afd14eb466cefe0a801612d18abfd0d7c594ec5 is rejected, so that ontology is not imported. This version is http://www.w3.org/TR/2010/REC-xquery-semantics-20101214/."@en .
 
 xqup:requirementsNote a markup:ReferencedPublication ;
     cit:citedEdition "XQuery Update Facility 1.0 Requirements, W3C Note 25 January 2011" ;

@@ -96,7 +96,7 @@ xqup:Coverage-2-2-1-revalidation-declaration a cov:ClauseCoverage ;
 xqup:Coverage-section a cov:ClauseCoverage ;
     cov:clauseNumber "section" ;
     cov:status "recorded" ;
-    cov:nonAxiomatizationRationale "This heading is an empty grammar scrap emitted by the extractor. The update productions are the expression classes of section 2.4. The other productions are XQuery 1.0 expression classes. They are not redeclared. False axiom: xquery31:QueryBody skos:definition states that its value is one sequence. There is no ontology of XQuery 1.0 Second Edition, 14 December 2010." ;
+    cov:nonAxiomatizationRationale "This heading is an empty grammar scrap emitted by the extractor. The update productions are the expression classes of section 2.4. The other productions are XQuery 1.0 expression classes. They are not redeclared. There is no ontology of XQuery 1.0 Second Edition, 14 December 2010." ;
     rdfs:label "section coverage"@en .
 
 xqup:Coverage-dt-revalidation-decl a cov:ClauseCoverage ;
@@ -114,7 +114,7 @@ xqup:Coverage-2-2-3-function-declaration a cov:ClauseCoverage ;
 xqup:Coverage-section-2 a cov:ClauseCoverage ;
     cov:clauseNumber "section-2" ;
     cov:status "recorded" ;
-    cov:nonAxiomatizationRationale "This heading is an empty grammar scrap emitted by the extractor. The update productions are the expression classes of section 2.4. The other productions are XQuery 1.0 expression classes. They are not redeclared. False axiom: xquery31:QueryBody skos:definition states that its value is one sequence. There is no ontology of XQuery 1.0 Second Edition, 14 December 2010." ;
+    cov:nonAxiomatizationRationale "This heading is an empty grammar scrap emitted by the extractor. The update productions are the expression classes of section 2.4. The other productions are XQuery 1.0 expression classes. They are not redeclared. There is no ontology of XQuery 1.0 Second Edition, 14 December 2010." ;
     rdfs:label "section-2 coverage"@en .
 
 xqup:Coverage-dt-updating-function a cov:ClauseCoverage ;
@@ -137,7 +137,7 @@ xqup:Coverage-dt-revalidation-mode a cov:ClauseCoverage ;
 xqup:Coverage-section-3 a cov:ClauseCoverage ;
     cov:clauseNumber "section-3" ;
     cov:status "recorded" ;
-    cov:nonAxiomatizationRationale "This heading is an empty grammar scrap emitted by the extractor. The update productions are the expression classes of section 2.4. The other productions are XQuery 1.0 expression classes. They are not redeclared. False axiom: xquery31:QueryBody skos:definition states that its value is one sequence. There is no ontology of XQuery 1.0 Second Edition, 14 December 2010." ;
+    cov:nonAxiomatizationRationale "This heading is an empty grammar scrap emitted by the extractor. The update productions are the expression classes of section 2.4. The other productions are XQuery 1.0 expression classes. They are not redeclared. There is no ontology of XQuery 1.0 Second Edition, 14 December 2010." ;
     rdfs:label "section-3 coverage"@en .
 
 xqup:Coverage-doc-xquery-ExprSingle a cov:ClauseCoverage ;
@@ -149,7 +149,7 @@ xqup:Coverage-doc-xquery-ExprSingle a cov:ClauseCoverage ;
 xqup:Coverage-section-4 a cov:ClauseCoverage ;
     cov:clauseNumber "section-4" ;
     cov:status "recorded" ;
-    cov:nonAxiomatizationRationale "This heading is an empty grammar scrap emitted by the extractor. The update productions are the expression classes of section 2.4. The other productions are XQuery 1.0 expression classes. They are not redeclared. False axiom: xquery31:QueryBody skos:definition states that its value is one sequence. There is no ontology of XQuery 1.0 Second Edition, 14 December 2010." ;
+    cov:nonAxiomatizationRationale "This heading is an empty grammar scrap emitted by the extractor. The update productions are the expression classes of section 2.4. The other productions are XQuery 1.0 expression classes. They are not redeclared. There is no ontology of XQuery 1.0 Second Edition, 14 December 2010." ;
     rdfs:label "section-4 coverage"@en .
 
 xqup:Coverage-doc-xquery-TargetExpr a cov:ClauseCoverage ;
@@ -161,7 +161,7 @@ xqup:Coverage-doc-xquery-TargetExpr a cov:ClauseCoverage ;
 xqup:Coverage-section-5 a cov:ClauseCoverage ;
     cov:clauseNumber "section-5" ;
     cov:status "recorded" ;
-    cov:nonAxiomatizationRationale "This heading is an empty grammar scrap emitted by the extractor. The update productions are the expression classes of section 2.4. The other productions are XQuery 1.0 expression classes. They are not redeclared. False axiom: xquery31:QueryBody skos:definition states that its value is one sequence. There is no ontology of XQuery 1.0 Second Edition, 14 December 2010." ;
+    cov:nonAxiomatizationRationale "This heading is an empty grammar scrap emitted by the extractor. The update productions are the expression classes of section 2.4. The other productions are XQuery 1.0 expression classes. They are not redeclared. There is no ontology of XQuery 1.0 Second Edition, 14 December 2010." ;
     rdfs:label "section-5 coverage"@en .
 
 xqup:Coverage-noid_d4e1339_doc-xquery-_no-id a cov:ClauseCoverage ;
@@ -173,7 +173,7 @@ xqup:Coverage-noid_d4e1339_doc-xquery-_no-id a cov:ClauseCoverage ;
 xqup:Coverage-section-6 a cov:ClauseCoverage ;
     cov:clauseNumber "section-6" ;
     cov:status "recorded" ;
-    cov:nonAxiomatizationRationale "This heading is an empty grammar scrap emitted by the extractor. The update productions are the expression classes of section 2.4. The other productions are XQuery 1.0 expression classes. They are not redeclared. False axiom: xquery31:QueryBody skos:definition states that its value is one sequence. There is no ontology of XQuery 1.0 Second Edition, 14 December 2010." ;
+    cov:nonAxiomatizationRationale "This heading is an empty grammar scrap emitted by the extractor. The update productions are the expression classes of section 2.4. The other productions are XQuery 1.0 expression classes. They are not redeclared. There is no ontology of XQuery 1.0 Second Edition, 14 December 2010." ;
     rdfs:label "section-6 coverage"@en .
 
 xqup:Coverage-noid_d4e1449_doc-xquery-_no-id a cov:ClauseCoverage ;
@@ -197,7 +197,7 @@ xqup:Coverage-2-4-4-rename a cov:ClauseCoverage ;
 xqup:Coverage-section-7 a cov:ClauseCoverage ;
     cov:clauseNumber "section-7" ;
     cov:status "recorded" ;
-    cov:nonAxiomatizationRationale "This heading is an empty grammar scrap emitted by the extractor. The update productions are the expression classes of section 2.4. The other productions are XQuery 1.0 expression classes. They are not redeclared. False axiom: xquery31:QueryBody skos:definition states that its value is one sequence. There is no ontology of XQuery 1.0 Second Edition, 14 December 2010." ;
+    cov:nonAxiomatizationRationale "This heading is an empty grammar scrap emitted by the extractor. The update productions are the expression classes of section 2.4. The other productions are XQuery 1.0 expression classes. They are not redeclared. There is no ontology of XQuery 1.0 Second Edition, 14 December 2010." ;
     rdfs:label "section-7 coverage"@en .
 
 xqup:Coverage-doc-xquery-NewNameExpr a cov:ClauseCoverage ;
@@ -209,7 +209,7 @@ xqup:Coverage-doc-xquery-NewNameExpr a cov:ClauseCoverage ;
 xqup:Coverage-section-8 a cov:ClauseCoverage ;
     cov:clauseNumber "section-8" ;
     cov:status "recorded" ;
-    cov:nonAxiomatizationRationale "This heading is an empty grammar scrap emitted by the extractor. The update productions are the expression classes of section 2.4. The other productions are XQuery 1.0 expression classes. They are not redeclared. False axiom: xquery31:QueryBody skos:definition states that its value is one sequence. There is no ontology of XQuery 1.0 Second Edition, 14 December 2010." ;
+    cov:nonAxiomatizationRationale "This heading is an empty grammar scrap emitted by the extractor. The update productions are the expression classes of section 2.4. The other productions are XQuery 1.0 expression classes. They are not redeclared. There is no ontology of XQuery 1.0 Second Edition, 14 December 2010." ;
     rdfs:label "section-8 coverage"@en .
 
 xqup:Coverage-doc-xquery-TransformExpr a cov:ClauseCoverage ;
@@ -221,37 +221,37 @@ xqup:Coverage-doc-xquery-TransformExpr a cov:ClauseCoverage ;
 xqup:Coverage-2-5-extensions-to-existing-expressions a cov:ClauseCoverage ;
     cov:clauseNumber "2-5-extensions-to-existing-expressions" ;
     cov:status "recorded" ;
-    cov:nonAxiomatizationRationale "XQuery Update Facility 1.0 extends XQuery 1.0: An XML Query Language (Second Edition), 14 December 2010. gufo-xquery31 at c99fe3e18f7c6c388a0f9e24cd2f240938327009 models XQuery 3.1: An XML Query Language, W3C Recommendation 21 March 2017. Those IRIs are not imported and the host expression classes are not redeclared. False axiom: xquery31:QueryBody skos:definition states that its value is one sequence. False axiom: xquery31:FlworExpression skos:definition states that a FLWOR returns one sequence after window, group, and count clauses, which this recommendation's XQuery 1.0 FLWOR does not have." ;
+    cov:nonAxiomatizationRationale "XQuery Update Facility 1.0 extends XQuery 1.0: An XML Query Language (Second Edition), 14 December 2010. gufo-xquery31 at c99fe3e18f7c6c388a0f9e24cd2f240938327009 models XQuery 3.1: An XML Query Language, W3C Recommendation 21 March 2017. Those IRIs are not imported and the host expression classes are not redeclared. False axiom: xquery31:FlworExpression skos:definition states that a FLWOR returns one sequence after window, group, and count clauses, which this recommendation's XQuery 1.0 FLWOR does not have." ;
     rdfs:label "2.5 Extensions to Existing Expressions coverage"@en .
 
 xqup:Coverage-2-5-1-flwor-expression a cov:ClauseCoverage ;
     cov:clauseNumber "2-5-1-flwor-expression" ;
     cov:status "recorded" ;
-    cov:nonAxiomatizationRationale "XQuery Update Facility 1.0 extends XQuery 1.0: An XML Query Language (Second Edition), 14 December 2010. gufo-xquery31 at c99fe3e18f7c6c388a0f9e24cd2f240938327009 models XQuery 3.1: An XML Query Language, W3C Recommendation 21 March 2017. Those IRIs are not imported and the host expression classes are not redeclared. False axiom: xquery31:QueryBody skos:definition states that its value is one sequence. False axiom: xquery31:FlworExpression skos:definition states that a FLWOR returns one sequence after window, group, and count clauses, which this recommendation's XQuery 1.0 FLWOR does not have." ;
+    cov:nonAxiomatizationRationale "XQuery Update Facility 1.0 extends XQuery 1.0: An XML Query Language (Second Edition), 14 December 2010. gufo-xquery31 at c99fe3e18f7c6c388a0f9e24cd2f240938327009 models XQuery 3.1: An XML Query Language, W3C Recommendation 21 March 2017. Those IRIs are not imported and the host expression classes are not redeclared. False axiom: xquery31:FlworExpression skos:definition states that a FLWOR returns one sequence after window, group, and count clauses, which this recommendation's XQuery 1.0 FLWOR does not have." ;
     rdfs:label "2.5.1 FLWOR Expression coverage"@en .
 
 xqup:Coverage-2-5-2-typeswitch-expression a cov:ClauseCoverage ;
     cov:clauseNumber "2-5-2-typeswitch-expression" ;
     cov:status "recorded" ;
-    cov:nonAxiomatizationRationale "XQuery Update Facility 1.0 extends XQuery 1.0: An XML Query Language (Second Edition), 14 December 2010. gufo-xquery31 at c99fe3e18f7c6c388a0f9e24cd2f240938327009 models XQuery 3.1: An XML Query Language, W3C Recommendation 21 March 2017. Those IRIs are not imported and the host expression classes are not redeclared. False axiom: xquery31:QueryBody skos:definition states that its value is one sequence. False axiom: xquery31:FlworExpression skos:definition states that a FLWOR returns one sequence after window, group, and count clauses, which this recommendation's XQuery 1.0 FLWOR does not have." ;
+    cov:nonAxiomatizationRationale "XQuery Update Facility 1.0 extends XQuery 1.0: An XML Query Language (Second Edition), 14 December 2010. gufo-xquery31 at c99fe3e18f7c6c388a0f9e24cd2f240938327009 models XQuery 3.1: An XML Query Language, W3C Recommendation 21 March 2017. Those IRIs are not imported and the host expression classes are not redeclared. False axiom: xquery31:FlworExpression skos:definition states that a FLWOR returns one sequence after window, group, and count clauses, which this recommendation's XQuery 1.0 FLWOR does not have." ;
     rdfs:label "2.5.2 Typeswitch Expression coverage"@en .
 
 xqup:Coverage-2-5-3-conditional-expression a cov:ClauseCoverage ;
     cov:clauseNumber "2-5-3-conditional-expression" ;
     cov:status "recorded" ;
-    cov:nonAxiomatizationRationale "XQuery Update Facility 1.0 extends XQuery 1.0: An XML Query Language (Second Edition), 14 December 2010. gufo-xquery31 at c99fe3e18f7c6c388a0f9e24cd2f240938327009 models XQuery 3.1: An XML Query Language, W3C Recommendation 21 March 2017. Those IRIs are not imported and the host expression classes are not redeclared. False axiom: xquery31:QueryBody skos:definition states that its value is one sequence. False axiom: xquery31:FlworExpression skos:definition states that a FLWOR returns one sequence after window, group, and count clauses, which this recommendation's XQuery 1.0 FLWOR does not have." ;
+    cov:nonAxiomatizationRationale "XQuery Update Facility 1.0 extends XQuery 1.0: An XML Query Language (Second Edition), 14 December 2010. gufo-xquery31 at c99fe3e18f7c6c388a0f9e24cd2f240938327009 models XQuery 3.1: An XML Query Language, W3C Recommendation 21 March 2017. Those IRIs are not imported and the host expression classes are not redeclared. False axiom: xquery31:FlworExpression skos:definition states that a FLWOR returns one sequence after window, group, and count clauses, which this recommendation's XQuery 1.0 FLWOR does not have." ;
     rdfs:label "2.5.3 Conditional Expression coverage"@en .
 
 xqup:Coverage-2-5-4-comma-expression a cov:ClauseCoverage ;
     cov:clauseNumber "2-5-4-comma-expression" ;
     cov:status "recorded" ;
-    cov:nonAxiomatizationRationale "XQuery Update Facility 1.0 extends XQuery 1.0: An XML Query Language (Second Edition), 14 December 2010. gufo-xquery31 at c99fe3e18f7c6c388a0f9e24cd2f240938327009 models XQuery 3.1: An XML Query Language, W3C Recommendation 21 March 2017. Those IRIs are not imported and the host expression classes are not redeclared. False axiom: xquery31:QueryBody skos:definition states that its value is one sequence. False axiom: xquery31:FlworExpression skos:definition states that a FLWOR returns one sequence after window, group, and count clauses, which this recommendation's XQuery 1.0 FLWOR does not have." ;
+    cov:nonAxiomatizationRationale "XQuery Update Facility 1.0 extends XQuery 1.0: An XML Query Language (Second Edition), 14 December 2010. gufo-xquery31 at c99fe3e18f7c6c388a0f9e24cd2f240938327009 models XQuery 3.1: An XML Query Language, W3C Recommendation 21 March 2017. Those IRIs are not imported and the host expression classes are not redeclared. False axiom: xquery31:FlworExpression skos:definition states that a FLWOR returns one sequence after window, group, and count clauses, which this recommendation's XQuery 1.0 FLWOR does not have." ;
     rdfs:label "2.5.4 Comma Expression coverage"@en .
 
 xqup:Coverage-2-5-5-parenthesized-expression a cov:ClauseCoverage ;
     cov:clauseNumber "2-5-5-parenthesized-expression" ;
     cov:status "recorded" ;
-    cov:nonAxiomatizationRationale "XQuery Update Facility 1.0 extends XQuery 1.0: An XML Query Language (Second Edition), 14 December 2010. gufo-xquery31 at c99fe3e18f7c6c388a0f9e24cd2f240938327009 models XQuery 3.1: An XML Query Language, W3C Recommendation 21 March 2017. Those IRIs are not imported and the host expression classes are not redeclared. False axiom: xquery31:QueryBody skos:definition states that its value is one sequence. False axiom: xquery31:FlworExpression skos:definition states that a FLWOR returns one sequence after window, group, and count clauses, which this recommendation's XQuery 1.0 FLWOR does not have." ;
+    cov:nonAxiomatizationRationale "XQuery Update Facility 1.0 extends XQuery 1.0: An XML Query Language (Second Edition), 14 December 2010. gufo-xquery31 at c99fe3e18f7c6c388a0f9e24cd2f240938327009 models XQuery 3.1: An XML Query Language, W3C Recommendation 21 March 2017. Those IRIs are not imported and the host expression classes are not redeclared. False axiom: xquery31:FlworExpression skos:definition states that a FLWOR returns one sequence after window, group, and count clauses, which this recommendation's XQuery 1.0 FLWOR does not have." ;
     rdfs:label "2.5.5 Parenthesized Expression coverage"@en .
 
 xqup:Coverage-2-5-6-function-call a cov:ClauseCoverage ;
@@ -263,7 +263,7 @@ xqup:Coverage-2-5-6-function-call a cov:ClauseCoverage ;
 xqup:Coverage-2-5-7-other-expressions a cov:ClauseCoverage ;
     cov:clauseNumber "2-5-7-other-expressions" ;
     cov:status "recorded" ;
-    cov:nonAxiomatizationRationale "XQuery Update Facility 1.0 extends XQuery 1.0: An XML Query Language (Second Edition), 14 December 2010. gufo-xquery31 at c99fe3e18f7c6c388a0f9e24cd2f240938327009 models XQuery 3.1: An XML Query Language, W3C Recommendation 21 March 2017. Those IRIs are not imported and the host expression classes are not redeclared. False axiom: xquery31:QueryBody skos:definition states that its value is one sequence. False axiom: xquery31:FlworExpression skos:definition states that a FLWOR returns one sequence after window, group, and count clauses, which this recommendation's XQuery 1.0 FLWOR does not have." ;
+    cov:nonAxiomatizationRationale "XQuery Update Facility 1.0 extends XQuery 1.0: An XML Query Language (Second Edition), 14 December 2010. gufo-xquery31 at c99fe3e18f7c6c388a0f9e24cd2f240938327009 models XQuery 3.1: An XML Query Language, W3C Recommendation 21 March 2017. Those IRIs are not imported and the host expression classes are not redeclared. False axiom: xquery31:FlworExpression skos:definition states that a FLWOR returns one sequence after window, group, and count clauses, which this recommendation's XQuery 1.0 FLWOR does not have." ;
     rdfs:label "2.5.7 Other Expressions coverage"@en .
 
 xqup:Coverage-2-6-extensions-to-built-in-function-library a cov:ClauseCoverage ;
@@ -434,7 +434,7 @@ xqup:Coverage-4-3-core-grammar a cov:ClauseCoverage ;
 xqup:Coverage-section-9 a cov:ClauseCoverage ;
     cov:clauseNumber "section-9" ;
     cov:status "recorded" ;
-    cov:nonAxiomatizationRationale "This heading is an empty grammar scrap emitted by the extractor. The update productions are the expression classes of section 2.4. The other productions are XQuery 1.0 expression classes. They are not redeclared. False axiom: xquery31:QueryBody skos:definition states that its value is one sequence. There is no ontology of XQuery 1.0 Second Edition, 14 December 2010." ;
+    cov:nonAxiomatizationRationale "This heading is an empty grammar scrap emitted by the extractor. The update productions are the expression classes of section 2.4. The other productions are XQuery 1.0 expression classes. They are not redeclared. There is no ontology of XQuery 1.0 Second Edition, 14 December 2010." ;
     rdfs:label "section-9 coverage"@en .
 
 xqup:Coverage-prod-core-VarName a cov:ClauseCoverage ;
@@ -519,31 +519,31 @@ xqup:Coverage-upd-static-typing-feature a cov:ClauseCoverage ;
 xqup:Coverage-a-ebnf-for-xquery-1-0-grammar-with-update-extensions a cov:ClauseCoverage ;
     cov:clauseNumber "a-ebnf-for-xquery-1-0-grammar-with-update-extensions" ;
     cov:status "recorded" ;
-    cov:nonAxiomatizationRationale "Appendix A repeats the XQuery 1.0 grammar and adds the update productions. The update productions are the expression classes of section 2.4. The remaining productions are XQuery 1.0 expression classes. XQuery Update Facility 1.0 extends XQuery 1.0: An XML Query Language (Second Edition), 14 December 2010. gufo-xquery31 at c99fe3e18f7c6c388a0f9e24cd2f240938327009 models XQuery 3.1: An XML Query Language, W3C Recommendation 21 March 2017. Those IRIs are not imported and the host expression classes are not redeclared. False axiom: xquery31:QueryBody skos:definition states that its value is one sequence. False axiom: xquery31:FlworExpression skos:definition states that a FLWOR returns one sequence after window, group, and count clauses, which this recommendation's XQuery 1.0 FLWOR does not have." ;
+    cov:nonAxiomatizationRationale "Appendix A repeats the XQuery 1.0 grammar and adds the update productions. The update productions are the expression classes of section 2.4. The remaining productions are XQuery 1.0 expression classes. XQuery Update Facility 1.0 extends XQuery 1.0: An XML Query Language (Second Edition), 14 December 2010. gufo-xquery31 at c99fe3e18f7c6c388a0f9e24cd2f240938327009 models XQuery 3.1: An XML Query Language, W3C Recommendation 21 March 2017. Those IRIs are not imported and the host expression classes are not redeclared. False axiom: xquery31:FlworExpression skos:definition states that a FLWOR returns one sequence after window, group, and count clauses, which this recommendation's XQuery 1.0 FLWOR does not have." ;
     rdfs:label "A EBNF for XQuery 1.0 Grammar with Update extensions coverage"@en .
 
 xqup:Coverage-section-10 a cov:ClauseCoverage ;
     cov:clauseNumber "section-10" ;
     cov:status "recorded" ;
-    cov:nonAxiomatizationRationale "This heading is an empty grammar scrap emitted by the extractor. The update productions are the expression classes of section 2.4. The other productions are XQuery 1.0 expression classes. They are not redeclared. False axiom: xquery31:QueryBody skos:definition states that its value is one sequence. There is no ontology of XQuery 1.0 Second Edition, 14 December 2010." ;
+    cov:nonAxiomatizationRationale "This heading is an empty grammar scrap emitted by the extractor. The update productions are the expression classes of section 2.4. The other productions are XQuery 1.0 expression classes. They are not redeclared. There is no ontology of XQuery 1.0 Second Edition, 14 December 2010." ;
     rdfs:label "section-10 coverage"@en .
 
 xqup:Coverage-prod-xquery-TransformExpr a cov:ClauseCoverage ;
     cov:clauseNumber "prod-xquery-TransformExpr" ;
     cov:status "recorded" ;
-    cov:nonAxiomatizationRationale "The terminal symbols are the character classes of the XQuery 1.0 grammar. OWL 2 DL does not state those lexical productions. XQuery Update Facility 1.0 extends XQuery 1.0: An XML Query Language (Second Edition), 14 December 2010. gufo-xquery31 at c99fe3e18f7c6c388a0f9e24cd2f240938327009 models XQuery 3.1: An XML Query Language, W3C Recommendation 21 March 2017. Those IRIs are not imported and the host expression classes are not redeclared. False axiom: xquery31:QueryBody skos:definition states that its value is one sequence. False axiom: xquery31:FlworExpression skos:definition states that a FLWOR returns one sequence after window, group, and count clauses, which this recommendation's XQuery 1.0 FLWOR does not have." ;
+    cov:nonAxiomatizationRationale "The terminal symbols are the character classes of the XQuery 1.0 grammar. OWL 2 DL does not state those lexical productions. XQuery Update Facility 1.0 extends XQuery 1.0: An XML Query Language (Second Edition), 14 December 2010. gufo-xquery31 at c99fe3e18f7c6c388a0f9e24cd2f240938327009 models XQuery 3.1: An XML Query Language, W3C Recommendation 21 March 2017. Those IRIs are not imported and the host expression classes are not redeclared. False axiom: xquery31:FlworExpression skos:definition states that a FLWOR returns one sequence after window, group, and count clauses, which this recommendation's XQuery 1.0 FLWOR does not have." ;
     rdfs:label "A.1 Terminal Symbols coverage"@en .
 
 xqup:Coverage-section-11 a cov:ClauseCoverage ;
     cov:clauseNumber "section-11" ;
     cov:status "recorded" ;
-    cov:nonAxiomatizationRationale "This heading is an empty grammar scrap emitted by the extractor. The update productions are the expression classes of section 2.4. The other productions are XQuery 1.0 expression classes. They are not redeclared. False axiom: xquery31:QueryBody skos:definition states that its value is one sequence. There is no ontology of XQuery 1.0 Second Edition, 14 December 2010." ;
+    cov:nonAxiomatizationRationale "This heading is an empty grammar scrap emitted by the extractor. The update productions are the expression classes of section 2.4. The other productions are XQuery 1.0 expression classes. They are not redeclared. There is no ontology of XQuery 1.0 Second Edition, 14 December 2010." ;
     rdfs:label "section-11 coverage"@en .
 
 xqup:Coverage-prod-xquery-Char a cov:ClauseCoverage ;
     cov:clauseNumber "prod-xquery-Char" ;
     cov:status "recorded" ;
-    cov:nonAxiomatizationRationale "This heading is an empty grammar scrap emitted by the extractor. The update productions are the expression classes of section 2.4. The other productions are XQuery 1.0 expression classes. They are not redeclared. False axiom: xquery31:QueryBody skos:definition states that its value is one sequence. There is no ontology of XQuery 1.0 Second Edition, 14 December 2010." ;
+    cov:nonAxiomatizationRationale "This heading is an empty grammar scrap emitted by the extractor. The update productions are the expression classes of section 2.4. The other productions are XQuery 1.0 expression classes. They are not redeclared. There is no ontology of XQuery 1.0 Second Edition, 14 December 2010." ;
     rdfs:label "prod-xquery-Char coverage"@en .
 
 xqup:Coverage-prod-xquery-CommentContents a cov:ClauseCoverage ;
@@ -586,7 +586,7 @@ xqup:Coverage-d-1-new-error-codes a cov:ClauseCoverage ;
 xqup:Coverage-ERRFOUP0002 a cov:ClauseCoverage ;
     cov:clauseNumber "ERRFOUP0002" ;
     cov:status "recorded" ;
-    cov:nonAxiomatizationRationale "These codes belong to XQuery 1.0 Second Edition, 14 December 2010. Amending their descriptions does not create an update-facility class. False axiom: xquery31:QueryBody skos:definition states that its value is one sequence, so the XQuery 3.1 error classes are not imported and these codes are not redeclared." ;
+    cov:nonAxiomatizationRationale "These codes belong to XQuery 1.0 Second Edition, 14 December 2010. Amending their descriptions does not create an update-facility class. The XQuery 3.1 error classes are not imported and these codes are not redeclared." ;
     rdfs:label "D.2 Amendments to Existing Error Codes coverage"@en .
 
 xqup:Coverage-ERRXQDY0074 a cov:ClauseCoverage ;

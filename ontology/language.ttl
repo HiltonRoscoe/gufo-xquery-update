@@ -26,7 +26,7 @@
         Cited XQuery edition: XQuery 1.0: An XML Query Language (Second Edition), 14 December 2010.
         Modeled edition at https://hiltonroscoe.com/ns/gufo/xquery#: XQuery 3.1: An XML Query Language, W3C Recommendation 21 March 2017.
         Not imported. Not subclassed. Update Facility 3.0 is not this edition.
-        False axioms: xquery31:XQuery31Language embeds XPath 3.1; xquery31:QueryBody value is one sequence;
+        False axioms: xquery31:XQuery31Language embeds XPath 3.1;
         xquery31:QueryRun obtains one sequence and xquery31:hasQueryResult rdfs:range xdm:Sequence;
         xquery31:XQueryStaticContext has every XPath 3.1 component; xquery31:XQueryProcessor evaluates XPath 3.1;
         xquery31:FlworExpression returns one sequence after window, group, and count;
@@ -35,6 +35,7 @@
         XDM 1.0 Second Edition is not the XDM 3.1 ontology. Node classes are not redeclared.
         fn:put is defined here. Other Functions and Operators functions are not.
         The requirements Note of 25 January 2011 and the CR of 14 March 2008 are not the language.
+        https://hiltonroscoe.com/ns/gufo/xqsem# models XQuery 1.0 and XPath 2.0 Formal Semantics (Second Edition), 14 December 2010. Head 8afd14eb466cefe0a801612d18abfd0d7c594ec5 is rejected, so that ontology is not imported.
     """@en .
 
 skos:definition a owl:AnnotationProperty .
@@ -60,7 +61,7 @@ xqup:UpdateModule a owl:Class , gufo:AbstractIndividualType ;
     rdfs:subClassOf gufo:AbstractIndividual ;
     rdfs:label "update module"@en ;
     skos:definition "The text of one main module: a prolog together with one expression. The text is a separate individual from the run that executes it."@en ;
-    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The module is not a query body whose value is one sequence."@en .
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The text is a separate individual from the expression it contains and from the run that executes it."@en .
 
 xqup:UpdateProcessor a owl:Class , gufo:Kind ;
     rdfs:subClassOf gufo:Object ;
@@ -94,7 +95,7 @@ xqup:UpdatingOrVacuousExpression a owl:Class , gufo:AbstractIndividualType , xqu
 xqup:UpdatingExpression a owl:Class , gufo:AbstractIndividualType , xqup:ExpressionKind ;
     rdfs:subClassOf xqup:Expression , xqup:UpdatingOrVacuousExpression ;
     rdfs:label "updating expression"@en ;
-    skos:definition "A basic updating expression, or any expression other than a transform that directly contains an updating expression."@en ;
+    skos:definition "Either one of the basic updating expressions, or a non-transform expression that includes an updating expression as an immediate constituent."@en ;
     rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The result of an updating expression is not only one sequence."@en .
 
 xqup:SimpleExpression a owl:Class , gufo:AbstractIndividualType , xqup:ExpressionKind ;
@@ -112,7 +113,7 @@ xqup:VacuousExpression a owl:Class , gufo:AbstractIndividualType , xqup:Expressi
 xqup:BasicUpdatingExpression a owl:Class , gufo:AbstractIndividualType , xqup:ExpressionKind ;
     rdfs:subClassOf xqup:Expression , xqup:UpdatingExpression ;
     rdfs:label "basic updating expression"@en ;
-    skos:definition "An insert, delete, replace, or rename expression, or a call to an updating function."@en ;
+    skos:definition "The insert, delete, replace, and rename forms, and a call to an updating function."@en ;
     rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. A transform is not a basic updating expression."@en .
 
 xqup:InsertExpression a owl:Class , gufo:AbstractIndividualType , xqup:ExpressionKind ;
@@ -305,7 +306,7 @@ xqup:UpdateRoutine a owl:Class , gufo:AbstractIndividualType ;
     rdfs:subClassOf gufo:AbstractIndividual ;
     rdfs:label "update routine"@en ;
     skos:definition "A defined sequence of semantic actions used to specify updates. A routine does not appear on a pending update list."@en ;
-    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The application of updates is an event, not a member of this class. Node-type rewrites are not axiomatized."@en .
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Node-type rewrites are not axiomatized."@en .
 
 xqup:MergeUpdates a owl:Class , gufo:AbstractIndividualType ;
     rdfs:subClassOf xqup:UpdateRoutine ;
@@ -331,7 +332,6 @@ xqup:Snapshot a owl:Class , gufo:SituationType ;
     skos:definition "A scope within which expressions are evaluated against a fixed instance and updates stay pending. The scope ends when updates are applied. One query is one snapshot."@en ;
     rdfs:comment "Particular: situation. Stereotype: gufo:SituationType. The snapshot is not the apply event and not the data-model instance."@en .
 
-xqup:ApplyUpdates owl:disjointWith xqup:UpdateRoutine .
 xqup:ApplyUpdates owl:disjointWith xqup:UpdatePrimitive .
 xqup:ApplyUpdates owl:disjointWith xqup:Snapshot .
 xqup:UpdateRun owl:disjointWith xqup:UpdateModule .
@@ -444,7 +444,7 @@ xqup:StaticTypingFeature a owl:Class , gufo:Kind ;
         owl:onClass xqup:UpdateProcessor
     ] ;
     rdfs:label "update static typing feature"@en ;
-    skos:definition "An optional intrinsic mode of a processor that implements the static-typing rules of this recommendation and detects static errors other than type errors."@en ;
+    skos:definition "An optional mode of a processor that reports type errors during static analysis."@en ;
     rdfs:comment "Particular: intrinsic mode. Stereotype: gufo:Kind. The feature inheres in one update processor. The inference rules themselves are not OWL class axioms."@en .
 
 xqup:XQueryXConformance a owl:Class , gufo:AbstractIndividualType ;
