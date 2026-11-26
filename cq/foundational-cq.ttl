@@ -1,0 +1,216 @@
+@prefix xqup: <https://hiltonroscoe.com/ns/gufo/xqup#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix cq: <https://hiltonroscoe.com/ns/gufo/cq#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# The gate executes this file. A negative is cq:form inconsistency or disjoint.
+# A negative entailment, including an expected count of 0, fails the gate.
+<https://hiltonroscoe.com/ns/gufo/xqup#foundational-cq> a owl:Ontology ;
+    dc:title "gUFO-XQuery Update Facility 1.0 competency questions"@en ;
+    rdfs:comment "The spine imports gUFO and markup only. An insert is updating. A transform is simple and disjoint from updating. A run is an event. A snapshot is a situation. A module is not that run."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xqup#cq-imports-gufo> a cq:Question ;
+    cq:id "imports-gufo" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        ASK { <https://hiltonroscoe.com/ns/gufo/xqup#> owl:imports <http://purl.org/nemo/gufo#> }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xqup#cq-imports-markup> a cq:Question ;
+    cq:id "imports-markup" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        ASK { <https://hiltonroscoe.com/ns/gufo/xqup#> owl:imports <https://hiltonroscoe.com/ns/gufo/markup#> }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xqup#cq-spine-import-count> a cq:Question ;
+    cq:id "spine-imports-two" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 2 ;
+    cq:sparql """
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        SELECT ?imported WHERE { <https://hiltonroscoe.com/ns/gufo/xqup#> owl:imports ?imported }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xqup#cq-insert-updating> a cq:Question ;
+    cq:id "insert-is-updating" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xqup: <https://hiltonroscoe.com/ns/gufo/xqup#>
+        ASK { xqup:sampleInsert a xqup:UpdatingExpression }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xqup#cq-insert-expression> a cq:Question ;
+    cq:id "insert-is-expression" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xqup: <https://hiltonroscoe.com/ns/gufo/xqup#>
+        ASK { xqup:sampleInsert a xqup:Expression }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xqup#cq-transform-simple> a cq:Question ;
+    cq:id "transform-is-simple" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xqup: <https://hiltonroscoe.com/ns/gufo/xqup#>
+        ASK { xqup:sampleTransform a xqup:SimpleExpression }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xqup#cq-modify> a cq:Question ;
+    cq:id "transform-modify-is-insert" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xqup: <https://hiltonroscoe.com/ns/gufo/xqup#>
+        ASK { xqup:sampleTransform xqup:hasModifyClause xqup:sampleInsert }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xqup#cq-run-event> a cq:Question ;
+    cq:id "run-is-event" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xqup: <https://hiltonroscoe.com/ns/gufo/xqup#>
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        ASK { xqup:sampleRun a gufo:Event }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xqup#cq-apply-event> a cq:Question ;
+    cq:id "apply-is-event" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xqup: <https://hiltonroscoe.com/ns/gufo/xqup#>
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        ASK { xqup:sampleApply a gufo:Event }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xqup#cq-snapshot> a cq:Question ;
+    cq:id "snapshot-is-situation" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xqup: <https://hiltonroscoe.com/ns/gufo/xqup#>
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        ASK { xqup:sampleSnapshot a gufo:Situation }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xqup#cq-module> a cq:Question ;
+    cq:id "module-is-text" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xqup: <https://hiltonroscoe.com/ns/gufo/xqup#>
+        ASK { xqup:sampleModule a xqup:UpdateModule }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xqup#cq-list> a cq:Question ;
+    cq:id "list-holds-primitive" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xqup: <https://hiltonroscoe.com/ns/gufo/xqup#>
+        ASK { xqup:sampleList a xqup:PendingUpdateList . xqup:sampleList xqup:containsPrimitive xqup:sampleBefore }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xqup#cq-defines> a cq:Question ;
+    cq:id "recommendation-defines-language" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xqup: <https://hiltonroscoe.com/ns/gufo/xqup#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK { xqup:sampleRecommendation markup:defines xqup:sampleLanguage }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xqup#cq-inheres> a cq:Question ;
+    cq:id "feature-inheres-in-processor" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xqup: <https://hiltonroscoe.com/ns/gufo/xqup#>
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        ASK { xqup:sampleFeature gufo:inheresIn xqup:sampleProcessor }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xqup#cq-disjoint-updating> a cq:Question ;
+    cq:id "updating-disjoint-simple" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left xqup:UpdatingExpression ;
+    cq:right xqup:SimpleExpression .
+
+<https://hiltonroscoe.com/ns/gufo/xqup#cq-disjoint-transform> a cq:Question ;
+    cq:id "transform-disjoint-updating" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left xqup:TransformExpression ;
+    cq:right xqup:UpdatingExpression .
+
+<https://hiltonroscoe.com/ns/gufo/xqup#cq-disjoint-module> a cq:Question ;
+    cq:id "module-disjoint-run" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left xqup:UpdateModule ;
+    cq:right xqup:UpdateRun .
+
+<https://hiltonroscoe.com/ns/gufo/xqup#cq-disjoint-list> a cq:Question ;
+    cq:id "list-disjoint-primitive" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left xqup:PendingUpdateList ;
+    cq:right xqup:UpdatePrimitive .
+
+<https://hiltonroscoe.com/ns/gufo/xqup#cq-insert-not-simple> a cq:Question ;
+    cq:id "insert-cannot-be-simple" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix xqup: <https://hiltonroscoe.com/ns/gufo/xqup#> .
+        xqup:sampleInsert a xqup:SimpleExpression .
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xqup#cq-transform-not-updating> a cq:Question ;
+    cq:id "transform-cannot-be-updating" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix xqup: <https://hiltonroscoe.com/ns/gufo/xqup#> .
+        xqup:sampleTransform a xqup:UpdatingExpression .
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xqup#cq-module-not-element> a cq:Question ;
+    cq:id "module-cannot-be-element" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix xqup: <https://hiltonroscoe.com/ns/gufo/xqup#> .
+        @prefix gufo: <http://purl.org/nemo/gufo#> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        xqup:sampleModule a gufo:FunctionalComplex .
+        gufo:FunctionalComplex owl:disjointWith gufo:AbstractIndividual .
+        """ .

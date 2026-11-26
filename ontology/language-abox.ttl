@@ -1,0 +1,78 @@
+@prefix xqup: <https://hiltonroscoe.com/ns/gufo/xqup#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Example individuals for the competency questions. Not a second language.
+# This file does not import the language document IRI. The gate copies these
+# axioms into the spine, which already holds the language axioms.
+
+<https://hiltonroscoe.com/ns/gufo/xqup#language-abox> a owl:Ontology ;
+    owl:imports <http://purl.org/nemo/gufo#> , <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "gUFO-XQuery Update Facility 1.0 examples"@en ;
+    rdfs:comment "Illustrative individuals: one recommendation, one insert, one transform whose modify clause is that insert, one run, and one snapshot."@en .
+
+# Declared here so the RDF parser treats the example triples as object-property
+# assertions. The characteristics and the domains stay in the language module.
+xqup:hasPendingUpdateList a owl:ObjectProperty .
+xqup:containsPrimitive a owl:ObjectProperty .
+xqup:hasModifyClause a owl:ObjectProperty .
+xqup:hasRevalidationMode a owl:ObjectProperty .
+xqup:appliesList a owl:ObjectProperty .
+xqup:endsSnapshot a owl:ObjectProperty .
+xqup:runsModule a owl:ObjectProperty .
+xqup:performedBy a owl:ObjectProperty .
+
+xqup:sampleRecommendation a xqup:UpdateFacilityRecommendation ;
+    rdfs:label "sample recommendation"@en .
+
+xqup:sampleLanguage a xqup:UpdateFacilityLanguage ;
+    rdfs:label "sample language"@en .
+
+xqup:sampleRecommendation markup:defines xqup:sampleLanguage .
+
+xqup:sampleProcessor a xqup:UpdateProcessor ;
+    rdfs:label "sample processor"@en .
+
+xqup:sampleFeature a xqup:StaticTypingFeature ;
+    gufo:inheresIn xqup:sampleProcessor ;
+    rdfs:label "sample static-typing feature"@en .
+
+xqup:sampleModule a xqup:UpdateModule ;
+    rdfs:label "sample module"@en .
+
+xqup:sampleInsert a xqup:InsertExpression ;
+    rdfs:label "sample insert"@en .
+
+xqup:sampleList a xqup:PendingUpdateList ;
+    rdfs:label "sample pending update list"@en .
+
+xqup:sampleInsert xqup:hasPendingUpdateList xqup:sampleList .
+
+xqup:sampleBefore a xqup:InsertBefore ;
+    rdfs:label "sample insert-before primitive"@en .
+
+xqup:sampleList xqup:containsPrimitive xqup:sampleBefore .
+
+xqup:sampleTransform a xqup:TransformExpression ;
+    xqup:hasModifyClause xqup:sampleInsert ;
+    rdfs:label "sample transform"@en .
+
+xqup:sampleContext a xqup:UpdateStaticContext ;
+    xqup:hasRevalidationMode xqup:laxRevalidation ;
+    rdfs:label "sample static context"@en .
+
+xqup:sampleSnapshot a xqup:Snapshot ;
+    rdfs:label "sample snapshot"@en .
+
+xqup:sampleApply a xqup:ApplyUpdates ;
+    xqup:appliesList xqup:sampleList ;
+    xqup:endsSnapshot xqup:sampleSnapshot ;
+    rdfs:label "sample apply-updates"@en .
+
+xqup:sampleRun a xqup:UpdateRun ;
+    xqup:runsModule xqup:sampleModule ;
+    xqup:performedBy xqup:sampleProcessor ;
+    rdfs:label "sample run"@en .

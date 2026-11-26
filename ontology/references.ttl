@@ -1,0 +1,99 @@
+@prefix xqup: <https://hiltonroscoe.com/ns/gufo/xqup#> .
+@prefix cit: <https://hiltonroscoe.com/ns/gufo/citation#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Citation records. This module imports the citation vocabulary.
+# The reasoned spine does not. The gate does not load this file.
+# citedEdition and modeledEdition differ wherever an ontology exists for a different edition.
+# Nothing here is owl:imports of those ontologies.
+
+<https://hiltonroscoe.com/ns/gufo/xqup#references> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/citation#> , <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "gUFO-XQuery Update Facility 1.0 citations"@en ;
+    rdfs:comment """
+        Bibliographic entries of XQuery Update Facility 1.0, 17 March 2011.
+        The requirements CR of 14 March 2008 is cited because the assignment requires it.
+        It is not the language, and the recommendation's latest-version link does not make it the incorporated edition.
+        Update Facility 3.0 is not an entry of this recommendation.
+    """@en .
+
+xqup:pinnedRecommendation a markup:Recommendation ;
+    rdfs:label "XQuery Update Facility 1.0, W3C Recommendation 17 March 2011"@en ;
+    rdfs:comment "The edition encoded by this ontology. https://www.w3.org/TR/2011/REC-xquery-update-10-20110317/"@en .
+
+xqup:xquery10 a markup:ReferencedPublication ;
+    cit:citedEdition "XQuery 1.0: An XML Query Language (Second Edition), 14 December 2010" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xquery#> ;
+    rdfs:label "XQuery 1.0 Second Edition"@en ;
+    rdfs:comment """
+        T2. Not imported and not subclassed. Catalog dependsOn gufo-xquery31 at c99fe3e18f7c6c388a0f9e24cd2f240938327009 models a different edition.
+        False axiom: xquery31:XQuery31Language skos:definition states that the language is the XQuery 3.1 recommendation and that it embeds XPath 3.1.
+        xquery31:Query is a main module: a prolog together with one query body. False axiom: xquery31:hasQueryBody has domain xquery31:Query and range xquery31:QueryBody, and it relates a query to the one expression that is its query body. xquery31:QueryBody is the expression that follows the prolog of a main module. Its value is one sequence. An update module's body may be an updating expression, whose result is a pending update list, not one sequence.
+        False axiom: xquery31:QueryRun skos:definition states that a run obtains one sequence, and xquery31:hasQueryResult rdfs:range xdm:Sequence.
+        False axiom: xquery31:XQueryStaticContext skos:definition states that the context has every component of an XPath 3.1 static context.
+        False axiom: xquery31:XQueryProcessor skos:definition states that the processor evaluates the XPath 3.1 expressions the query embeds.
+        False axiom: xquery31:FlworExpression skos:definition states that a FLWOR returns one sequence after window, group, and count clauses.
+        False axiom: xquery31:FunctionDeclaration skos:definition states that the function item is the XDM class, and xquery31:declaresFunction rdfs:range xdm:FunctionItem.
+        This version is http://www.w3.org/TR/2010/REC-xquery-20101214/.
+    """@en .
+
+<https://hiltonroscoe.com/ns/gufo/xquery#> cit:modeledEdition "XQuery 3.1: An XML Query Language, W3C Recommendation 21 March 2017" .
+
+xqup:xdm10 a markup:ReferencedPublication ;
+    cit:citedEdition "XQuery 1.0 and XPath 2.0 Data Model (XDM) (Second Edition), 14 December 2010" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xdm#> ;
+    rdfs:label "XDM Second Edition"@en ;
+    rdfs:comment """
+        T2. Not imported. Node, item, sequence, and atomic value are not redeclared.
+        The modeled edition is XDM 3.1, 21 March 2017, recorded on that ontology by gufo-xquery31.
+        False axiom carried from the XQuery result: xquery31:hasQueryResult rdfs:range xdm:Sequence. An updating result is a pending update list.
+        This version is http://www.w3.org/TR/2010/REC-xpath-datamodel-20101214/.
+    """@en .
+
+<https://hiltonroscoe.com/ns/gufo/xdm#> cit:modeledEdition "XQuery and XPath Data Model 3.1, 21 March 2017" .
+
+xqup:functions10 a markup:ReferencedPublication ;
+    cit:citedEdition "XQuery 1.0 and XPath 2.0 Functions and Operators (Second Edition), 14 December 2010" ;
+    rdfs:label "Functions and Operators Second Edition"@en ;
+    rdfs:comment "No ontology of this edition. https://hiltonroscoe.com/ns/gufo/xpath-functions# is not imported. fn:put is defined by this recommendation and encoded as xqup:PutCall. Other functions are not redeclared. This version is http://www.w3.org/TR/2010/REC-xpath-functions-20101214/."@en .
+
+xqup:xqueryx10 a markup:ReferencedPublication ;
+    cit:citedEdition "XML Syntax for XQuery 1.0 (XQueryX) (Second Edition), 14 December 2010" ;
+    rdfs:label "XQueryX Second Edition"@en ;
+    rdfs:comment "The XML spelling of an update. Not a second language. Alignment targets xml1:Element and does not subclass it. False axiom: xml1:Element rdfs:subClassOf gufo:FunctionalComplex, and its definition states that it is a tagged logical node. This version is http://www.w3.org/TR/2010/REC-xqueryx-20101214/."@en .
+
+xqup:formalSemantics10 a markup:ReferencedPublication ;
+    cit:citedEdition "XQuery 1.0 and XPath 2.0 Formal Semantics (Second Edition), 14 December 2010" ;
+    rdfs:label "Formal Semantics Second Edition"@en ;
+    rdfs:comment "Section 4 of this recommendation is normalization and inference. OWL 2 DL does not state those rules. They are recorded, not encoded as classes. https://hiltonroscoe.com/ns/gufo/xqsem# models this edition. That ontology is not imported because the owner axioms below are false. xqsem:QueryModule is a prolog plus one query body and is disjoint from a core expression, a library module, and a prolog. Those owner axioms hold of xqup:UpdateModule. False axiom: xqsem:hasQueryBody has domain xqsem:QueryModule and range xqsem:CoreExpression, and it relates a query module to the core expression that is its body after normalization. xqsem:CoreExpression denotes a value of the 14 December 2010 data model. An update module's query body may be an updating expression, whose result is a pending update list. xqsem:FunctionDeclaration is disjoint from a core expression, an auxiliary function, and a variable declaration. The disjointness holds of xqup:UpdatingFunctionDeclaration. False axiom: the body expression required by its definition, a prolog declaration of a user function, with a signature and a body expression. XQuery Update Facility 1.0 section 2.2.3 allows external on an updating function declaration, and that form has no body expression. False axiom: xqsem:XQuery10Language skos:definition states that it is the query language whose modules this recommendation gives a meaning and that it embeds the XPath 2.0 language. xqsem:XQuery10Language is disjoint from xqsem:FormalSemanticsLanguage and xqsem:CoreLanguage. xqup:UpdateFacilityLanguage is the 17 March 2011 extension of XQuery 1.0, not that language. This version is http://www.w3.org/TR/2010/REC-xquery-semantics-20101214/."@en .
+
+xqup:requirementsNote a markup:ReferencedPublication ;
+    cit:citedEdition "XQuery Update Facility 1.0 Requirements, W3C Note 25 January 2011" ;
+    rdfs:label "Update Facility requirements note"@en ;
+    rdfs:comment "Requirements, not the language. The recommendation's bibliography names this note. http://www.w3.org/TR/2011/NOTE-xquery-update-10-requirements-20110125/."@en .
+
+xqup:requirementsCr a markup:ReferencedPublication ;
+    cit:citedEdition "XQuery Update Facility 1.0 Requirements, W3C Candidate Recommendation 14 March 2008" ;
+    rdfs:label "Update Facility requirements candidate recommendation"@en ;
+    rdfs:comment "Requirements, not the language. https://www.w3.org/TR/2008/CR-xquery-update-10-requirements-20080314/ . The recommendation's latest-version link does not make this candidate recommendation the incorporated edition."@en .
+
+xqup:useCases a markup:ReferencedPublication ;
+    cit:citedEdition "XQuery Update Facility 1.0 Use Cases, W3C Note 25 January 2011" ;
+    rdfs:label "Update Facility use cases"@en ;
+    rdfs:comment "Non-normative. Not the language."@en .
+
+xqup:rfc2119 a markup:ReferencedPublication ;
+    cit:citedEdition "Key words for use in RFCs to Indicate Requirement Levels, IETF RFC 2119" ;
+    rdfs:label "RFC 2119"@en ;
+    rdfs:comment "The keywords this recommendation uses are xqup:mustLevel, xqup:mayLevel, and xqup:shouldLevel. http://www.ietf.org/rfc/rfc2119.txt."@en .
+
+xqup:xmlEdition a markup:ReferencedPublication ;
+    cit:citedEdition "No dated XML edition is a normative reference of XQuery Update Facility 1.0" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xml#> ;
+    rdfs:label "XML edition not named by this recommendation"@en ;
+    rdfs:comment "Not imported and not subclassed. False axiom: xml1:Element rdfs:subClassOf gufo:FunctionalComplex, and its definition states that it is a tagged logical node. The element that spells an update is aligned from the expression classes."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xml#> cit:modeledEdition "XML 1.0 (Fifth Edition), 26 November 2008" .
