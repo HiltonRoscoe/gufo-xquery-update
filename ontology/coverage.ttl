@@ -1,0 +1,650 @@
+@prefix xqup: <https://hiltonroscoe.com/ns/gufo/xqup#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xqup#coverage> a owl:Ontology ;
+    dc:title "gUFO-XQuery Update Facility 1.0 clause coverage"@en ;
+    rdfs:comment "One registry entry per manifest leaf. Not part of the reasoned ontology."@en .
+
+xqup:Coverage-xquery-update-facility-1-0 a cov:ClauseCoverage ;
+    cov:clauseNumber "xquery-update-facility-1-0" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqup:UpdateFacilityRecommendation ;
+    cov:addressedBy xqup:UpdateFacilityLanguage ;
+    rdfs:label "XQuery Update Facility 1.0 coverage"@en .
+
+xqup:Coverage-w3c-recommendation-17-march-2011 a cov:ClauseCoverage ;
+    cov:clauseNumber "w3c-recommendation-17-march-2011" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqup:UpdateFacilityRecommendation ;
+    rdfs:label "W3C Recommendation 17 March 2011 coverage"@en .
+
+xqup:Coverage-abstract a cov:ClauseCoverage ;
+    cov:clauseNumber "abstract" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqup:UpdateFacilityLanguage ;
+    rdfs:label "Abstract coverage"@en .
+
+xqup:Coverage-status-of-this-document a cov:ClauseCoverage ;
+    cov:clauseNumber "status-of-this-document" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The status section names the W3C process and the publication date 17 March 2011. The publication individual is xqup:UpdateFacilityRecommendation. The status prose adds no construct." ;
+    rdfs:label "Status of this Document coverage"@en .
+
+xqup:Coverage-table-of-contents a cov:ClauseCoverage ;
+    cov:clauseNumber "table-of-contents" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The table of contents lists headings. Each heading that states a construct is its own clause." ;
+    rdfs:label "Table of Contents coverage"@en .
+
+xqup:Coverage-appendices a cov:ClauseCoverage ;
+    cov:clauseNumber "appendices" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The appendices heading lists the annexes. Each annex is its own clause." ;
+    rdfs:label "Appendices coverage"@en .
+
+xqup:Coverage-1-introduction a cov:ClauseCoverage ;
+    cov:clauseNumber "1-introduction" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqup:UpdateFacilityLanguage ;
+    rdfs:label "1 Introduction coverage"@en .
+
+xqup:Coverage-1-1-terminology a cov:ClauseCoverage ;
+    cov:clauseNumber "1-1-terminology" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqup:ImpliedNamespaceBinding ;
+    cov:addressedBy xqup:NamespaceBindingConflict ;
+    rdfs:label "1.1 Terminology coverage"@en .
+
+xqup:Coverage-dt-conflict a cov:ClauseCoverage ;
+    cov:clauseNumber "dt-conflict" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqup:Expression ;
+    cov:addressedBy xqup:ExpressionKind ;
+    cov:addressedBy xqup:UpdatingExpression ;
+    cov:addressedBy xqup:SimpleExpression ;
+    cov:addressedBy xqup:VacuousExpression ;
+    cov:addressedBy xqup:BasicUpdatingExpression ;
+    rdfs:label "2 Extensions to XQuery 1.0 coverage"@en .
+
+xqup:Coverage-dt-vacuous-expression a cov:ClauseCoverage ;
+    cov:clauseNumber "dt-vacuous-expression" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqup:PendingUpdateList ;
+    cov:addressedBy xqup:Snapshot ;
+    cov:addressedBy xqup:UpdateRun ;
+    cov:addressedBy xqup:ApplyUpdates ;
+    rdfs:label "2.1 Extensions to the Processing Model coverage"@en .
+
+xqup:Coverage-dt-snapshot a cov:ClauseCoverage ;
+    cov:clauseNumber "dt-snapshot" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqup:RevalidationDeclaration ;
+    cov:addressedBy xqup:SimpleVariableInitializer ;
+    cov:addressedBy xqup:UpdatingFunctionDeclaration ;
+    rdfs:label "2.2 Extensions to the Prolog coverage"@en .
+
+xqup:Coverage-2-2-1-revalidation-declaration a cov:ClauseCoverage ;
+    cov:clauseNumber "2-2-1-revalidation-declaration" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqup:RevalidationDeclaration ;
+    cov:addressedBy xqup:RevalidationMode ;
+    rdfs:label "2.2.1 Revalidation Declaration coverage"@en .
+
+xqup:Coverage-section a cov:ClauseCoverage ;
+    cov:clauseNumber "section" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This heading is an empty grammar scrap emitted by the extractor. The update productions are the expression classes of section 2.4. The other productions are XQuery 1.0 expression classes. They are not redeclared. False axiom: xquery31:QueryBody skos:definition states that its value is one sequence. There is no ontology of XQuery 1.0 Second Edition, 14 December 2010." ;
+    rdfs:label "section coverage"@en .
+
+xqup:Coverage-dt-revalidation-decl a cov:ClauseCoverage ;
+    cov:clauseNumber "dt-revalidation-decl" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqup:SimpleVariableInitializer ;
+    rdfs:label "2.2.2 Variable Declaration coverage"@en .
+
+xqup:Coverage-2-2-3-function-declaration a cov:ClauseCoverage ;
+    cov:clauseNumber "2-2-3-function-declaration" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqup:UpdatingFunctionDeclaration ;
+    rdfs:label "2.2.3 Function Declaration coverage"@en .
+
+xqup:Coverage-section-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "section-2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This heading is an empty grammar scrap emitted by the extractor. The update productions are the expression classes of section 2.4. The other productions are XQuery 1.0 expression classes. They are not redeclared. False axiom: xquery31:QueryBody skos:definition states that its value is one sequence. There is no ontology of XQuery 1.0 Second Edition, 14 December 2010." ;
+    rdfs:label "section-2 coverage"@en .
+
+xqup:Coverage-dt-updating-function a cov:ClauseCoverage ;
+    cov:clauseNumber "dt-updating-function" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqup:UpdateStaticContext ;
+    cov:addressedBy xqup:RevalidationMode ;
+    rdfs:label "2.3 Extensions to the Static Context coverage"@en .
+
+xqup:Coverage-dt-revalidation-mode a cov:ClauseCoverage ;
+    cov:clauseNumber "dt-revalidation-mode" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqup:InsertExpression ;
+    cov:addressedBy xqup:DeleteExpression ;
+    cov:addressedBy xqup:ReplaceExpression ;
+    cov:addressedBy xqup:RenameExpression ;
+    cov:addressedBy xqup:TransformExpression ;
+    rdfs:label "2.4 New Kinds of Expressions coverage"@en .
+
+xqup:Coverage-section-3 a cov:ClauseCoverage ;
+    cov:clauseNumber "section-3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This heading is an empty grammar scrap emitted by the extractor. The update productions are the expression classes of section 2.4. The other productions are XQuery 1.0 expression classes. They are not redeclared. False axiom: xquery31:QueryBody skos:definition states that its value is one sequence. There is no ontology of XQuery 1.0 Second Edition, 14 December 2010." ;
+    rdfs:label "section-3 coverage"@en .
+
+xqup:Coverage-doc-xquery-ExprSingle a cov:ClauseCoverage ;
+    cov:clauseNumber "doc-xquery-ExprSingle" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqup:InsertExpression ;
+    rdfs:label "2.4.1 Insert coverage"@en .
+
+xqup:Coverage-section-4 a cov:ClauseCoverage ;
+    cov:clauseNumber "section-4" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This heading is an empty grammar scrap emitted by the extractor. The update productions are the expression classes of section 2.4. The other productions are XQuery 1.0 expression classes. They are not redeclared. False axiom: xquery31:QueryBody skos:definition states that its value is one sequence. There is no ontology of XQuery 1.0 Second Edition, 14 December 2010." ;
+    rdfs:label "section-4 coverage"@en .
+
+xqup:Coverage-doc-xquery-TargetExpr a cov:ClauseCoverage ;
+    cov:clauseNumber "doc-xquery-TargetExpr" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqup:DeleteExpression ;
+    rdfs:label "2.4.2 Delete coverage"@en .
+
+xqup:Coverage-section-5 a cov:ClauseCoverage ;
+    cov:clauseNumber "section-5" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This heading is an empty grammar scrap emitted by the extractor. The update productions are the expression classes of section 2.4. The other productions are XQuery 1.0 expression classes. They are not redeclared. False axiom: xquery31:QueryBody skos:definition states that its value is one sequence. There is no ontology of XQuery 1.0 Second Edition, 14 December 2010." ;
+    rdfs:label "section-5 coverage"@en .
+
+xqup:Coverage-noid_d4e1339_doc-xquery-_no-id a cov:ClauseCoverage ;
+    cov:clauseNumber "noid_d4e1339.doc-xquery-_no-id" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqup:ReplaceExpression ;
+    rdfs:label "2.4.3 Replace coverage"@en .
+
+xqup:Coverage-section-6 a cov:ClauseCoverage ;
+    cov:clauseNumber "section-6" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This heading is an empty grammar scrap emitted by the extractor. The update productions are the expression classes of section 2.4. The other productions are XQuery 1.0 expression classes. They are not redeclared. False axiom: xquery31:QueryBody skos:definition states that its value is one sequence. There is no ontology of XQuery 1.0 Second Edition, 14 December 2010." ;
+    rdfs:label "section-6 coverage"@en .
+
+xqup:Coverage-noid_d4e1449_doc-xquery-_no-id a cov:ClauseCoverage ;
+    cov:clauseNumber "noid_d4e1449.doc-xquery-_no-id" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqup:ReplaceNodeExpression ;
+    rdfs:label "2.4.3.1 Replacing a Node coverage"@en .
+
+xqup:Coverage-2-4-3-2-replacing-the-value-of-a-node a cov:ClauseCoverage ;
+    cov:clauseNumber "2-4-3-2-replacing-the-value-of-a-node" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqup:ReplaceValueExpression ;
+    rdfs:label "2.4.3.2 Replacing the Value of a Node coverage"@en .
+
+xqup:Coverage-2-4-4-rename a cov:ClauseCoverage ;
+    cov:clauseNumber "2-4-4-rename" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqup:RenameExpression ;
+    rdfs:label "2.4.4 Rename coverage"@en .
+
+xqup:Coverage-section-7 a cov:ClauseCoverage ;
+    cov:clauseNumber "section-7" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This heading is an empty grammar scrap emitted by the extractor. The update productions are the expression classes of section 2.4. The other productions are XQuery 1.0 expression classes. They are not redeclared. False axiom: xquery31:QueryBody skos:definition states that its value is one sequence. There is no ontology of XQuery 1.0 Second Edition, 14 December 2010." ;
+    rdfs:label "section-7 coverage"@en .
+
+xqup:Coverage-doc-xquery-NewNameExpr a cov:ClauseCoverage ;
+    cov:clauseNumber "doc-xquery-NewNameExpr" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqup:TransformExpression ;
+    rdfs:label "2.4.5 Transform coverage"@en .
+
+xqup:Coverage-section-8 a cov:ClauseCoverage ;
+    cov:clauseNumber "section-8" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This heading is an empty grammar scrap emitted by the extractor. The update productions are the expression classes of section 2.4. The other productions are XQuery 1.0 expression classes. They are not redeclared. False axiom: xquery31:QueryBody skos:definition states that its value is one sequence. There is no ontology of XQuery 1.0 Second Edition, 14 December 2010." ;
+    rdfs:label "section-8 coverage"@en .
+
+xqup:Coverage-doc-xquery-TransformExpr a cov:ClauseCoverage ;
+    cov:clauseNumber "doc-xquery-TransformExpr" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqup:CompatibilityConstraint ;
+    rdfs:label "2.4.6 Compatibility of Updating Expressions coverage"@en .
+
+xqup:Coverage-2-5-extensions-to-existing-expressions a cov:ClauseCoverage ;
+    cov:clauseNumber "2-5-extensions-to-existing-expressions" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "XQuery Update Facility 1.0 extends XQuery 1.0: An XML Query Language (Second Edition), 14 December 2010. gufo-xquery31 at c99fe3e18f7c6c388a0f9e24cd2f240938327009 models XQuery 3.1: An XML Query Language, W3C Recommendation 21 March 2017. Those IRIs are not imported and the host expression classes are not redeclared. False axiom: xquery31:QueryBody skos:definition states that its value is one sequence. False axiom: xquery31:FlworExpression skos:definition states that a FLWOR returns one sequence after window, group, and count clauses, which this recommendation's XQuery 1.0 FLWOR does not have." ;
+    rdfs:label "2.5 Extensions to Existing Expressions coverage"@en .
+
+xqup:Coverage-2-5-1-flwor-expression a cov:ClauseCoverage ;
+    cov:clauseNumber "2-5-1-flwor-expression" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "XQuery Update Facility 1.0 extends XQuery 1.0: An XML Query Language (Second Edition), 14 December 2010. gufo-xquery31 at c99fe3e18f7c6c388a0f9e24cd2f240938327009 models XQuery 3.1: An XML Query Language, W3C Recommendation 21 March 2017. Those IRIs are not imported and the host expression classes are not redeclared. False axiom: xquery31:QueryBody skos:definition states that its value is one sequence. False axiom: xquery31:FlworExpression skos:definition states that a FLWOR returns one sequence after window, group, and count clauses, which this recommendation's XQuery 1.0 FLWOR does not have." ;
+    rdfs:label "2.5.1 FLWOR Expression coverage"@en .
+
+xqup:Coverage-2-5-2-typeswitch-expression a cov:ClauseCoverage ;
+    cov:clauseNumber "2-5-2-typeswitch-expression" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "XQuery Update Facility 1.0 extends XQuery 1.0: An XML Query Language (Second Edition), 14 December 2010. gufo-xquery31 at c99fe3e18f7c6c388a0f9e24cd2f240938327009 models XQuery 3.1: An XML Query Language, W3C Recommendation 21 March 2017. Those IRIs are not imported and the host expression classes are not redeclared. False axiom: xquery31:QueryBody skos:definition states that its value is one sequence. False axiom: xquery31:FlworExpression skos:definition states that a FLWOR returns one sequence after window, group, and count clauses, which this recommendation's XQuery 1.0 FLWOR does not have." ;
+    rdfs:label "2.5.2 Typeswitch Expression coverage"@en .
+
+xqup:Coverage-2-5-3-conditional-expression a cov:ClauseCoverage ;
+    cov:clauseNumber "2-5-3-conditional-expression" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "XQuery Update Facility 1.0 extends XQuery 1.0: An XML Query Language (Second Edition), 14 December 2010. gufo-xquery31 at c99fe3e18f7c6c388a0f9e24cd2f240938327009 models XQuery 3.1: An XML Query Language, W3C Recommendation 21 March 2017. Those IRIs are not imported and the host expression classes are not redeclared. False axiom: xquery31:QueryBody skos:definition states that its value is one sequence. False axiom: xquery31:FlworExpression skos:definition states that a FLWOR returns one sequence after window, group, and count clauses, which this recommendation's XQuery 1.0 FLWOR does not have." ;
+    rdfs:label "2.5.3 Conditional Expression coverage"@en .
+
+xqup:Coverage-2-5-4-comma-expression a cov:ClauseCoverage ;
+    cov:clauseNumber "2-5-4-comma-expression" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "XQuery Update Facility 1.0 extends XQuery 1.0: An XML Query Language (Second Edition), 14 December 2010. gufo-xquery31 at c99fe3e18f7c6c388a0f9e24cd2f240938327009 models XQuery 3.1: An XML Query Language, W3C Recommendation 21 March 2017. Those IRIs are not imported and the host expression classes are not redeclared. False axiom: xquery31:QueryBody skos:definition states that its value is one sequence. False axiom: xquery31:FlworExpression skos:definition states that a FLWOR returns one sequence after window, group, and count clauses, which this recommendation's XQuery 1.0 FLWOR does not have." ;
+    rdfs:label "2.5.4 Comma Expression coverage"@en .
+
+xqup:Coverage-2-5-5-parenthesized-expression a cov:ClauseCoverage ;
+    cov:clauseNumber "2-5-5-parenthesized-expression" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "XQuery Update Facility 1.0 extends XQuery 1.0: An XML Query Language (Second Edition), 14 December 2010. gufo-xquery31 at c99fe3e18f7c6c388a0f9e24cd2f240938327009 models XQuery 3.1: An XML Query Language, W3C Recommendation 21 March 2017. Those IRIs are not imported and the host expression classes are not redeclared. False axiom: xquery31:QueryBody skos:definition states that its value is one sequence. False axiom: xquery31:FlworExpression skos:definition states that a FLWOR returns one sequence after window, group, and count clauses, which this recommendation's XQuery 1.0 FLWOR does not have." ;
+    rdfs:label "2.5.5 Parenthesized Expression coverage"@en .
+
+xqup:Coverage-2-5-6-function-call a cov:ClauseCoverage ;
+    cov:clauseNumber "2-5-6-function-call" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqup:UpdatingFunctionCall ;
+    rdfs:label "2.5.6 Function Call coverage"@en .
+
+xqup:Coverage-2-5-7-other-expressions a cov:ClauseCoverage ;
+    cov:clauseNumber "2-5-7-other-expressions" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "XQuery Update Facility 1.0 extends XQuery 1.0: An XML Query Language (Second Edition), 14 December 2010. gufo-xquery31 at c99fe3e18f7c6c388a0f9e24cd2f240938327009 models XQuery 3.1: An XML Query Language, W3C Recommendation 21 March 2017. Those IRIs are not imported and the host expression classes are not redeclared. False axiom: xquery31:QueryBody skos:definition states that its value is one sequence. False axiom: xquery31:FlworExpression skos:definition states that a FLWOR returns one sequence after window, group, and count clauses, which this recommendation's XQuery 1.0 FLWOR does not have." ;
+    rdfs:label "2.5.7 Other Expressions coverage"@en .
+
+xqup:Coverage-2-6-extensions-to-built-in-function-library a cov:ClauseCoverage ;
+    cov:clauseNumber "2-6-extensions-to-built-in-function-library" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqup:PutCall ;
+    rdfs:label "2.6 Extensions to Built-in Function Library coverage"@en .
+
+xqup:Coverage-2-6-1-fn-put a cov:ClauseCoverage ;
+    cov:clauseNumber "2-6-1-fn-put" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqup:PutCall ;
+    cov:addressedBy xqup:PutPrimitive ;
+    rdfs:label "2.6.1 fn:put coverage"@en .
+
+xqup:Coverage-3-update-operations a cov:ClauseCoverage ;
+    cov:clauseNumber "3-update-operations" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqup:UpdatePrimitive ;
+    cov:addressedBy xqup:UpdateRoutine ;
+    rdfs:label "3 Update Operations coverage"@en .
+
+xqup:Coverage-3-1-update-primitives a cov:ClauseCoverage ;
+    cov:clauseNumber "3-1-update-primitives" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqup:UpdatePrimitive ;
+    cov:addressedBy xqup:UpdatePrimitiveKind ;
+    rdfs:label "3.1 Update Primitives coverage"@en .
+
+xqup:Coverage-3-1-1-upd-insertbefore a cov:ClauseCoverage ;
+    cov:clauseNumber "3-1-1-upd-insertbefore" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqup:InsertBefore ;
+    rdfs:label "3.1.1 upd:insertBefore coverage"@en .
+
+xqup:Coverage-3-1-2-upd-insertafter a cov:ClauseCoverage ;
+    cov:clauseNumber "3-1-2-upd-insertafter" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqup:InsertAfter ;
+    rdfs:label "3.1.2 upd:insertAfter coverage"@en .
+
+xqup:Coverage-3-1-3-upd-insertinto a cov:ClauseCoverage ;
+    cov:clauseNumber "3-1-3-upd-insertinto" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqup:InsertInto ;
+    rdfs:label "3.1.3 upd:insertInto coverage"@en .
+
+xqup:Coverage-3-1-4-upd-insertintoasfirst a cov:ClauseCoverage ;
+    cov:clauseNumber "3-1-4-upd-insertintoasfirst" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqup:InsertIntoAsFirst ;
+    rdfs:label "3.1.4 upd:insertIntoAsFirst coverage"@en .
+
+xqup:Coverage-3-1-5-upd-insertintoaslast a cov:ClauseCoverage ;
+    cov:clauseNumber "3-1-5-upd-insertintoaslast" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqup:InsertIntoAsLast ;
+    rdfs:label "3.1.5 upd:insertIntoAsLast coverage"@en .
+
+xqup:Coverage-3-1-6-upd-insertattributes a cov:ClauseCoverage ;
+    cov:clauseNumber "3-1-6-upd-insertattributes" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqup:InsertAttributes ;
+    rdfs:label "3.1.6 upd:insertAttributes coverage"@en .
+
+xqup:Coverage-3-1-7-upd-delete a cov:ClauseCoverage ;
+    cov:clauseNumber "3-1-7-upd-delete" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqup:DeleteNodes ;
+    rdfs:label "3.1.7 upd:delete coverage"@en .
+
+xqup:Coverage-3-1-8-upd-replacenode a cov:ClauseCoverage ;
+    cov:clauseNumber "3-1-8-upd-replacenode" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqup:ReplaceNodePrimitive ;
+    rdfs:label "3.1.8 upd:replaceNode coverage"@en .
+
+xqup:Coverage-3-1-9-upd-replacevalue a cov:ClauseCoverage ;
+    cov:clauseNumber "3-1-9-upd-replacevalue" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqup:ReplaceValuePrimitive ;
+    rdfs:label "3.1.9 upd:replaceValue coverage"@en .
+
+xqup:Coverage-3-1-10-upd-replaceelementcontent a cov:ClauseCoverage ;
+    cov:clauseNumber "3-1-10-upd-replaceelementcontent" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqup:ReplaceElementContent ;
+    rdfs:label "3.1.10 upd:replaceElementContent coverage"@en .
+
+xqup:Coverage-3-1-11-upd-rename a cov:ClauseCoverage ;
+    cov:clauseNumber "3-1-11-upd-rename" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqup:RenamePrimitive ;
+    rdfs:label "3.1.11 upd:rename coverage"@en .
+
+xqup:Coverage-3-1-12-upd-put a cov:ClauseCoverage ;
+    cov:clauseNumber "3-1-12-upd-put" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqup:PutPrimitive ;
+    rdfs:label "3.1.12 upd:put coverage"@en .
+
+xqup:Coverage-3-2-update-routines a cov:ClauseCoverage ;
+    cov:clauseNumber "3-2-update-routines" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqup:UpdateRoutine ;
+    rdfs:label "3.2 Update Routines coverage"@en .
+
+xqup:Coverage-3-2-1-upd-mergeupdates a cov:ClauseCoverage ;
+    cov:clauseNumber "3-2-1-upd-mergeupdates" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqup:MergeUpdates ;
+    rdfs:label "3.2.1 upd:mergeUpdates coverage"@en .
+
+xqup:Coverage-3-2-2-upd-applyupdates a cov:ClauseCoverage ;
+    cov:clauseNumber "3-2-2-upd-applyupdates" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqup:ApplyUpdates ;
+    rdfs:label "3.2.2 upd:applyUpdates coverage"@en .
+
+xqup:Coverage-3-2-3-upd-revalidate a cov:ClauseCoverage ;
+    cov:clauseNumber "3-2-3-upd-revalidate" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This routine rewrites type annotations or namespace bindings on nodes. The node and type classes belong to XQuery 1.0 and XPath 2.0 Data Model (XDM) (Second Edition), 14 December 2010. https://hiltonroscoe.com/ns/gufo/xdm# models XQuery and XPath Data Model 3.1, 21 March 2017, so it is not imported and the node classes are not redeclared. The rewrite is an ordered procedure, which OWL 2 DL does not state." ;
+    rdfs:label "3.2.3 upd:revalidate coverage"@en .
+
+xqup:Coverage-3-2-4-upd-removetype a cov:ClauseCoverage ;
+    cov:clauseNumber "3-2-4-upd-removetype" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This routine rewrites type annotations or namespace bindings on nodes. The node and type classes belong to XQuery 1.0 and XPath 2.0 Data Model (XDM) (Second Edition), 14 December 2010. https://hiltonroscoe.com/ns/gufo/xdm# models XQuery and XPath Data Model 3.1, 21 March 2017, so it is not imported and the node classes are not redeclared. The rewrite is an ordered procedure, which OWL 2 DL does not state." ;
+    rdfs:label "3.2.4 upd:removeType coverage"@en .
+
+xqup:Coverage-dt-mark a cov:ClauseCoverage ;
+    cov:clauseNumber "dt-mark" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This routine rewrites type annotations or namespace bindings on nodes. The node and type classes belong to XQuery 1.0 and XPath 2.0 Data Model (XDM) (Second Edition), 14 December 2010. https://hiltonroscoe.com/ns/gufo/xdm# models XQuery and XPath Data Model 3.1, 21 March 2017, so it is not imported and the node classes are not redeclared. The rewrite is an ordered procedure, which OWL 2 DL does not state." ;
+    rdfs:label "3.2.5 upd:setToUntyped coverage"@en .
+
+xqup:Coverage-3-2-6-upd-propagatenamespace a cov:ClauseCoverage ;
+    cov:clauseNumber "3-2-6-upd-propagatenamespace" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This routine rewrites type annotations or namespace bindings on nodes. The node and type classes belong to XQuery 1.0 and XPath 2.0 Data Model (XDM) (Second Edition), 14 December 2010. https://hiltonroscoe.com/ns/gufo/xdm# models XQuery and XPath Data Model 3.1, 21 March 2017, so it is not imported and the node classes are not redeclared. The rewrite is an ordered procedure, which OWL 2 DL does not state." ;
+    rdfs:label "3.2.6 upd:propagateNamespace coverage"@en .
+
+xqup:Coverage-4-static-typing-feature a cov:ClauseCoverage ;
+    cov:clauseNumber "4-static-typing-feature" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "These rules are normalization judgments and inference rules of XQuery 1.0 and XPath 2.0 Formal Semantics (Second Edition), 14 December 2010. OWL 2 DL does not state those inference rules." ;
+    rdfs:label "4 Static Typing Feature coverage"@en .
+
+xqup:Coverage-4-1-overview-and-notations a cov:ClauseCoverage ;
+    cov:clauseNumber "4-1-overview-and-notations" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "These rules are normalization judgments and inference rules of XQuery 1.0 and XPath 2.0 Formal Semantics (Second Edition), 14 December 2010. OWL 2 DL does not state those inference rules." ;
+    rdfs:label "4.1 Overview and notations coverage"@en .
+
+xqup:Coverage-jd_has_type a cov:ClauseCoverage ;
+    cov:clauseNumber "jd_has_type" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "These rules are normalization judgments and inference rules of XQuery 1.0 and XPath 2.0 Formal Semantics (Second Edition), 14 December 2010. OWL 2 DL does not state those inference rules." ;
+    rdfs:label "4.2 Change to Static Typing Rules of XQuery 1.0 coverage"@en .
+
+xqup:Coverage-4-3-core-grammar a cov:ClauseCoverage ;
+    cov:clauseNumber "4-3-core-grammar" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "These rules are normalization judgments and inference rules of XQuery 1.0 and XPath 2.0 Formal Semantics (Second Edition), 14 December 2010. OWL 2 DL does not state those inference rules." ;
+    rdfs:label "4.3 Core Grammar coverage"@en .
+
+xqup:Coverage-section-9 a cov:ClauseCoverage ;
+    cov:clauseNumber "section-9" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This heading is an empty grammar scrap emitted by the extractor. The update productions are the expression classes of section 2.4. The other productions are XQuery 1.0 expression classes. They are not redeclared. False axiom: xquery31:QueryBody skos:definition states that its value is one sequence. There is no ontology of XQuery 1.0 Second Edition, 14 December 2010." ;
+    rdfs:label "section-9 coverage"@en .
+
+xqup:Coverage-prod-core-VarName a cov:ClauseCoverage ;
+    cov:clauseNumber "prod-core-VarName" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "These rules are normalization judgments and inference rules of XQuery 1.0 and XPath 2.0 Formal Semantics (Second Edition), 14 December 2010. OWL 2 DL does not state those inference rules." ;
+    rdfs:label "4.4 XQuery Update Facility 1.0 Prolog coverage"@en .
+
+xqup:Coverage-4-5-xquery-update-facility-1-0-expressions a cov:ClauseCoverage ;
+    cov:clauseNumber "4-5-xquery-update-facility-1-0-expressions" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "These rules are normalization judgments and inference rules of XQuery 1.0 and XPath 2.0 Formal Semantics (Second Edition), 14 December 2010. OWL 2 DL does not state those inference rules." ;
+    rdfs:label "4.5 XQuery Update Facility 1.0 Expressions coverage"@en .
+
+xqup:Coverage-4-5-1-insert a cov:ClauseCoverage ;
+    cov:clauseNumber "4-5-1-insert" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "These rules are normalization judgments and inference rules of XQuery 1.0 and XPath 2.0 Formal Semantics (Second Edition), 14 December 2010. OWL 2 DL does not state those inference rules." ;
+    rdfs:label "4.5.1 Insert coverage"@en .
+
+xqup:Coverage-4-5-2-delete a cov:ClauseCoverage ;
+    cov:clauseNumber "4-5-2-delete" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "These rules are normalization judgments and inference rules of XQuery 1.0 and XPath 2.0 Formal Semantics (Second Edition), 14 December 2010. OWL 2 DL does not state those inference rules." ;
+    rdfs:label "4.5.2 Delete coverage"@en .
+
+xqup:Coverage-4-5-3-replace a cov:ClauseCoverage ;
+    cov:clauseNumber "4-5-3-replace" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "These rules are normalization judgments and inference rules of XQuery 1.0 and XPath 2.0 Formal Semantics (Second Edition), 14 December 2010. OWL 2 DL does not state those inference rules." ;
+    rdfs:label "4.5.3 Replace coverage"@en .
+
+xqup:Coverage-4-5-4-rename a cov:ClauseCoverage ;
+    cov:clauseNumber "4-5-4-rename" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "These rules are normalization judgments and inference rules of XQuery 1.0 and XPath 2.0 Formal Semantics (Second Edition), 14 December 2010. OWL 2 DL does not state those inference rules." ;
+    rdfs:label "4.5.4 Rename coverage"@en .
+
+xqup:Coverage-4-5-5-transform a cov:ClauseCoverage ;
+    cov:clauseNumber "4-5-5-transform" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "These rules are normalization judgments and inference rules of XQuery 1.0 and XPath 2.0 Formal Semantics (Second Edition), 14 December 2010. OWL 2 DL does not state those inference rules." ;
+    rdfs:label "4.5.5 Transform coverage"@en .
+
+xqup:Coverage-4-5-6-examples a cov:ClauseCoverage ;
+    cov:clauseNumber "4-5-6-examples" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The examples illustrate the static-typing judgments. Those judgments are inference rules, which OWL 2 DL does not state." ;
+    rdfs:label "4.5.6 Examples coverage"@en .
+
+xqup:Coverage-5-conformance a cov:ClauseCoverage ;
+    cov:clauseNumber "5-conformance" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqup:RequirementKeyword ;
+    cov:addressedBy xqup:MinimalConformance ;
+    rdfs:label "5 Conformance coverage"@en .
+
+xqup:Coverage-should a cov:ClauseCoverage ;
+    cov:clauseNumber "should" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqup:MinimalConformance ;
+    rdfs:label "5.1 Minimal Conformance coverage"@en .
+
+xqup:Coverage-5-2-optional-features a cov:ClauseCoverage ;
+    cov:clauseNumber "5-2-optional-features" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "An implementation may support optional features of XQuery 1.0 Second Edition, 14 December 2010. gufo-xquery31 models optional features of XQuery 3.1, 21 March 2017. Those classes are not imported and are not redeclared. The Update Facility Static Typing Feature is xqup:StaticTypingFeature, a different class." ;
+    rdfs:label "5.2 Optional Features coverage"@en .
+
+xqup:Coverage-5-2-1-update-facility-static-typing-feature a cov:ClauseCoverage ;
+    cov:clauseNumber "5-2-1-update-facility-static-typing-feature" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqup:StaticTypingFeature ;
+    rdfs:label "5.2.1 Update Facility Static Typing Feature coverage"@en .
+
+xqup:Coverage-upd-static-typing-feature a cov:ClauseCoverage ;
+    cov:clauseNumber "upd-static-typing-feature" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqup:XQueryXConformance ;
+    rdfs:label "6 XQueryX Conformance coverage"@en .
+
+xqup:Coverage-a-ebnf-for-xquery-1-0-grammar-with-update-extensions a cov:ClauseCoverage ;
+    cov:clauseNumber "a-ebnf-for-xquery-1-0-grammar-with-update-extensions" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Appendix A repeats the XQuery 1.0 grammar and adds the update productions. The update productions are the expression classes of section 2.4. The remaining productions are XQuery 1.0 expression classes. XQuery Update Facility 1.0 extends XQuery 1.0: An XML Query Language (Second Edition), 14 December 2010. gufo-xquery31 at c99fe3e18f7c6c388a0f9e24cd2f240938327009 models XQuery 3.1: An XML Query Language, W3C Recommendation 21 March 2017. Those IRIs are not imported and the host expression classes are not redeclared. False axiom: xquery31:QueryBody skos:definition states that its value is one sequence. False axiom: xquery31:FlworExpression skos:definition states that a FLWOR returns one sequence after window, group, and count clauses, which this recommendation's XQuery 1.0 FLWOR does not have." ;
+    rdfs:label "A EBNF for XQuery 1.0 Grammar with Update extensions coverage"@en .
+
+xqup:Coverage-section-10 a cov:ClauseCoverage ;
+    cov:clauseNumber "section-10" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This heading is an empty grammar scrap emitted by the extractor. The update productions are the expression classes of section 2.4. The other productions are XQuery 1.0 expression classes. They are not redeclared. False axiom: xquery31:QueryBody skos:definition states that its value is one sequence. There is no ontology of XQuery 1.0 Second Edition, 14 December 2010." ;
+    rdfs:label "section-10 coverage"@en .
+
+xqup:Coverage-prod-xquery-TransformExpr a cov:ClauseCoverage ;
+    cov:clauseNumber "prod-xquery-TransformExpr" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The terminal symbols are the character classes of the XQuery 1.0 grammar. OWL 2 DL does not state those lexical productions. XQuery Update Facility 1.0 extends XQuery 1.0: An XML Query Language (Second Edition), 14 December 2010. gufo-xquery31 at c99fe3e18f7c6c388a0f9e24cd2f240938327009 models XQuery 3.1: An XML Query Language, W3C Recommendation 21 March 2017. Those IRIs are not imported and the host expression classes are not redeclared. False axiom: xquery31:QueryBody skos:definition states that its value is one sequence. False axiom: xquery31:FlworExpression skos:definition states that a FLWOR returns one sequence after window, group, and count clauses, which this recommendation's XQuery 1.0 FLWOR does not have." ;
+    rdfs:label "A.1 Terminal Symbols coverage"@en .
+
+xqup:Coverage-section-11 a cov:ClauseCoverage ;
+    cov:clauseNumber "section-11" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This heading is an empty grammar scrap emitted by the extractor. The update productions are the expression classes of section 2.4. The other productions are XQuery 1.0 expression classes. They are not redeclared. False axiom: xquery31:QueryBody skos:definition states that its value is one sequence. There is no ontology of XQuery 1.0 Second Edition, 14 December 2010." ;
+    rdfs:label "section-11 coverage"@en .
+
+xqup:Coverage-prod-xquery-Char a cov:ClauseCoverage ;
+    cov:clauseNumber "prod-xquery-Char" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This heading is an empty grammar scrap emitted by the extractor. The update productions are the expression classes of section 2.4. The other productions are XQuery 1.0 expression classes. They are not redeclared. False axiom: xquery31:QueryBody skos:definition states that its value is one sequence. There is no ontology of XQuery 1.0 Second Edition, 14 December 2010." ;
+    rdfs:label "prod-xquery-Char coverage"@en .
+
+xqup:Coverage-prod-xquery-CommentContents a cov:ClauseCoverage ;
+    cov:clauseNumber "prod-xquery-CommentContents" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqup:ImplementationDefinedItem ;
+    rdfs:label "B Implementation-Defined Items coverage"@en .
+
+xqup:Coverage-c-references a cov:ClauseCoverage ;
+    cov:clauseNumber "c-references" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The bibliographic entries are citation individuals in ontology/references.ttl. The reasoned modules do not import the citation vocabulary. The cited XQuery edition of 14 December 2010 is not the modeled edition of 21 March 2017." ;
+    rdfs:label "C References coverage"@en .
+
+xqup:Coverage-c-1-normative-references a cov:ClauseCoverage ;
+    cov:clauseNumber "c-1-normative-references" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Each normative reference is a citation individual. The cited XQuery edition is XQuery 1.0 Second Edition, 14 December 2010. The modeled edition is XQuery 3.1, 21 March 2017. The XQuery ontology is not imported." ;
+    rdfs:label "C.1 Normative References coverage"@en .
+
+xqup:Coverage-RFC2119 a cov:ClauseCoverage ;
+    cov:clauseNumber "RFC2119" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The non-normative references are the use-cases note and the XML patch draft. Neither is the language of this recommendation, and neither is axiomatized as a class." ;
+    rdfs:label "C.2 Non-normative References coverage"@en .
+
+xqup:Coverage-xquery-update-10-use-cases a cov:ClauseCoverage ;
+    cov:clauseNumber "xquery-update-10-use-cases" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqup:UpdateErrorCode ;
+    cov:addressedBy xqup:UpdateViolation ;
+    rdfs:label "D Error Conditions coverage"@en .
+
+xqup:Coverage-d-1-new-error-codes a cov:ClauseCoverage ;
+    cov:clauseNumber "d-1-new-error-codes" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqup:UpdateErrorCode ;
+    rdfs:label "D.1 New Error Codes coverage"@en .
+
+xqup:Coverage-ERRFOUP0002 a cov:ClauseCoverage ;
+    cov:clauseNumber "ERRFOUP0002" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "These codes belong to XQuery 1.0 Second Edition, 14 December 2010. Amending their descriptions does not create an update-facility class. False axiom: xquery31:QueryBody skos:definition states that its value is one sequence, so the XQuery 3.1 error classes are not imported and these codes are not redeclared." ;
+    rdfs:label "D.2 Amendments to Existing Error Codes coverage"@en .
+
+xqup:Coverage-ERRXQDY0074 a cov:ClauseCoverage ;
+    cov:clauseNumber "ERRXQDY0074" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Appendix E publishes an XML Schema and an XSLT stylesheet for the XML spelling of an update. OWL 2 DL does not state an XML Schema content model or an XSLT transform. The quoted requirement that one syntax be convenient for people, and that one syntax be XML, is a requirement of the requirements note, met by this appendix's schema, not by a further class. False axiom: xml1:Element rdfs:subClassOf gufo:FunctionalComplex, and its definition states that it is a tagged logical node. An update expression is not that node. xml1 models XML 1.0 Fifth Edition, 26 November 2008, which this recommendation does not name." ;
+    rdfs:label "E XML Syntax (XQueryX) for XQuery Update Facility 1.0 coverage"@en .
+
+xqup:Coverage-e-1-schema a cov:ClauseCoverage ;
+    cov:clauseNumber "e-1-schema" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The XQueryX schema is an XML Schema document. OWL 2 DL does not state that content model. False axiom: xml1:Element rdfs:subClassOf gufo:FunctionalComplex." ;
+    rdfs:label "E.1 Schema coverage"@en .
+
+xqup:Coverage-e-2-stylesheet a cov:ClauseCoverage ;
+    cov:clauseNumber "e-2-stylesheet" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The XQueryX stylesheet is an XSLT transform. OWL 2 DL does not state that transform." ;
+    rdfs:label "E.2 Stylesheet coverage"@en .
+
+xqup:Coverage-e-3-example a cov:ClauseCoverage ;
+    cov:clauseNumber "e-3-example" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The example is one update written three ways. It illustrates the schema. It adds no class." ;
+    rdfs:label "E.3 Example coverage"@en .
+
+xqup:Coverage-e-3-1-xquery-representation a cov:ClauseCoverage ;
+    cov:clauseNumber "e-3-1-xquery-representation" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The example's XQuery spelling is an illustration. The expression classes are encoded in section 2.4." ;
+    rdfs:label "E.3.1 XQuery Representation coverage"@en .
+
+xqup:Coverage-e-3-2-xqueryx-representation a cov:ClauseCoverage ;
+    cov:clauseNumber "e-3-2-xqueryx-representation" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The example's XML spelling is an illustration of the schema. OWL 2 DL does not state that schema." ;
+    rdfs:label "E.3.2 XQueryX Representation coverage"@en .
+
+xqup:Coverage-e-3-3-transformed-xquery-representation a cov:ClauseCoverage ;
+    cov:clauseNumber "e-3-3-transformed-xquery-representation" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The example's transformed spelling is the output of the stylesheet. OWL 2 DL does not state that transform." ;
+    rdfs:label "E.3.3 Transformed XQuery Representation coverage"@en .
+
+xqup:Coverage-f-glossary-non-normative a cov:ClauseCoverage ;
+    cov:clauseNumber "f-glossary-non-normative" ;
+    cov:status "encoded" ;
+    cov:addressedBy xqup:RequirementKeyword ;
+    rdfs:label "F Glossary (Non-Normative) coverage"@en .
+
+xqup:Coverage-GLdt-vacuous-expression a cov:ClauseCoverage ;
+    cov:clauseNumber "GLdt-vacuous-expression" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The order in which primitives are applied is a narrative procedure. OWL 2 DL does not state that procedure. The primitive classes are encoded under section 3.1." ;
+    rdfs:label "G Rationale for Precedence of Update Primitives (Non-Normative) coverage"@en .
+
+xqup:Coverage-h-revision-log-non-normative a cov:ClauseCoverage ;
+    cov:clauseNumber "h-revision-log-non-normative" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The revision log lists draft changes. It adds no construct to the recommendation of 17 March 2011." ;
+    rdfs:label "H Revision Log (Non-Normative) coverage"@en .

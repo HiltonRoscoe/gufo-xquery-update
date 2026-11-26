@@ -1,0 +1,935 @@
+@prefix xqup: <https://hiltonroscoe.com/ns/gufo/xqup#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xqup#clauses> a owl:Ontology ;
+    dc:title "gUFO-XQuery Update Facility 1.0 clause manifest"@en ;
+    rdfs:comment "Extractor section ids for XQuery Update Facility 1.0, 17 March 2011. Numbers and headings only. Not part of the reasoned ontology."@en .
+
+xqup:Clause-xquery-update-facility-1-0 a cov:Clause ;
+    cov:clauseNumber "xquery-update-facility-1-0" ;
+    cov:clauseTitle "XQuery Update Facility 1.0"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "XQuery Update Facility 1.0"@en .
+
+xqup:Clause-w3c-recommendation-17-march-2011 a cov:Clause ;
+    cov:parentClause xqup:Clause-xquery-update-facility-1-0 ;
+    cov:clauseNumber "w3c-recommendation-17-march-2011" ;
+    cov:clauseTitle "W3C Recommendation 17 March 2011"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "W3C Recommendation 17 March 2011"@en .
+
+xqup:Clause-abstract a cov:Clause ;
+    cov:parentClause xqup:Clause-xquery-update-facility-1-0 ;
+    cov:clauseNumber "abstract" ;
+    cov:clauseTitle "Abstract"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "Abstract"@en .
+
+xqup:Clause-status-of-this-document a cov:Clause ;
+    cov:parentClause xqup:Clause-xquery-update-facility-1-0 ;
+    cov:clauseNumber "status-of-this-document" ;
+    cov:clauseTitle "Status of this Document"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "Status of this Document"@en .
+
+xqup:Clause-table-of-contents a cov:Clause ;
+    cov:parentClause xqup:Clause-xquery-update-facility-1-0 ;
+    cov:clauseNumber "table-of-contents" ;
+    cov:clauseTitle "Table of Contents"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "Table of Contents"@en .
+
+xqup:Clause-appendices a cov:Clause ;
+    cov:parentClause xqup:Clause-table-of-contents ;
+    cov:clauseNumber "appendices" ;
+    cov:clauseTitle "Appendices"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "Appendices"@en .
+
+xqup:Clause-1-introduction a cov:Clause ;
+    cov:parentClause xqup:Clause-xquery-update-facility-1-0 ;
+    cov:clauseNumber "1-introduction" ;
+    cov:clauseTitle "1 Introduction"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "1 Introduction"@en .
+
+xqup:Clause-1-1-terminology a cov:Clause ;
+    cov:parentClause xqup:Clause-1-introduction ;
+    cov:clauseNumber "1-1-terminology" ;
+    cov:clauseTitle "1.1 Terminology"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "1.1 Terminology"@en .
+
+xqup:Clause-dt-conflict a cov:Clause ;
+    cov:parentClause xqup:Clause-xquery-update-facility-1-0 ;
+    cov:clauseNumber "dt-conflict" ;
+    cov:clauseTitle "2 Extensions to XQuery 1.0"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2 Extensions to XQuery 1.0"@en .
+
+xqup:Clause-dt-vacuous-expression a cov:Clause ;
+    cov:parentClause xqup:Clause-dt-conflict ;
+    cov:clauseNumber "dt-vacuous-expression" ;
+    cov:clauseTitle "2.1 Extensions to the Processing Model"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.1 Extensions to the Processing Model"@en .
+
+xqup:Clause-dt-snapshot a cov:Clause ;
+    cov:parentClause xqup:Clause-dt-conflict ;
+    cov:clauseNumber "dt-snapshot" ;
+    cov:clauseTitle "2.2 Extensions to the Prolog"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.2 Extensions to the Prolog"@en .
+
+xqup:Clause-2-2-1-revalidation-declaration a cov:Clause ;
+    cov:parentClause xqup:Clause-dt-snapshot ;
+    cov:clauseNumber "2-2-1-revalidation-declaration" ;
+    cov:clauseTitle "2.2.1 Revalidation Declaration"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.2.1 Revalidation Declaration"@en .
+
+xqup:Clause-section a cov:Clause ;
+    cov:parentClause xqup:Clause-2-2-1-revalidation-declaration ;
+    cov:clauseNumber "section" ;
+    cov:clauseTitle ""@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "section"@en .
+
+xqup:Clause-dt-revalidation-decl a cov:Clause ;
+    cov:parentClause xqup:Clause-dt-snapshot ;
+    cov:clauseNumber "dt-revalidation-decl" ;
+    cov:clauseTitle "2.2.2 Variable Declaration"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.2.2 Variable Declaration"@en .
+
+xqup:Clause-2-2-3-function-declaration a cov:Clause ;
+    cov:parentClause xqup:Clause-dt-snapshot ;
+    cov:clauseNumber "2-2-3-function-declaration" ;
+    cov:clauseTitle "2.2.3 Function Declaration"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.2.3 Function Declaration"@en .
+
+xqup:Clause-section-2 a cov:Clause ;
+    cov:parentClause xqup:Clause-2-2-3-function-declaration ;
+    cov:clauseNumber "section-2" ;
+    cov:clauseTitle ""@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "section-2"@en .
+
+xqup:Clause-dt-updating-function a cov:Clause ;
+    cov:parentClause xqup:Clause-dt-conflict ;
+    cov:clauseNumber "dt-updating-function" ;
+    cov:clauseTitle "2.3 Extensions to the Static Context"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.3 Extensions to the Static Context"@en .
+
+xqup:Clause-dt-revalidation-mode a cov:Clause ;
+    cov:parentClause xqup:Clause-dt-conflict ;
+    cov:clauseNumber "dt-revalidation-mode" ;
+    cov:clauseTitle "2.4 New Kinds of Expressions"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.4 New Kinds of Expressions"@en .
+
+xqup:Clause-section-3 a cov:Clause ;
+    cov:parentClause xqup:Clause-dt-revalidation-mode ;
+    cov:clauseNumber "section-3" ;
+    cov:clauseTitle ""@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "section-3"@en .
+
+xqup:Clause-doc-xquery-ExprSingle a cov:Clause ;
+    cov:parentClause xqup:Clause-dt-revalidation-mode ;
+    cov:clauseNumber "doc-xquery-ExprSingle" ;
+    cov:clauseTitle "2.4.1 Insert"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.4.1 Insert"@en .
+
+xqup:Clause-section-4 a cov:Clause ;
+    cov:parentClause xqup:Clause-doc-xquery-ExprSingle ;
+    cov:clauseNumber "section-4" ;
+    cov:clauseTitle ""@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "section-4"@en .
+
+xqup:Clause-doc-xquery-TargetExpr a cov:Clause ;
+    cov:parentClause xqup:Clause-dt-revalidation-mode ;
+    cov:clauseNumber "doc-xquery-TargetExpr" ;
+    cov:clauseTitle "2.4.2 Delete"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.4.2 Delete"@en .
+
+xqup:Clause-section-5 a cov:Clause ;
+    cov:parentClause xqup:Clause-doc-xquery-TargetExpr ;
+    cov:clauseNumber "section-5" ;
+    cov:clauseTitle ""@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "section-5"@en .
+
+xqup:Clause-noid_d4e1339_doc-xquery-_no-id a cov:Clause ;
+    cov:parentClause xqup:Clause-dt-revalidation-mode ;
+    cov:clauseNumber "noid_d4e1339.doc-xquery-_no-id" ;
+    cov:clauseTitle "2.4.3 Replace"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.4.3 Replace"@en .
+
+xqup:Clause-section-6 a cov:Clause ;
+    cov:parentClause xqup:Clause-noid_d4e1339_doc-xquery-_no-id ;
+    cov:clauseNumber "section-6" ;
+    cov:clauseTitle ""@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "section-6"@en .
+
+xqup:Clause-noid_d4e1449_doc-xquery-_no-id a cov:Clause ;
+    cov:parentClause xqup:Clause-noid_d4e1339_doc-xquery-_no-id ;
+    cov:clauseNumber "noid_d4e1449.doc-xquery-_no-id" ;
+    cov:clauseTitle "2.4.3.1 Replacing a Node"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.4.3.1 Replacing a Node"@en .
+
+xqup:Clause-2-4-3-2-replacing-the-value-of-a-node a cov:Clause ;
+    cov:parentClause xqup:Clause-noid_d4e1339_doc-xquery-_no-id ;
+    cov:clauseNumber "2-4-3-2-replacing-the-value-of-a-node" ;
+    cov:clauseTitle "2.4.3.2 Replacing the Value of a Node"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.4.3.2 Replacing the Value of a Node"@en .
+
+xqup:Clause-2-4-4-rename a cov:Clause ;
+    cov:parentClause xqup:Clause-dt-revalidation-mode ;
+    cov:clauseNumber "2-4-4-rename" ;
+    cov:clauseTitle "2.4.4 Rename"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.4.4 Rename"@en .
+
+xqup:Clause-section-7 a cov:Clause ;
+    cov:parentClause xqup:Clause-2-4-4-rename ;
+    cov:clauseNumber "section-7" ;
+    cov:clauseTitle ""@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "section-7"@en .
+
+xqup:Clause-doc-xquery-NewNameExpr a cov:Clause ;
+    cov:parentClause xqup:Clause-dt-revalidation-mode ;
+    cov:clauseNumber "doc-xquery-NewNameExpr" ;
+    cov:clauseTitle "2.4.5 Transform"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.4.5 Transform"@en .
+
+xqup:Clause-section-8 a cov:Clause ;
+    cov:parentClause xqup:Clause-doc-xquery-NewNameExpr ;
+    cov:clauseNumber "section-8" ;
+    cov:clauseTitle ""@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "section-8"@en .
+
+xqup:Clause-doc-xquery-TransformExpr a cov:Clause ;
+    cov:parentClause xqup:Clause-dt-revalidation-mode ;
+    cov:clauseNumber "doc-xquery-TransformExpr" ;
+    cov:clauseTitle "2.4.6 Compatibility of Updating Expressions"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.4.6 Compatibility of Updating Expressions"@en .
+
+xqup:Clause-2-5-extensions-to-existing-expressions a cov:Clause ;
+    cov:parentClause xqup:Clause-dt-conflict ;
+    cov:clauseNumber "2-5-extensions-to-existing-expressions" ;
+    cov:clauseTitle "2.5 Extensions to Existing Expressions"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.5 Extensions to Existing Expressions"@en .
+
+xqup:Clause-2-5-1-flwor-expression a cov:Clause ;
+    cov:parentClause xqup:Clause-2-5-extensions-to-existing-expressions ;
+    cov:clauseNumber "2-5-1-flwor-expression" ;
+    cov:clauseTitle "2.5.1 FLWOR Expression"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.5.1 FLWOR Expression"@en .
+
+xqup:Clause-2-5-2-typeswitch-expression a cov:Clause ;
+    cov:parentClause xqup:Clause-2-5-extensions-to-existing-expressions ;
+    cov:clauseNumber "2-5-2-typeswitch-expression" ;
+    cov:clauseTitle "2.5.2 Typeswitch Expression"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.5.2 Typeswitch Expression"@en .
+
+xqup:Clause-2-5-3-conditional-expression a cov:Clause ;
+    cov:parentClause xqup:Clause-2-5-extensions-to-existing-expressions ;
+    cov:clauseNumber "2-5-3-conditional-expression" ;
+    cov:clauseTitle "2.5.3 Conditional Expression"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.5.3 Conditional Expression"@en .
+
+xqup:Clause-2-5-4-comma-expression a cov:Clause ;
+    cov:parentClause xqup:Clause-2-5-extensions-to-existing-expressions ;
+    cov:clauseNumber "2-5-4-comma-expression" ;
+    cov:clauseTitle "2.5.4 Comma Expression"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.5.4 Comma Expression"@en .
+
+xqup:Clause-2-5-5-parenthesized-expression a cov:Clause ;
+    cov:parentClause xqup:Clause-2-5-extensions-to-existing-expressions ;
+    cov:clauseNumber "2-5-5-parenthesized-expression" ;
+    cov:clauseTitle "2.5.5 Parenthesized Expression"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.5.5 Parenthesized Expression"@en .
+
+xqup:Clause-2-5-6-function-call a cov:Clause ;
+    cov:parentClause xqup:Clause-2-5-extensions-to-existing-expressions ;
+    cov:clauseNumber "2-5-6-function-call" ;
+    cov:clauseTitle "2.5.6 Function Call"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.5.6 Function Call"@en .
+
+xqup:Clause-2-5-7-other-expressions a cov:Clause ;
+    cov:parentClause xqup:Clause-2-5-extensions-to-existing-expressions ;
+    cov:clauseNumber "2-5-7-other-expressions" ;
+    cov:clauseTitle "2.5.7 Other Expressions"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.5.7 Other Expressions"@en .
+
+xqup:Clause-2-6-extensions-to-built-in-function-library a cov:Clause ;
+    cov:parentClause xqup:Clause-dt-conflict ;
+    cov:clauseNumber "2-6-extensions-to-built-in-function-library" ;
+    cov:clauseTitle "2.6 Extensions to Built-in Function Library"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.6 Extensions to Built-in Function Library"@en .
+
+xqup:Clause-2-6-1-fn-put a cov:Clause ;
+    cov:parentClause xqup:Clause-2-6-extensions-to-built-in-function-library ;
+    cov:clauseNumber "2-6-1-fn-put" ;
+    cov:clauseTitle "2.6.1 fn:put"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.6.1 fn:put"@en .
+
+xqup:Clause-3-update-operations a cov:Clause ;
+    cov:parentClause xqup:Clause-xquery-update-facility-1-0 ;
+    cov:clauseNumber "3-update-operations" ;
+    cov:clauseTitle "3 Update Operations"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "3 Update Operations"@en .
+
+xqup:Clause-3-1-update-primitives a cov:Clause ;
+    cov:parentClause xqup:Clause-3-update-operations ;
+    cov:clauseNumber "3-1-update-primitives" ;
+    cov:clauseTitle "3.1 Update Primitives"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "3.1 Update Primitives"@en .
+
+xqup:Clause-3-1-1-upd-insertbefore a cov:Clause ;
+    cov:parentClause xqup:Clause-3-1-update-primitives ;
+    cov:clauseNumber "3-1-1-upd-insertbefore" ;
+    cov:clauseTitle "3.1.1 upd:insertBefore"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "3.1.1 upd:insertBefore"@en .
+
+xqup:Clause-3-1-2-upd-insertafter a cov:Clause ;
+    cov:parentClause xqup:Clause-3-1-update-primitives ;
+    cov:clauseNumber "3-1-2-upd-insertafter" ;
+    cov:clauseTitle "3.1.2 upd:insertAfter"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "3.1.2 upd:insertAfter"@en .
+
+xqup:Clause-3-1-3-upd-insertinto a cov:Clause ;
+    cov:parentClause xqup:Clause-3-1-update-primitives ;
+    cov:clauseNumber "3-1-3-upd-insertinto" ;
+    cov:clauseTitle "3.1.3 upd:insertInto"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "3.1.3 upd:insertInto"@en .
+
+xqup:Clause-3-1-4-upd-insertintoasfirst a cov:Clause ;
+    cov:parentClause xqup:Clause-3-1-update-primitives ;
+    cov:clauseNumber "3-1-4-upd-insertintoasfirst" ;
+    cov:clauseTitle "3.1.4 upd:insertIntoAsFirst"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "3.1.4 upd:insertIntoAsFirst"@en .
+
+xqup:Clause-3-1-5-upd-insertintoaslast a cov:Clause ;
+    cov:parentClause xqup:Clause-3-1-update-primitives ;
+    cov:clauseNumber "3-1-5-upd-insertintoaslast" ;
+    cov:clauseTitle "3.1.5 upd:insertIntoAsLast"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "3.1.5 upd:insertIntoAsLast"@en .
+
+xqup:Clause-3-1-6-upd-insertattributes a cov:Clause ;
+    cov:parentClause xqup:Clause-3-1-update-primitives ;
+    cov:clauseNumber "3-1-6-upd-insertattributes" ;
+    cov:clauseTitle "3.1.6 upd:insertAttributes"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "3.1.6 upd:insertAttributes"@en .
+
+xqup:Clause-3-1-7-upd-delete a cov:Clause ;
+    cov:parentClause xqup:Clause-3-1-update-primitives ;
+    cov:clauseNumber "3-1-7-upd-delete" ;
+    cov:clauseTitle "3.1.7 upd:delete"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "3.1.7 upd:delete"@en .
+
+xqup:Clause-3-1-8-upd-replacenode a cov:Clause ;
+    cov:parentClause xqup:Clause-3-1-update-primitives ;
+    cov:clauseNumber "3-1-8-upd-replacenode" ;
+    cov:clauseTitle "3.1.8 upd:replaceNode"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "3.1.8 upd:replaceNode"@en .
+
+xqup:Clause-3-1-9-upd-replacevalue a cov:Clause ;
+    cov:parentClause xqup:Clause-3-1-update-primitives ;
+    cov:clauseNumber "3-1-9-upd-replacevalue" ;
+    cov:clauseTitle "3.1.9 upd:replaceValue"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "3.1.9 upd:replaceValue"@en .
+
+xqup:Clause-3-1-10-upd-replaceelementcontent a cov:Clause ;
+    cov:parentClause xqup:Clause-3-1-update-primitives ;
+    cov:clauseNumber "3-1-10-upd-replaceelementcontent" ;
+    cov:clauseTitle "3.1.10 upd:replaceElementContent"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "3.1.10 upd:replaceElementContent"@en .
+
+xqup:Clause-3-1-11-upd-rename a cov:Clause ;
+    cov:parentClause xqup:Clause-3-1-update-primitives ;
+    cov:clauseNumber "3-1-11-upd-rename" ;
+    cov:clauseTitle "3.1.11 upd:rename"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "3.1.11 upd:rename"@en .
+
+xqup:Clause-3-1-12-upd-put a cov:Clause ;
+    cov:parentClause xqup:Clause-3-1-update-primitives ;
+    cov:clauseNumber "3-1-12-upd-put" ;
+    cov:clauseTitle "3.1.12 upd:put"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "3.1.12 upd:put"@en .
+
+xqup:Clause-3-2-update-routines a cov:Clause ;
+    cov:parentClause xqup:Clause-3-update-operations ;
+    cov:clauseNumber "3-2-update-routines" ;
+    cov:clauseTitle "3.2 Update Routines"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "3.2 Update Routines"@en .
+
+xqup:Clause-3-2-1-upd-mergeupdates a cov:Clause ;
+    cov:parentClause xqup:Clause-3-2-update-routines ;
+    cov:clauseNumber "3-2-1-upd-mergeupdates" ;
+    cov:clauseTitle "3.2.1 upd:mergeUpdates"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "3.2.1 upd:mergeUpdates"@en .
+
+xqup:Clause-3-2-2-upd-applyupdates a cov:Clause ;
+    cov:parentClause xqup:Clause-3-2-update-routines ;
+    cov:clauseNumber "3-2-2-upd-applyupdates" ;
+    cov:clauseTitle "3.2.2 upd:applyUpdates"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "3.2.2 upd:applyUpdates"@en .
+
+xqup:Clause-3-2-3-upd-revalidate a cov:Clause ;
+    cov:parentClause xqup:Clause-3-2-update-routines ;
+    cov:clauseNumber "3-2-3-upd-revalidate" ;
+    cov:clauseTitle "3.2.3 upd:revalidate"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "3.2.3 upd:revalidate"@en .
+
+xqup:Clause-3-2-4-upd-removetype a cov:Clause ;
+    cov:parentClause xqup:Clause-3-2-update-routines ;
+    cov:clauseNumber "3-2-4-upd-removetype" ;
+    cov:clauseTitle "3.2.4 upd:removeType"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "3.2.4 upd:removeType"@en .
+
+xqup:Clause-dt-mark a cov:Clause ;
+    cov:parentClause xqup:Clause-3-2-update-routines ;
+    cov:clauseNumber "dt-mark" ;
+    cov:clauseTitle "3.2.5 upd:setToUntyped"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "3.2.5 upd:setToUntyped"@en .
+
+xqup:Clause-3-2-6-upd-propagatenamespace a cov:Clause ;
+    cov:parentClause xqup:Clause-3-2-update-routines ;
+    cov:clauseNumber "3-2-6-upd-propagatenamespace" ;
+    cov:clauseTitle "3.2.6 upd:propagateNamespace"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "3.2.6 upd:propagateNamespace"@en .
+
+xqup:Clause-4-static-typing-feature a cov:Clause ;
+    cov:parentClause xqup:Clause-xquery-update-facility-1-0 ;
+    cov:clauseNumber "4-static-typing-feature" ;
+    cov:clauseTitle "4 Static Typing Feature"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "4 Static Typing Feature"@en .
+
+xqup:Clause-4-1-overview-and-notations a cov:Clause ;
+    cov:parentClause xqup:Clause-4-static-typing-feature ;
+    cov:clauseNumber "4-1-overview-and-notations" ;
+    cov:clauseTitle "4.1 Overview and notations"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "4.1 Overview and notations"@en .
+
+xqup:Clause-jd_has_type a cov:Clause ;
+    cov:parentClause xqup:Clause-4-static-typing-feature ;
+    cov:clauseNumber "jd_has_type" ;
+    cov:clauseTitle "4.2 Change to Static Typing Rules of XQuery 1.0"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "4.2 Change to Static Typing Rules of XQuery 1.0"@en .
+
+xqup:Clause-4-3-core-grammar a cov:Clause ;
+    cov:parentClause xqup:Clause-4-static-typing-feature ;
+    cov:clauseNumber "4-3-core-grammar" ;
+    cov:clauseTitle "4.3 Core Grammar"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "4.3 Core Grammar"@en .
+
+xqup:Clause-section-9 a cov:Clause ;
+    cov:parentClause xqup:Clause-4-3-core-grammar ;
+    cov:clauseNumber "section-9" ;
+    cov:clauseTitle ""@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "section-9"@en .
+
+xqup:Clause-prod-core-VarName a cov:Clause ;
+    cov:parentClause xqup:Clause-4-static-typing-feature ;
+    cov:clauseNumber "prod-core-VarName" ;
+    cov:clauseTitle "4.4 XQuery Update Facility 1.0 Prolog"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "4.4 XQuery Update Facility 1.0 Prolog"@en .
+
+xqup:Clause-4-5-xquery-update-facility-1-0-expressions a cov:Clause ;
+    cov:parentClause xqup:Clause-4-static-typing-feature ;
+    cov:clauseNumber "4-5-xquery-update-facility-1-0-expressions" ;
+    cov:clauseTitle "4.5 XQuery Update Facility 1.0 Expressions"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "4.5 XQuery Update Facility 1.0 Expressions"@en .
+
+xqup:Clause-4-5-1-insert a cov:Clause ;
+    cov:parentClause xqup:Clause-4-5-xquery-update-facility-1-0-expressions ;
+    cov:clauseNumber "4-5-1-insert" ;
+    cov:clauseTitle "4.5.1 Insert"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "4.5.1 Insert"@en .
+
+xqup:Clause-4-5-2-delete a cov:Clause ;
+    cov:parentClause xqup:Clause-4-5-xquery-update-facility-1-0-expressions ;
+    cov:clauseNumber "4-5-2-delete" ;
+    cov:clauseTitle "4.5.2 Delete"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "4.5.2 Delete"@en .
+
+xqup:Clause-4-5-3-replace a cov:Clause ;
+    cov:parentClause xqup:Clause-4-5-xquery-update-facility-1-0-expressions ;
+    cov:clauseNumber "4-5-3-replace" ;
+    cov:clauseTitle "4.5.3 Replace"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "4.5.3 Replace"@en .
+
+xqup:Clause-4-5-4-rename a cov:Clause ;
+    cov:parentClause xqup:Clause-4-5-xquery-update-facility-1-0-expressions ;
+    cov:clauseNumber "4-5-4-rename" ;
+    cov:clauseTitle "4.5.4 Rename"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "4.5.4 Rename"@en .
+
+xqup:Clause-4-5-5-transform a cov:Clause ;
+    cov:parentClause xqup:Clause-4-5-xquery-update-facility-1-0-expressions ;
+    cov:clauseNumber "4-5-5-transform" ;
+    cov:clauseTitle "4.5.5 Transform"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "4.5.5 Transform"@en .
+
+xqup:Clause-4-5-6-examples a cov:Clause ;
+    cov:parentClause xqup:Clause-4-5-xquery-update-facility-1-0-expressions ;
+    cov:clauseNumber "4-5-6-examples" ;
+    cov:clauseTitle "4.5.6 Examples"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "4.5.6 Examples"@en .
+
+xqup:Clause-5-conformance a cov:Clause ;
+    cov:parentClause xqup:Clause-xquery-update-facility-1-0 ;
+    cov:clauseNumber "5-conformance" ;
+    cov:clauseTitle "5 Conformance"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "5 Conformance"@en .
+
+xqup:Clause-should a cov:Clause ;
+    cov:parentClause xqup:Clause-5-conformance ;
+    cov:clauseNumber "should" ;
+    cov:clauseTitle "5.1 Minimal Conformance"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "5.1 Minimal Conformance"@en .
+
+xqup:Clause-5-2-optional-features a cov:Clause ;
+    cov:parentClause xqup:Clause-5-conformance ;
+    cov:clauseNumber "5-2-optional-features" ;
+    cov:clauseTitle "5.2 Optional Features"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "5.2 Optional Features"@en .
+
+xqup:Clause-5-2-1-update-facility-static-typing-feature a cov:Clause ;
+    cov:parentClause xqup:Clause-5-2-optional-features ;
+    cov:clauseNumber "5-2-1-update-facility-static-typing-feature" ;
+    cov:clauseTitle "5.2.1 Update Facility Static Typing Feature"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "5.2.1 Update Facility Static Typing Feature"@en .
+
+xqup:Clause-upd-static-typing-feature a cov:Clause ;
+    cov:parentClause xqup:Clause-xquery-update-facility-1-0 ;
+    cov:clauseNumber "upd-static-typing-feature" ;
+    cov:clauseTitle "6 XQueryX Conformance"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "6 XQueryX Conformance"@en .
+
+xqup:Clause-a-ebnf-for-xquery-1-0-grammar-with-update-extensions a cov:Clause ;
+    cov:parentClause xqup:Clause-xquery-update-facility-1-0 ;
+    cov:clauseNumber "a-ebnf-for-xquery-1-0-grammar-with-update-extensions" ;
+    cov:clauseTitle "A EBNF for XQuery 1.0 Grammar with Update extensions"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "A EBNF for XQuery 1.0 Grammar with Update extensions"@en .
+
+xqup:Clause-section-10 a cov:Clause ;
+    cov:parentClause xqup:Clause-a-ebnf-for-xquery-1-0-grammar-with-update-extensions ;
+    cov:clauseNumber "section-10" ;
+    cov:clauseTitle ""@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "section-10"@en .
+
+xqup:Clause-prod-xquery-TransformExpr a cov:Clause ;
+    cov:parentClause xqup:Clause-a-ebnf-for-xquery-1-0-grammar-with-update-extensions ;
+    cov:clauseNumber "prod-xquery-TransformExpr" ;
+    cov:clauseTitle "A.1 Terminal Symbols"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "A.1 Terminal Symbols"@en .
+
+xqup:Clause-section-11 a cov:Clause ;
+    cov:parentClause xqup:Clause-prod-xquery-TransformExpr ;
+    cov:clauseNumber "section-11" ;
+    cov:clauseTitle ""@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "section-11"@en .
+
+xqup:Clause-prod-xquery-Char a cov:Clause ;
+    cov:parentClause xqup:Clause-prod-xquery-TransformExpr ;
+    cov:clauseNumber "prod-xquery-Char" ;
+    cov:clauseTitle ""@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "prod-xquery-Char"@en .
+
+xqup:Clause-prod-xquery-CommentContents a cov:Clause ;
+    cov:parentClause xqup:Clause-xquery-update-facility-1-0 ;
+    cov:clauseNumber "prod-xquery-CommentContents" ;
+    cov:clauseTitle "B Implementation-Defined Items"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "B Implementation-Defined Items"@en .
+
+xqup:Clause-c-references a cov:Clause ;
+    cov:parentClause xqup:Clause-xquery-update-facility-1-0 ;
+    cov:clauseNumber "c-references" ;
+    cov:clauseTitle "C References"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "C References"@en .
+
+xqup:Clause-c-1-normative-references a cov:Clause ;
+    cov:parentClause xqup:Clause-c-references ;
+    cov:clauseNumber "c-1-normative-references" ;
+    cov:clauseTitle "C.1 Normative References"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "C.1 Normative References"@en .
+
+xqup:Clause-RFC2119 a cov:Clause ;
+    cov:parentClause xqup:Clause-c-references ;
+    cov:clauseNumber "RFC2119" ;
+    cov:clauseTitle "C.2 Non-normative References"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "C.2 Non-normative References"@en .
+
+xqup:Clause-xquery-update-10-use-cases a cov:Clause ;
+    cov:parentClause xqup:Clause-xquery-update-facility-1-0 ;
+    cov:clauseNumber "xquery-update-10-use-cases" ;
+    cov:clauseTitle "D Error Conditions"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "D Error Conditions"@en .
+
+xqup:Clause-d-1-new-error-codes a cov:Clause ;
+    cov:parentClause xqup:Clause-xquery-update-10-use-cases ;
+    cov:clauseNumber "d-1-new-error-codes" ;
+    cov:clauseTitle "D.1 New Error Codes"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "D.1 New Error Codes"@en .
+
+xqup:Clause-ERRFOUP0002 a cov:Clause ;
+    cov:parentClause xqup:Clause-xquery-update-10-use-cases ;
+    cov:clauseNumber "ERRFOUP0002" ;
+    cov:clauseTitle "D.2 Amendments to Existing Error Codes"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "D.2 Amendments to Existing Error Codes"@en .
+
+xqup:Clause-ERRXQDY0074 a cov:Clause ;
+    cov:parentClause xqup:Clause-xquery-update-facility-1-0 ;
+    cov:clauseNumber "ERRXQDY0074" ;
+    cov:clauseTitle "E XML Syntax (XQueryX) for XQuery Update Facility 1.0"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "E XML Syntax (XQueryX) for XQuery Update Facility 1.0"@en .
+
+xqup:Clause-e-1-schema a cov:Clause ;
+    cov:parentClause xqup:Clause-ERRXQDY0074 ;
+    cov:clauseNumber "e-1-schema" ;
+    cov:clauseTitle "E.1 Schema"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "E.1 Schema"@en .
+
+xqup:Clause-e-2-stylesheet a cov:Clause ;
+    cov:parentClause xqup:Clause-ERRXQDY0074 ;
+    cov:clauseNumber "e-2-stylesheet" ;
+    cov:clauseTitle "E.2 Stylesheet"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "E.2 Stylesheet"@en .
+
+xqup:Clause-e-3-example a cov:Clause ;
+    cov:parentClause xqup:Clause-ERRXQDY0074 ;
+    cov:clauseNumber "e-3-example" ;
+    cov:clauseTitle "E.3 Example"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "E.3 Example"@en .
+
+xqup:Clause-e-3-1-xquery-representation a cov:Clause ;
+    cov:parentClause xqup:Clause-e-3-example ;
+    cov:clauseNumber "e-3-1-xquery-representation" ;
+    cov:clauseTitle "E.3.1 XQuery Representation"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "E.3.1 XQuery Representation"@en .
+
+xqup:Clause-e-3-2-xqueryx-representation a cov:Clause ;
+    cov:parentClause xqup:Clause-e-3-example ;
+    cov:clauseNumber "e-3-2-xqueryx-representation" ;
+    cov:clauseTitle "E.3.2 XQueryX Representation"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "E.3.2 XQueryX Representation"@en .
+
+xqup:Clause-e-3-3-transformed-xquery-representation a cov:Clause ;
+    cov:parentClause xqup:Clause-e-3-example ;
+    cov:clauseNumber "e-3-3-transformed-xquery-representation" ;
+    cov:clauseTitle "E.3.3 Transformed XQuery Representation"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "E.3.3 Transformed XQuery Representation"@en .
+
+xqup:Clause-f-glossary-non-normative a cov:Clause ;
+    cov:parentClause xqup:Clause-xquery-update-facility-1-0 ;
+    cov:clauseNumber "f-glossary-non-normative" ;
+    cov:clauseTitle "F Glossary (Non-Normative)"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "F Glossary (Non-Normative)"@en .
+
+xqup:Clause-GLdt-vacuous-expression a cov:Clause ;
+    cov:parentClause xqup:Clause-xquery-update-facility-1-0 ;
+    cov:clauseNumber "GLdt-vacuous-expression" ;
+    cov:clauseTitle "G Rationale for Precedence of Update Primitives (Non-Normative)"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "G Rationale for Precedence of Update Primitives (Non-Normative)"@en .
+
+xqup:Clause-h-revision-log-non-normative a cov:Clause ;
+    cov:parentClause xqup:Clause-xquery-update-facility-1-0 ;
+    cov:clauseNumber "h-revision-log-non-normative" ;
+    cov:clauseTitle "H Revision Log (Non-Normative)"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "H Revision Log (Non-Normative)"@en .
