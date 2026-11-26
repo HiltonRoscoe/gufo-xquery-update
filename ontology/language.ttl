@@ -35,7 +35,7 @@
         XDM 1.0 Second Edition is not the XDM 3.1 ontology. Node classes are not redeclared.
         fn:put is defined here. Other Functions and Operators functions are not.
         The requirements Note of 25 January 2011 and the CR of 14 March 2008 are not the language.
-        https://hiltonroscoe.com/ns/gufo/xqsem# models XQuery 1.0 and XPath 2.0 Formal Semantics (Second Edition), 14 December 2010. Head 8afd14eb466cefe0a801612d18abfd0d7c594ec5 is rejected, so that ontology is not imported.
+        https://hiltonroscoe.com/ns/gufo/xqsem# models XQuery 1.0 and XPath 2.0 Formal Semantics (Second Edition), 14 December 2010. That ontology is not imported because the owner axioms named in docs/clause-map.md are false.
     """@en .
 
 skos:definition a owl:AnnotationProperty .

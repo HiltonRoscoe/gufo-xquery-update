@@ -30,12 +30,13 @@
         xquery31:FlworExpression skos:definition states that a FLWOR returns one sequence after window, group, and count clauses.
         xquery31:FunctionDeclaration skos:definition states that the function item is the XDM class, and xquery31:declaresFunction rdfs:range xdm:FunctionItem.
         xml1:Element rdfs:subClassOf gufo:FunctionalComplex, and its definition states that it is a tagged logical node. This recommendation does not name XML 1.0 Fifth Edition, 26 November 2008. That class is not subclassed.
+        xquery31:Query is a main module: a prolog together with one query body. False axiom: xquery31:hasQueryBody has domain xquery31:Query and range xquery31:QueryBody, and it relates a query to the one expression that is its query body. xquery31:QueryBody is the expression that follows the prolog of a main module. Its value is one sequence. An update module's body may be an updating expression, whose result is a pending update list, not one sequence.
 
         https://hiltonroscoe.com/ns/gufo/xqsem# models XQuery 1.0 and XPath 2.0 Formal Semantics (Second Edition), 14 December 2010.
-        Head 8afd14eb466cefe0a801612d18abfd0d7c594ec5 is rejected, so that ontology is not imported.
-        xqsem:QueryModule is a prolog plus one query body and is disjoint from a core expression, a library module, and a prolog. Those owner axioms hold of xqup:UpdateModule.
-        xqsem:FunctionDeclaration has a signature and a body and is disjoint from a core expression, an auxiliary function, and a variable declaration. Those owner axioms hold of xqup:UpdatingFunctionDeclaration.
-        xqsem:XQuery10Language is the 2010 language that embeds XPath 2.0.
+        That ontology is not imported because the owner axioms below are false.
+        xqsem:QueryModule is a prolog plus one query body and is disjoint from a core expression, a library module, and a prolog. Those owner axioms hold of xqup:UpdateModule. False axiom: xqsem:hasQueryBody has domain xqsem:QueryModule and range xqsem:CoreExpression, and it relates a query module to the core expression that is its body after normalization. xqsem:CoreExpression denotes a value of the 14 December 2010 data model. An update module's query body may be an updating expression, whose result is a pending update list.
+        xqsem:FunctionDeclaration is disjoint from a core expression, an auxiliary function, and a variable declaration. The disjointness holds of xqup:UpdatingFunctionDeclaration. False axiom: the body expression required by its definition, a prolog declaration of a user function, with a signature and a body expression. XQuery Update Facility 1.0 section 2.2.3 allows external on an updating function declaration, and that form has no body expression.
+        False axiom: xqsem:XQuery10Language skos:definition states that it is the query language whose modules this recommendation gives a meaning and that it embeds the XPath 2.0 language. xqsem:XQuery10Language is disjoint from xqsem:FormalSemanticsLanguage and xqsem:CoreLanguage. xqup:UpdateFacilityLanguage is the 17 March 2011 extension of XQuery 1.0, not that language.
         XDM Second Edition, 14 December 2010, is not the XDM 3.1 edition modeled at https://hiltonroscoe.com/ns/gufo/xdm#. That IRI is not imported.
         Functions and Operators Second Edition, 14 December 2010, has no ontology here. fn:put is defined by this recommendation.
         The requirements Note of 25 January 2011 and the requirements CR of 14 March 2008 are requirements, not the language.
