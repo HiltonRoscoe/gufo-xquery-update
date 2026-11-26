@@ -1,0 +1,584 @@
+@prefix xqup: <https://hiltonroscoe.com/ns/gufo/xqup#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Domain module of XQuery Update Facility 1.0, W3C Recommendation 17 March 2011.
+# The clause map in docs/clause-map.md is the decision this file axiomatizes.
+# Imports are gUFO and markup only. https://hiltonroscoe.com/ns/gufo/xquery# is not imported:
+# the cited edition is XQuery 1.0 Second Edition, 14 December 2010, and the modeled edition
+# is XQuery 3.1, 21 March 2017. Host expression classes are not redeclared.
+# False axioms named in the ontology comment and again in ontology/alignment.ttl
+# and ontology/references.ttl. This module does not import coverage# or citation#.
+
+<https://hiltonroscoe.com/ns/gufo/xqup#language> a owl:Ontology ;
+    owl:imports <http://purl.org/nemo/gufo#> , <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "gUFO-XQuery Update Facility 1.0 language"@en ;
+    rdfs:comment """
+        Language module of XQuery Update Facility 1.0, W3C Recommendation 17 March 2011.
+        Reference decision, before the classes below. docs/clause-map.md is the clause map.
+        Cited XQuery edition: XQuery 1.0: An XML Query Language (Second Edition), 14 December 2010.
+        Modeled edition at https://hiltonroscoe.com/ns/gufo/xquery#: XQuery 3.1: An XML Query Language, W3C Recommendation 21 March 2017.
+        Not imported. Not subclassed. Update Facility 3.0 is not this edition.
+        False axioms: xquery31:XQuery31Language embeds XPath 3.1; xquery31:QueryBody value is one sequence;
+        xquery31:QueryRun obtains one sequence and xquery31:hasQueryResult rdfs:range xdm:Sequence;
+        xquery31:XQueryStaticContext has every XPath 3.1 component; xquery31:XQueryProcessor evaluates XPath 3.1;
+        xquery31:FlworExpression returns one sequence after window, group, and count;
+        xquery31:declaresFunction rdfs:range xdm:FunctionItem;
+        xml1:Element rdfs:subClassOf gufo:FunctionalComplex and is a tagged logical node.
+        XDM 1.0 Second Edition is not the XDM 3.1 ontology. Node classes are not redeclared.
+        fn:put is defined here. Other Functions and Operators functions are not.
+        The requirements Note of 25 January 2011 and the CR of 14 March 2008 are not the language.
+    """@en .
+
+skos:definition a owl:AnnotationProperty .
+cov:clauseNumber a owl:AnnotationProperty .
+
+# ---------------------------------------------------------------------------
+# Publication and language
+# ---------------------------------------------------------------------------
+
+xqup:UpdateFacilityRecommendation a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf markup:Recommendation ;
+    rdfs:label "XQuery Update Facility recommendation"@en ;
+    skos:definition "The W3C Recommendation of 17 March 2011 that states XQuery Update Facility 1.0."@en ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind. The publication is not the language and not a run."@en .
+
+xqup:UpdateFacilityLanguage a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:FormalLanguage ;
+    rdfs:label "XQuery Update Facility language"@en ;
+    skos:definition "The formal language of updates stated by the recommendation of 17 March 2011. It extends XQuery 1.0 Second Edition of 14 December 2010 with update expressions, a pending update list, and a revalidation mode."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. This is not the XQuery 3.1 language, which embeds XPath 3.1."@en .
+
+xqup:UpdateModule a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "update module"@en ;
+    skos:definition "The text of one main module: a prolog together with one expression. The text is a separate individual from the run that executes it."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The module is not a query body whose value is one sequence."@en .
+
+xqup:UpdateProcessor a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:Object ;
+    rdfs:label "update processor"@en ;
+    skos:definition "A processor that analyzes an update module and runs it, including the update expressions this recommendation adds."@en ;
+    rdfs:comment "Particular: object. Stereotype: gufo:Kind. No finer gUFO class applies: a processor is not a functional complex, a collection, or a quantity. It is not the module and not the run. It does not evaluate XPath 3.1 as the modeled XQuery processor does."@en .
+
+# ---------------------------------------------------------------------------
+# Expression categories. ExpressionKind categorizes Expression.
+# Every instance is also a direct subclass of Expression.
+# ---------------------------------------------------------------------------
+
+xqup:ExpressionKind a owl:Class , gufo:Type ;
+    gufo:categorizes xqup:Expression ;
+    rdfs:label "expression kind"@en ;
+    skos:definition "A category of update-facility expression. Updating, simple, and vacuous are such categories."@en ;
+    rdfs:comment "Particular: none on this higher-order type. Stereotype: gufo:Type. Instances subclass xqup:Expression. There is no local classifies property."@en .
+
+xqup:Expression a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "expression"@en ;
+    skos:definition "An expression of this language. Static analysis places it as updating or as not updating. A vacuous expression is not updating. A transform is not updating even when its modify clause is."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. This is not an XQuery 3.1 expression class and not an XDM node."@en .
+
+xqup:UpdatingOrVacuousExpression a owl:Class , gufo:AbstractIndividualType , xqup:ExpressionKind ;
+    rdfs:subClassOf xqup:Expression ;
+    rdfs:label "updating or vacuous expression"@en ;
+    skos:definition "An updating expression or a vacuous expression. The modify clause of a transform, and the body of an updating function, are of this kind."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. A common superclass of two disjoint categories. It is not itself the updating category."@en .
+
+xqup:UpdatingExpression a owl:Class , gufo:AbstractIndividualType , xqup:ExpressionKind ;
+    rdfs:subClassOf xqup:Expression , xqup:UpdatingOrVacuousExpression ;
+    rdfs:label "updating expression"@en ;
+    skos:definition "A basic updating expression, or any expression other than a transform that directly contains an updating expression."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The result of an updating expression is not only one sequence."@en .
+
+xqup:SimpleExpression a owl:Class , gufo:AbstractIndividualType , xqup:ExpressionKind ;
+    rdfs:subClassOf xqup:Expression ;
+    rdfs:label "simple expression"@en ;
+    skos:definition "An expression that is not an updating expression."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Disjoint from the updating category."@en .
+
+xqup:VacuousExpression a owl:Class , gufo:AbstractIndividualType , xqup:ExpressionKind ;
+    rdfs:subClassOf xqup:Expression , xqup:SimpleExpression , xqup:UpdatingOrVacuousExpression ;
+    rdfs:label "vacuous expression"@en ;
+    skos:definition "An expression this recommendation identifies as one that static analysis can judge to return an empty sequence or to raise an error. It is not an updating expression."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The host forms that are vacuous, such as an empty parenthesized expression, stay with XQuery 1.0 and are not redeclared."@en .
+
+xqup:BasicUpdatingExpression a owl:Class , gufo:AbstractIndividualType , xqup:ExpressionKind ;
+    rdfs:subClassOf xqup:Expression , xqup:UpdatingExpression ;
+    rdfs:label "basic updating expression"@en ;
+    skos:definition "An insert, delete, replace, or rename expression, or a call to an updating function."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. A transform is not a basic updating expression."@en .
+
+xqup:InsertExpression a owl:Class , gufo:AbstractIndividualType , xqup:ExpressionKind ;
+    rdfs:subClassOf xqup:Expression , xqup:BasicUpdatingExpression ;
+    rdfs:label "insert expression"@en ;
+    skos:definition "A basic updating expression that inserts nodes relative to a target: before, after, as children, or as attributes."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The target node is an XDM node and is not redeclared."@en .
+
+xqup:DeleteExpression a owl:Class , gufo:AbstractIndividualType , xqup:ExpressionKind ;
+    rdfs:subClassOf xqup:Expression , xqup:BasicUpdatingExpression ;
+    rdfs:label "delete expression"@en ;
+    skos:definition "A basic updating expression that deletes the nodes its target expression selects."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The nodes themselves are not declared in this namespace."@en .
+
+xqup:ReplaceExpression a owl:Class , gufo:AbstractIndividualType , xqup:ExpressionKind ;
+    rdfs:subClassOf xqup:Expression , xqup:BasicUpdatingExpression ;
+    rdfs:label "replace expression"@en ;
+    skos:definition "A basic updating expression that replaces either a node or the value of a node."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The two forms are disjoint subclasses."@en .
+
+xqup:ReplaceNodeExpression a owl:Class , gufo:AbstractIndividualType , xqup:ExpressionKind ;
+    rdfs:subClassOf xqup:Expression , xqup:ReplaceExpression ;
+    rdfs:label "replace-node expression"@en ;
+    skos:definition "A replace expression that replaces a target node with a sequence of nodes."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Distinct from replacing only the value."@en .
+
+xqup:ReplaceValueExpression a owl:Class , gufo:AbstractIndividualType , xqup:ExpressionKind ;
+    rdfs:subClassOf xqup:Expression , xqup:ReplaceExpression ;
+    rdfs:label "replace-value expression"@en ;
+    skos:definition "A replace expression that replaces the value of a target node and leaves the node identity in place."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Node identity stays with the unimported XDM edition."@en .
+
+xqup:RenameExpression a owl:Class , gufo:AbstractIndividualType , xqup:ExpressionKind ;
+    rdfs:subClassOf xqup:Expression , xqup:BasicUpdatingExpression ;
+    rdfs:label "rename expression"@en ;
+    skos:definition "A basic updating expression that gives a target node a new name."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The name is not a second QName class."@en .
+
+xqup:TransformExpression a owl:Class , gufo:AbstractIndividualType , xqup:ExpressionKind ;
+    rdfs:subClassOf xqup:Expression , xqup:SimpleExpression ;
+    rdfs:label "transform expression"@en ;
+    skos:definition "A simple expression that copies bound nodes, evaluates an updating or vacuous modify clause against those copies, and returns a result. The transform itself is not an updating expression."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The modify clause may be updating. The transform is disjoint from the updating category."@en .
+
+xqup:UpdatingFunctionCall a owl:Class , gufo:AbstractIndividualType , xqup:ExpressionKind ;
+    rdfs:subClassOf xqup:Expression , xqup:BasicUpdatingExpression ;
+    rdfs:label "updating function call"@en ;
+    skos:definition "A call to an updating function. The call is a basic updating expression. The host function-call expression of XQuery 1.0 is not redeclared."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The call does not denote an XDM function item."@en .
+
+xqup:PutCall a owl:Class , gufo:AbstractIndividualType , xqup:ExpressionKind ;
+    rdfs:subClassOf xqup:Expression , xqup:UpdatingFunctionCall ;
+    rdfs:label "fn:put call"@en ;
+    skos:definition "A call to fn:put. This recommendation defines that function as an updating function that records a node for storage."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Other Functions and Operators functions are not declared here. The storage effect is implementation-defined."@en .
+
+xqup:UpdatingExpression owl:disjointWith xqup:SimpleExpression .
+xqup:TransformExpression owl:disjointWith xqup:UpdatingExpression .
+xqup:ReplaceNodeExpression owl:disjointWith xqup:ReplaceValueExpression .
+xqup:UpdateModule owl:disjointWith xqup:Expression .
+
+[ a owl:AllDisjointClasses ;
+    owl:members (
+        xqup:InsertExpression
+        xqup:DeleteExpression
+        xqup:ReplaceExpression
+        xqup:RenameExpression
+        xqup:UpdatingFunctionCall
+    )
+] .
+
+# ---------------------------------------------------------------------------
+# Pending updates, snapshot, run
+# ---------------------------------------------------------------------------
+
+xqup:PendingUpdateList a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "pending update list"@en ;
+    skos:definition "An unordered collection of update primitives that represent node state changes not yet applied. Either this list or the expression's other result may be empty, and no expression yields both a non-empty data-model instance and a non-empty list."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The recommendation calls the list a collection. It is not a gufo:Collection: the primitives are descriptions of changes, not concrete members. The data-model instance is not declared, because the cited XDM edition is not the modeled XDM 3.1 edition."@en .
+
+xqup:PendingUpdateList owl:disjointWith gufo:Collection .
+xqup:PendingUpdateList owl:disjointWith xqup:Expression .
+
+xqup:UpdatePrimitiveKind a owl:Class , gufo:Type ;
+    gufo:categorizes xqup:UpdatePrimitive ;
+    rdfs:label "update primitive kind"@en ;
+    skos:definition "A category of update primitive. Each primitive class is an instance of this category and a subclass of the primitive."@en ;
+    rdfs:comment "Particular: none on this higher-order type. Stereotype: gufo:Type. No local classifies property."@en .
+
+xqup:UpdatePrimitive a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "update primitive"@en ;
+    skos:definition "A description of one node state change that has not yet been applied. It is held on a pending update list until updates are applied. Its target node is not redeclared."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. A primitive is not the expression that produced it and not the event that applies it."@en .
+
+xqup:InsertBefore a owl:Class , gufo:AbstractIndividualType , xqup:UpdatePrimitiveKind ;
+    rdfs:subClassOf xqup:UpdatePrimitive ;
+    rdfs:label "insert-before primitive"@en ;
+    skos:definition "The primitive that inserts a sequence of nodes as preceding siblings of a target."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+xqup:InsertAfter a owl:Class , gufo:AbstractIndividualType , xqup:UpdatePrimitiveKind ;
+    rdfs:subClassOf xqup:UpdatePrimitive ;
+    rdfs:label "insert-after primitive"@en ;
+    skos:definition "The primitive that inserts a sequence of nodes as following siblings of a target."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+xqup:InsertInto a owl:Class , gufo:AbstractIndividualType , xqup:UpdatePrimitiveKind ;
+    rdfs:subClassOf xqup:UpdatePrimitive ;
+    rdfs:label "insert-into primitive"@en ;
+    skos:definition "The primitive that inserts nodes as children of a target, without fixing them as first or last."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+xqup:InsertIntoAsFirst a owl:Class , gufo:AbstractIndividualType , xqup:UpdatePrimitiveKind ;
+    rdfs:subClassOf xqup:UpdatePrimitive ;
+    rdfs:label "insert-into-as-first primitive"@en ;
+    skos:definition "The primitive that inserts nodes as the first children of a target."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+xqup:InsertIntoAsLast a owl:Class , gufo:AbstractIndividualType , xqup:UpdatePrimitiveKind ;
+    rdfs:subClassOf xqup:UpdatePrimitive ;
+    rdfs:label "insert-into-as-last primitive"@en ;
+    skos:definition "The primitive that inserts nodes as the last children of a target."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+xqup:InsertAttributes a owl:Class , gufo:AbstractIndividualType , xqup:UpdatePrimitiveKind ;
+    rdfs:subClassOf xqup:UpdatePrimitive ;
+    rdfs:label "insert-attributes primitive"@en ;
+    skos:definition "The primitive that inserts attribute nodes onto a target element."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The attribute node is not redeclared."@en .
+
+xqup:DeleteNodes a owl:Class , gufo:AbstractIndividualType , xqup:UpdatePrimitiveKind ;
+    rdfs:subClassOf xqup:UpdatePrimitive ;
+    rdfs:label "delete primitive"@en ;
+    skos:definition "The primitive that deletes a sequence of target nodes."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+xqup:ReplaceNodePrimitive a owl:Class , gufo:AbstractIndividualType , xqup:UpdatePrimitiveKind ;
+    rdfs:subClassOf xqup:UpdatePrimitive ;
+    rdfs:label "replace-node primitive"@en ;
+    skos:definition "The primitive that replaces a target node with another sequence of nodes."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+xqup:ReplaceValuePrimitive a owl:Class , gufo:AbstractIndividualType , xqup:UpdatePrimitiveKind ;
+    rdfs:subClassOf xqup:UpdatePrimitive ;
+    rdfs:label "replace-value primitive"@en ;
+    skos:definition "The primitive that replaces the string value of a target node."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+xqup:ReplaceElementContent a owl:Class , gufo:AbstractIndividualType , xqup:UpdatePrimitiveKind ;
+    rdfs:subClassOf xqup:UpdatePrimitive ;
+    rdfs:label "replace-element-content primitive"@en ;
+    skos:definition "The primitive that replaces the children of a target element with a new content sequence."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+xqup:RenamePrimitive a owl:Class , gufo:AbstractIndividualType , xqup:UpdatePrimitiveKind ;
+    rdfs:subClassOf xqup:UpdatePrimitive ;
+    rdfs:label "rename primitive"@en ;
+    skos:definition "The primitive that changes the name of a target node."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+xqup:PutPrimitive a owl:Class , gufo:AbstractIndividualType , xqup:UpdatePrimitiveKind ;
+    rdfs:subClassOf xqup:UpdatePrimitive ;
+    rdfs:label "put primitive"@en ;
+    skos:definition "The primitive that records an fn:put operation against a node."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. How the node is stored is implementation-defined."@en .
+
+[ a owl:AllDisjointClasses ;
+    owl:members (
+        xqup:InsertBefore
+        xqup:InsertAfter
+        xqup:InsertInto
+        xqup:InsertIntoAsFirst
+        xqup:InsertIntoAsLast
+        xqup:InsertAttributes
+        xqup:DeleteNodes
+        xqup:ReplaceNodePrimitive
+        xqup:ReplaceValuePrimitive
+        xqup:ReplaceElementContent
+        xqup:RenamePrimitive
+        xqup:PutPrimitive
+    )
+] .
+
+xqup:UpdatePrimitive owl:disjointWith xqup:PendingUpdateList .
+xqup:UpdatePrimitive owl:disjointWith xqup:Expression .
+
+xqup:UpdateRoutine a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "update routine"@en ;
+    skos:definition "A defined sequence of semantic actions used to specify updates. A routine does not appear on a pending update list."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The application of updates is an event, not a member of this class. Node-type rewrites are not axiomatized."@en .
+
+xqup:MergeUpdates a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xqup:UpdateRoutine ;
+    rdfs:label "merge-updates routine"@en ;
+    skos:definition "The defined combination of two pending update lists into one list."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The combination is not the event that applies the list."@en .
+
+xqup:ApplyUpdates a owl:Class , gufo:EventType ;
+    rdfs:subClassOf gufo:Event ;
+    rdfs:label "apply-updates event"@en ;
+    skos:definition "An event in which a processor applies one pending update list and ends the snapshot. The recommendation also calls this invocation a routine. It is not a primitive on the list."@en ;
+    rdfs:comment "Particular: event. Stereotype: gufo:EventType. The text of the module is not this event."@en .
+
+xqup:UpdateRun a owl:Class , gufo:EventType ;
+    rdfs:subClassOf gufo:Event ;
+    rdfs:label "update run"@en ;
+    skos:definition "An event in which a processor executes one update module. When the outermost expression yields a pending update list, the run includes applying that list."@en ;
+    rdfs:comment "Particular: event. Stereotype: gufo:EventType. The result is not only one sequence."@en .
+
+xqup:Snapshot a owl:Class , gufo:SituationType ;
+    rdfs:subClassOf gufo:Situation ;
+    rdfs:label "snapshot"@en ;
+    skos:definition "A scope within which expressions are evaluated against a fixed instance and updates stay pending. The scope ends when updates are applied. One query is one snapshot."@en ;
+    rdfs:comment "Particular: situation. Stereotype: gufo:SituationType. The snapshot is not the apply event and not the data-model instance."@en .
+
+xqup:ApplyUpdates owl:disjointWith xqup:UpdateRoutine .
+xqup:ApplyUpdates owl:disjointWith xqup:UpdatePrimitive .
+xqup:ApplyUpdates owl:disjointWith xqup:Snapshot .
+xqup:UpdateRun owl:disjointWith xqup:UpdateModule .
+xqup:UpdateRun owl:disjointWith xqup:Snapshot .
+xqup:UpdateRun owl:disjointWith xqup:UpdateProcessor .
+xqup:UpdateModule owl:disjointWith xqup:UpdateProcessor .
+
+# ---------------------------------------------------------------------------
+# Static context and prolog
+# ---------------------------------------------------------------------------
+
+xqup:RevalidationMode a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "revalidation mode"@en ;
+    skos:definition "The static-context component that controls how type information is recovered after an update. The value is strict, lax, or skip. Which of those three an implementation supports is a separate implementation-defined choice, and at least one is supported."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The value space is closed by the declaration grammar. The supported subset is not closed here."@en .
+
+xqup:RevalidationMode owl:equivalentClass [
+    a owl:Class ;
+    owl:oneOf ( xqup:strictRevalidation xqup:laxRevalidation xqup:skipRevalidation )
+] .
+
+xqup:strictRevalidation a xqup:RevalidationMode ;
+    rdfs:label "strict"@en .
+xqup:laxRevalidation a xqup:RevalidationMode ;
+    rdfs:label "lax"@en .
+xqup:skipRevalidation a xqup:RevalidationMode ;
+    rdfs:label "skip"@en .
+
+xqup:RevalidationDeclaration a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "revalidation declaration"@en ;
+    skos:definition "A prolog setter that chooses the revalidation mode and overrides the implementation-defined default. A prolog has at most one such setter."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The setter is not the mode it chooses."@en .
+
+xqup:UpdateStaticContext a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "update static context"@en ;
+    skos:definition "The static context of an update module. It adds a revalidation mode. It is the static context of the incorporated XQuery 1.0, not a context that has every XPath 3.1 component."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Not a subclass of the XQuery 3.1 static context."@en .
+
+xqup:UpdatingFunctionDeclaration a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "updating function declaration"@en ;
+    skos:definition "A function declaration that carries the updating keyword. It does not declare a return type. Its body is an updating expression or a vacuous expression. The declared function is not an XDM function item."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The host function declaration of XQuery 1.0 is not redeclared."@en .
+
+xqup:SimpleVariableInitializer a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:Constraint ;
+    rdfs:label "simple variable initializer"@en ;
+    skos:definition "The constraint that the initializing expression of a variable declaration is a simple expression."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. A constraint, not the variable."@en .
+
+xqup:CompatibilityConstraint a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:Constraint ;
+    rdfs:label "updating-expression compatibility"@en ;
+    skos:definition "The constraint that an updating expression occurs only in a position this recommendation allows, and that the body of a function which is not updating is a simple expression."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The allowed positions include a modify clause, an updating function body, and the return position of certain host expressions. Those host expressions are not redeclared."@en .
+
+# ---------------------------------------------------------------------------
+# Namespaces introduced with inserted elements
+# ---------------------------------------------------------------------------
+
+xqup:ImpliedNamespaceBinding a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "implied namespace binding"@en ;
+    skos:definition "An association of a prefix with a namespace URI that an inserted element brings with it."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The XDM instance and node identity defined beside this term are not redeclared."@en .
+
+xqup:NamespaceBindingConflict a owl:Class , gufo:SituationType ;
+    rdfs:subClassOf gufo:Situation ;
+    rdfs:label "namespace binding conflict"@en ;
+    skos:definition "A situation in which two implied namespace bindings assign different URIs to one prefix."@en ;
+    rdfs:comment "Particular: situation. Stereotype: gufo:SituationType. The conflicting bindings are not a second namespace class."@en .
+
+# ---------------------------------------------------------------------------
+# Conformance
+# ---------------------------------------------------------------------------
+
+xqup:RequirementKeyword a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "requirement keyword"@en ;
+    skos:definition "A requirement word this recommendation uses in the RFC 2119 sense. The words are MUST, MAY, and SHOULD."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The keyword is not a constraint and not a violation."@en .
+
+xqup:RequirementKeyword owl:equivalentClass [
+    a owl:Class ;
+    owl:oneOf ( xqup:mustLevel xqup:mayLevel xqup:shouldLevel )
+] .
+
+xqup:mustLevel a xqup:RequirementKeyword ;
+    rdfs:label "MUST"@en .
+xqup:mayLevel a xqup:RequirementKeyword ;
+    rdfs:label "MAY"@en .
+xqup:shouldLevel a xqup:RequirementKeyword ;
+    rdfs:label "SHOULD"@en .
+
+xqup:MinimalConformance a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:Constraint ;
+    rdfs:label "minimal conformance"@en ;
+    skos:definition "The constraint that a processor implements every feature this recommendation does not mark as optional, including minimal conformance to the incorporated XQuery 1.0, and that the processor states that claim."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Minimal conformance is a constraint. It is not a run. The XQuery 1.0 feature classes are not redeclared."@en .
+
+xqup:StaticTypingFeature a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:IntrinsicMode ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty gufo:inheresIn ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass xqup:UpdateProcessor
+    ] ;
+    rdfs:label "update static typing feature"@en ;
+    skos:definition "An optional intrinsic mode of a processor that implements the static-typing rules of this recommendation and detects static errors other than type errors."@en ;
+    rdfs:comment "Particular: intrinsic mode. Stereotype: gufo:Kind. The feature inheres in one update processor. The inference rules themselves are not OWL class axioms."@en .
+
+xqup:XQueryXConformance a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:Constraint ;
+    rdfs:label "XQueryX conformance"@en ;
+    skos:definition "The constraint that a processor which claims the XML syntax implements the schema and the stylesheet of the XQueryX appendix. That syntax is not a second language."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The element that spells an update is not a functional complex."@en .
+
+xqup:ImplementationDefinedItem a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "implementation-defined item"@en ;
+    skos:definition "An item whose value this recommendation leaves to the implementation. The recommendation lists four: supported revalidation modes, the default revalidation mode, how an external function returns a result, and the semantics of fn:put."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The value of each item is not closed by an enumeration."@en .
+
+xqup:supportedRevalidationModes a xqup:ImplementationDefinedItem ;
+    rdfs:label "supported revalidation modes"@en .
+xqup:defaultRevalidationMode a xqup:ImplementationDefinedItem ;
+    rdfs:label "default revalidation mode"@en .
+xqup:externalFunctionResult a xqup:ImplementationDefinedItem ;
+    rdfs:label "external function result mechanism"@en .
+xqup:putSemantics a xqup:ImplementationDefinedItem ;
+    rdfs:label "fn:put semantics"@en .
+
+xqup:UpdateViolation a owl:Class , gufo:SituationType ;
+    rdfs:subClassOf markup:Violation ;
+    rdfs:label "update violation"@en ;
+    skos:definition "A situation in which an update constraint fails of a subject."@en ;
+    rdfs:comment "Particular: situation. Stereotype: gufo:SituationType. An error code names the failure. It is not the failure."@en .
+
+xqup:UpdateErrorCode a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "update error code"@en ;
+    skos:definition "An error code this recommendation introduces for an update failure. Codes that this recommendation only amends in XQuery 1.0 are not individuals of this class."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+xqup:codeXUST0001 a xqup:UpdateErrorCode ; rdfs:label "err:XUST0001"@en .
+xqup:codeXUST0002 a xqup:UpdateErrorCode ; rdfs:label "err:XUST0002"@en .
+xqup:codeXUST0003 a xqup:UpdateErrorCode ; rdfs:label "err:XUST0003"@en .
+xqup:codeXUTY0004 a xqup:UpdateErrorCode ; rdfs:label "err:XUTY0004"@en .
+xqup:codeXUTY0005 a xqup:UpdateErrorCode ; rdfs:label "err:XUTY0005"@en .
+xqup:codeXUTY0006 a xqup:UpdateErrorCode ; rdfs:label "err:XUTY0006"@en .
+xqup:codeXUTY0007 a xqup:UpdateErrorCode ; rdfs:label "err:XUTY0007"@en .
+xqup:codeXUTY0008 a xqup:UpdateErrorCode ; rdfs:label "err:XUTY0008"@en .
+xqup:codeXUDY0009 a xqup:UpdateErrorCode ; rdfs:label "err:XUDY0009"@en .
+xqup:codeXUTY0010 a xqup:UpdateErrorCode ; rdfs:label "err:XUTY0010"@en .
+xqup:codeXUTY0011 a xqup:UpdateErrorCode ; rdfs:label "err:XUTY0011"@en .
+xqup:codeXUTY0012 a xqup:UpdateErrorCode ; rdfs:label "err:XUTY0012"@en .
+xqup:codeXUTY0013 a xqup:UpdateErrorCode ; rdfs:label "err:XUTY0013"@en .
+xqup:codeXUDY0014 a xqup:UpdateErrorCode ; rdfs:label "err:XUDY0014"@en .
+xqup:codeXUDY0015 a xqup:UpdateErrorCode ; rdfs:label "err:XUDY0015"@en .
+xqup:codeXUDY0016 a xqup:UpdateErrorCode ; rdfs:label "err:XUDY0016"@en .
+xqup:codeXUDY0017 a xqup:UpdateErrorCode ; rdfs:label "err:XUDY0017"@en .
+xqup:codeXUDY0018 a xqup:UpdateErrorCode ; rdfs:label "err:XUDY0018"@en .
+xqup:codeXUDY0019 a xqup:UpdateErrorCode ; rdfs:label "err:XUDY0019"@en .
+xqup:codeXUDY0021 a xqup:UpdateErrorCode ; rdfs:label "err:XUDY0021"@en .
+xqup:codeXUTY0022 a xqup:UpdateErrorCode ; rdfs:label "err:XUTY0022"@en .
+xqup:codeXUDY0023 a xqup:UpdateErrorCode ; rdfs:label "err:XUDY0023"@en .
+xqup:codeXUDY0024 a xqup:UpdateErrorCode ; rdfs:label "err:XUDY0024"@en .
+xqup:codeXUDY0025 a xqup:UpdateErrorCode ; rdfs:label "err:XUDY0025"@en .
+xqup:codeXUST0026 a xqup:UpdateErrorCode ; rdfs:label "err:XUST0026"@en .
+xqup:codeXUDY0027 a xqup:UpdateErrorCode ; rdfs:label "err:XUDY0027"@en .
+xqup:codeXUST0028 a xqup:UpdateErrorCode ; rdfs:label "err:XUST0028"@en .
+xqup:codeXUDY0029 a xqup:UpdateErrorCode ; rdfs:label "err:XUDY0029"@en .
+xqup:codeXUDY0030 a xqup:UpdateErrorCode ; rdfs:label "err:XUDY0030"@en .
+xqup:codeXUDY0031 a xqup:UpdateErrorCode ; rdfs:label "err:XUDY0031"@en .
+xqup:codeFOUP0001 a xqup:UpdateErrorCode ; rdfs:label "err:FOUP0001"@en .
+xqup:codeFOUP0002 a xqup:UpdateErrorCode ; rdfs:label "err:FOUP0002"@en .
+
+# ---------------------------------------------------------------------------
+# Properties
+# ---------------------------------------------------------------------------
+
+xqup:hasPendingUpdateList a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain xqup:Expression ;
+    rdfs:range xqup:PendingUpdateList ;
+    rdfs:label "has pending update list"@en ;
+    skos:definition "Relates an expression to the one pending update list in its result. The list may be empty."@en .
+
+xqup:hasModifyClause a owl:ObjectProperty ;
+    rdfs:domain xqup:TransformExpression ;
+    rdfs:range xqup:UpdatingOrVacuousExpression ;
+    rdfs:label "has modify clause"@en ;
+    skos:definition "Relates a transform expression to the updating or vacuous expression in its modify clause. The transform itself stays simple."@en .
+
+xqup:hasFunctionBody a owl:ObjectProperty ;
+    rdfs:domain xqup:UpdatingFunctionDeclaration ;
+    rdfs:range xqup:UpdatingOrVacuousExpression ;
+    rdfs:label "has function body"@en ;
+    skos:definition "Relates an updating function declaration to the updating or vacuous expression that is its body."@en .
+
+xqup:containsPrimitive a owl:ObjectProperty ;
+    rdfs:domain xqup:PendingUpdateList ;
+    rdfs:range xqup:UpdatePrimitive ;
+    rdfs:label "contains primitive"@en ;
+    skos:definition "Relates a pending update list to one primitive it holds."@en .
+
+xqup:runsModule a owl:ObjectProperty ;
+    rdfs:domain xqup:UpdateRun ;
+    rdfs:range xqup:UpdateModule ;
+    rdfs:label "runs module"@en ;
+    skos:definition "Relates an update run to the module text it executes. The text is not the run."@en .
+
+xqup:performedBy a owl:ObjectProperty ;
+    rdfs:domain xqup:UpdateRun ;
+    rdfs:range xqup:UpdateProcessor ;
+    rdfs:label "performed by"@en ;
+    skos:definition "Relates an update run to the processor that executes it."@en .
+
+xqup:appliesList a owl:ObjectProperty ;
+    rdfs:domain xqup:ApplyUpdates ;
+    rdfs:range xqup:PendingUpdateList ;
+    rdfs:label "applies list"@en ;
+    skos:definition "Relates an apply-updates event to the pending update list it applies."@en .
+
+xqup:endsSnapshot a owl:ObjectProperty ;
+    rdfs:domain xqup:ApplyUpdates ;
+    rdfs:range xqup:Snapshot ;
+    rdfs:label "ends snapshot"@en ;
+    skos:definition "Relates an apply-updates event to the snapshot that event ends."@en .
+
+xqup:hasRevalidationMode a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain xqup:UpdateStaticContext ;
+    rdfs:range xqup:RevalidationMode ;
+    rdfs:label "has revalidation mode"@en ;
+    skos:definition "Relates an update static context to its one revalidation mode."@en .
+
+xqup:declaresRevalidation a owl:ObjectProperty ;
+    rdfs:domain xqup:RevalidationDeclaration ;
+    rdfs:range xqup:RevalidationMode ;
+    rdfs:label "declares revalidation"@en ;
+    skos:definition "Relates a revalidation declaration to the mode it selects."@en .
+
+xqup:signals a owl:ObjectProperty ;
+    rdfs:domain xqup:UpdateViolation ;
+    rdfs:range xqup:UpdateErrorCode ;
+    rdfs:label "signals"@en ;
+    skos:definition "Relates an update violation to the error code that names it."@en .

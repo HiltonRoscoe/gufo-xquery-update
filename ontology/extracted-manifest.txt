@@ -1,0 +1,124 @@
+FILE references/REC-xquery-update-10-20110317.html
+SECTIONS
+xquery-update-facility-1-0		  XQuery Update Facility 1.0
+w3c-recommendation-17-march-2011	xquery-update-facility-1-0	  W3C Recommendation 17 March 2011
+abstract	xquery-update-facility-1-0	  Abstract
+status-of-this-document	xquery-update-facility-1-0	  Status of this Document
+table-of-contents	xquery-update-facility-1-0	  Table of Contents
+appendices	table-of-contents	  Appendices
+1-introduction	xquery-update-facility-1-0	  1 Introduction
+1-1-terminology	1-introduction	  1.1 Terminology
+dt-conflict	xquery-update-facility-1-0	  2 Extensions to XQuery 1.0
+dt-vacuous-expression	dt-conflict	  2.1 Extensions to the Processing Model
+dt-snapshot	dt-conflict	  2.2 Extensions to the Prolog
+2-2-1-revalidation-declaration	dt-snapshot	  2.2.1 Revalidation Declaration
+section	2-2-1-revalidation-declaration	  
+dt-revalidation-decl	dt-snapshot	  2.2.2 Variable Declaration
+2-2-3-function-declaration	dt-snapshot	  2.2.3 Function Declaration
+section	2-2-3-function-declaration	  
+dt-updating-function	dt-conflict	  2.3 Extensions to the Static Context
+dt-revalidation-mode	dt-conflict	  2.4 New Kinds of Expressions
+section	dt-revalidation-mode	  
+doc-xquery-ExprSingle	dt-revalidation-mode	  2.4.1 Insert
+section	doc-xquery-ExprSingle	  
+doc-xquery-TargetExpr	dt-revalidation-mode	  2.4.2 Delete
+section	doc-xquery-TargetExpr	  
+noid_d4e1339.doc-xquery-_no-id	dt-revalidation-mode	  2.4.3 Replace
+section	noid_d4e1339.doc-xquery-_no-id	  
+noid_d4e1449.doc-xquery-_no-id	noid_d4e1339.doc-xquery-_no-id	  2.4.3.1 Replacing a Node
+2-4-3-2-replacing-the-value-of-a-node	noid_d4e1339.doc-xquery-_no-id	  2.4.3.2 Replacing the Value of a Node
+2-4-4-rename	dt-revalidation-mode	  2.4.4 Rename
+section	2-4-4-rename	  
+doc-xquery-NewNameExpr	dt-revalidation-mode	  2.4.5 Transform
+section	doc-xquery-NewNameExpr	  
+doc-xquery-TransformExpr	dt-revalidation-mode	  2.4.6 Compatibility of Updating Expressions
+2-5-extensions-to-existing-expressions	dt-conflict	  2.5 Extensions to Existing Expressions
+2-5-1-flwor-expression	2-5-extensions-to-existing-expressions	  2.5.1 FLWOR Expression
+2-5-2-typeswitch-expression	2-5-extensions-to-existing-expressions	  2.5.2 Typeswitch Expression
+2-5-3-conditional-expression	2-5-extensions-to-existing-expressions	  2.5.3 Conditional Expression
+2-5-4-comma-expression	2-5-extensions-to-existing-expressions	  2.5.4 Comma Expression
+2-5-5-parenthesized-expression	2-5-extensions-to-existing-expressions	  2.5.5 Parenthesized Expression
+2-5-6-function-call	2-5-extensions-to-existing-expressions	  2.5.6 Function Call
+2-5-7-other-expressions	2-5-extensions-to-existing-expressions	  2.5.7 Other Expressions
+2-6-extensions-to-built-in-function-library	dt-conflict	  2.6 Extensions to Built-in Function Library
+2-6-1-fn-put	2-6-extensions-to-built-in-function-library	  2.6.1 fn:put
+3-update-operations	xquery-update-facility-1-0	  3 Update Operations
+3-1-update-primitives	3-update-operations	  3.1 Update Primitives
+3-1-1-upd-insertbefore	3-1-update-primitives	  3.1.1 upd:insertBefore
+3-1-2-upd-insertafter	3-1-update-primitives	  3.1.2 upd:insertAfter
+3-1-3-upd-insertinto	3-1-update-primitives	  3.1.3 upd:insertInto
+3-1-4-upd-insertintoasfirst	3-1-update-primitives	  3.1.4 upd:insertIntoAsFirst
+3-1-5-upd-insertintoaslast	3-1-update-primitives	  3.1.5 upd:insertIntoAsLast
+3-1-6-upd-insertattributes	3-1-update-primitives	  3.1.6 upd:insertAttributes
+3-1-7-upd-delete	3-1-update-primitives	  3.1.7 upd:delete
+3-1-8-upd-replacenode	3-1-update-primitives	  3.1.8 upd:replaceNode
+3-1-9-upd-replacevalue	3-1-update-primitives	  3.1.9 upd:replaceValue
+3-1-10-upd-replaceelementcontent	3-1-update-primitives	  3.1.10 upd:replaceElementContent
+3-1-11-upd-rename	3-1-update-primitives	  3.1.11 upd:rename
+3-1-12-upd-put	3-1-update-primitives	  3.1.12 upd:put
+3-2-update-routines	3-update-operations	  3.2 Update Routines
+3-2-1-upd-mergeupdates	3-2-update-routines	  3.2.1 upd:mergeUpdates
+3-2-2-upd-applyupdates	3-2-update-routines	  3.2.2 upd:applyUpdates
+3-2-3-upd-revalidate	3-2-update-routines	  3.2.3 upd:revalidate
+3-2-4-upd-removetype	3-2-update-routines	  3.2.4 upd:removeType
+dt-mark	3-2-update-routines	  3.2.5 upd:setToUntyped
+3-2-6-upd-propagatenamespace	3-2-update-routines	  3.2.6 upd:propagateNamespace
+4-static-typing-feature	xquery-update-facility-1-0	  4 Static Typing Feature
+4-1-overview-and-notations	4-static-typing-feature	  4.1 Overview and notations
+jd_has_type	4-static-typing-feature	  4.2 Change to Static Typing Rules of XQuery 1.0
+4-3-core-grammar	4-static-typing-feature	  4.3 Core Grammar
+section	4-3-core-grammar	  
+prod-core-VarName	4-static-typing-feature	  4.4 XQuery Update Facility 1.0 Prolog
+4-5-xquery-update-facility-1-0-expressions	4-static-typing-feature	  4.5 XQuery Update Facility 1.0 Expressions
+4-5-1-insert	4-5-xquery-update-facility-1-0-expressions	  4.5.1 Insert
+4-5-2-delete	4-5-xquery-update-facility-1-0-expressions	  4.5.2 Delete
+4-5-3-replace	4-5-xquery-update-facility-1-0-expressions	  4.5.3 Replace
+4-5-4-rename	4-5-xquery-update-facility-1-0-expressions	  4.5.4 Rename
+4-5-5-transform	4-5-xquery-update-facility-1-0-expressions	  4.5.5 Transform
+4-5-6-examples	4-5-xquery-update-facility-1-0-expressions	  4.5.6 Examples
+5-conformance	xquery-update-facility-1-0	  5 Conformance
+should	5-conformance	  5.1 Minimal Conformance
+5-2-optional-features	5-conformance	  5.2 Optional Features
+5-2-1-update-facility-static-typing-feature	5-2-optional-features	  5.2.1 Update Facility Static Typing Feature
+upd-static-typing-feature	xquery-update-facility-1-0	  6 XQueryX Conformance
+a-ebnf-for-xquery-1-0-grammar-with-update-extensions	xquery-update-facility-1-0	  A EBNF for XQuery 1.0 Grammar with Update extensions
+section	a-ebnf-for-xquery-1-0-grammar-with-update-extensions	  
+prod-xquery-TransformExpr	a-ebnf-for-xquery-1-0-grammar-with-update-extensions	  A.1 Terminal Symbols
+section	prod-xquery-TransformExpr	  
+prod-xquery-Char	prod-xquery-TransformExpr	  
+prod-xquery-CommentContents	xquery-update-facility-1-0	  B Implementation-Defined Items
+c-references	xquery-update-facility-1-0	  C References
+c-1-normative-references	c-references	  C.1 Normative References
+RFC2119	c-references	  C.2 Non-normative References
+xquery-update-10-use-cases	xquery-update-facility-1-0	  D Error Conditions
+d-1-new-error-codes	xquery-update-10-use-cases	  D.1 New Error Codes
+ERRFOUP0002	xquery-update-10-use-cases	  D.2 Amendments to Existing Error Codes
+ERRXQDY0074	xquery-update-facility-1-0	  E XML Syntax (XQueryX) for XQuery Update Facility 1.0
+e-1-schema	ERRXQDY0074	  E.1 Schema
+e-2-stylesheet	ERRXQDY0074	  E.2 Stylesheet
+e-3-example	ERRXQDY0074	  E.3 Example
+e-3-1-xquery-representation	e-3-example	  E.3.1 XQuery Representation
+e-3-2-xqueryx-representation	e-3-example	  E.3.2 XQueryX Representation
+e-3-3-transformed-xquery-representation	e-3-example	  E.3.3 Transformed XQuery Representation
+f-glossary-non-normative	xquery-update-facility-1-0	  F Glossary (Non-Normative)
+GLdt-vacuous-expression	xquery-update-facility-1-0	  G Rationale for Precedence of Update Primitives (Non-Normative)
+h-revision-log-non-normative	xquery-update-facility-1-0	  H Revision Log (Non-Normative)
+PRODUCTIONS
+PROVISIONS
+5-conformance	MUST	[ Definition : MUST means that the item is an absolute requirement of the specification.] [ Definition : MAY means that an item is truly optional.] [ Definition : SHOULD means that there may exist valid reasons in particular circumstances to ignore a particular item, but the full implications must be understood and carefully weighed before choosing a different course.] An XQuery processor that claims to conform to this specification MUST include a claim of Minimal Conformance as defined in [5.1 Minimal Conformance] .
+5-conformance	MAY	In addition to a claim of Minimal Conformance, it MAY claim conformance to one or more optional features defined in [5.2 Optional Features] .
+should	MUST	Minimal Conformance to this specification MUST include all of the following items: Minimal Conformance to [XQuery 1.0] .
+should	MUST	If an implementation does not provide a given optional feature, it MUST implement any requirements specified in [5.2 Optional Features] for implementations that do not provide that feature.
+5-2-optional-features	MAY	An implementation of XQuery that includes the Update Facility MAY also support the Optional Features of [XQuery 1.0] .
+5-2-optional-features	MAY	If an implementation claims support of the Static Typing Feature, then it MAY also claim support of the Update Facility Static Typing Feature.
+5-2-1-update-facility-static-typing-feature	MAY	[ Definition : The Update Facility Static Typing Feature provides support for the static semantics defined in [4 Static Typing Feature] , and requires implementations to detect and report type errors during the static analysis phase.] If an implementation does not support the Update Static Typing Feature , but can nevertheless determine during the static analysis phase that an expression, if evaluated, will necessarily raise a type error at run time, the implementation MAY raise that error during the static analysis phase.
+5-2-1-update-facility-static-typing-feature	MUST	Note: An implementation that does not support the Update Static Typing Feature is not required to raise type errors during the static analysis phase; however, it MUST detect and raise non-type-related static errors during the static analysis phase.
+upd-static-typing-feature	MUST	In this section, the terms MUST , MAY , and SHOULD are used as defined in [5 Conformance] .
+upd-static-typing-feature	MUST	An XQueryX processor that claims to conform to this specification MUST implement the XQueryX syntax as defined in [E XML Syntax (XQueryX) for XQuery Update Facility 1.0] and include a claim of Minimal Conformance as defined in [5.1 Minimal Conformance] .
+upd-static-typing-feature	MAY	In addition to a claim of Minimal Conformance, it MAY claim conformance to one or more optional features defined in [5.2 Optional Features] .
+ERRXQDY0074	MAY	[XQuery Update Facility 1.0 Requirements] states "The syntax for updates MAY have more than one syntax binding.
+ERRXQDY0074	MUST	One syntax MUST be convenient for humans to read and write.
+ERRXQDY0074	MUST	One syntax MUST be expressed in XML in a way that reflects the underlying structure of the operations." This appendix specifies an XML Schema that defines the XML representation of XQuery Update Facility 1.0 by representing the abstract syntax found in [A EBNF for XQuery 1.0 Grammar with Update extensions] .
+f-glossary-non-normative	MAY	may MAY means that an item is truly optional.
+f-glossary-non-normative	MUST	must MUST means that the item is an absolute requirement of the specification.
+f-glossary-non-normative	SHOULD	should SHOULD means that there may exist valid reasons in particular circumstances to ignore a particular item, but the full implications must be understood and carefully weighed before choosing a different course.

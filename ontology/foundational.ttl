@@ -1,0 +1,46 @@
+@prefix xqup: <https://hiltonroscoe.com/ns/gufo/xqup#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xqup#> a owl:Ontology ;
+    owl:imports <http://purl.org/nemo/gufo#> , <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "gUFO-XQuery Update Facility 1.0 spine"@en ;
+    rdfs:comment """
+        Spine of XQuery Update Facility 1.0, W3C Recommendation 17 March 2011.
+        https://www.w3.org/TR/2011/REC-xquery-update-10-20110317/
+        No corrigendum and no erratum is in force. Update Facility 3.0 is a working draft and is not this edition.
+        gUFO and markup are imported. No other ontology is imported. No domain class is declared in this file.
+        The clause map is docs/clause-map.md, written before the domain axioms in ontology/language.ttl.
+        xqup:specQuote is declared for local fidelity checks and must stay unused.
+        Clause numbers use https://hiltonroscoe.com/ns/gufo/coverage#clauseNumber, declared below.
+        This module does not import https://hiltonroscoe.com/ns/gufo/coverage# or https://hiltonroscoe.com/ns/gufo/citation#.
+
+        Catalog dependsOn gufo-xquery31 at c99fe3e18f7c6c388a0f9e24cd2f240938327009.
+        That ontology models XQuery 3.1: An XML Query Language, W3C Recommendation 21 March 2017.
+        This recommendation incorporates XQuery 1.0: An XML Query Language (Second Edition), 14 December 2010.
+        The strings are not the same document, edition, and date. https://hiltonroscoe.com/ns/gufo/xquery# is not imported.
+
+        False owner axioms, named before any domain axiom:
+        xquery31:XQuery31Language skos:definition states that the language is the XQuery 3.1 recommendation and that it embeds XPath 3.1.
+        xquery31:QueryBody skos:definition states that its value is one sequence.
+        xquery31:QueryRun skos:definition states that a run obtains one sequence, and xquery31:hasQueryResult rdfs:range xdm:Sequence.
+        xquery31:XQueryStaticContext skos:definition states that the context has every component of an XPath 3.1 static context.
+        xquery31:XQueryProcessor skos:definition states that the processor evaluates the XPath 3.1 expressions the query embeds.
+        xquery31:FlworExpression skos:definition states that a FLWOR returns one sequence after window, group, and count clauses.
+        xquery31:FunctionDeclaration skos:definition states that the function item is the XDM class, and xquery31:declaresFunction rdfs:range xdm:FunctionItem.
+        xml1:Element rdfs:subClassOf gufo:FunctionalComplex, and its definition states that it is a tagged logical node. This recommendation does not name XML 1.0 Fifth Edition, 26 November 2008. That class is not subclassed.
+
+        XDM Second Edition, 14 December 2010, is not the XDM 3.1 edition modeled at https://hiltonroscoe.com/ns/gufo/xdm#. That IRI is not imported.
+        Functions and Operators Second Edition, 14 December 2010, has no ontology here. fn:put is defined by this recommendation.
+        The requirements Note of 25 January 2011 and the requirements CR of 14 March 2008 are requirements, not the language.
+    """@en .
+
+xqup:specQuote a owl:AnnotationProperty ;
+    rdfs:label "specification quotation"@en ;
+    rdfs:comment "Local fidelity annotation. Committed files contain zero triples of this property."@en .
+
+# Shared coverage vocabulary. Declared here so this module is OWL 2 DL.
+# This module does not import https://hiltonroscoe.com/ns/gufo/coverage#.
+cov:clauseNumber a owl:AnnotationProperty .

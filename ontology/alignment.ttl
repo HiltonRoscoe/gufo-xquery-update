@@ -1,0 +1,115 @@
+@prefix xqup: <https://hiltonroscoe.com/ns/gufo/xqup#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Alignment only. markup:alignsWith is not redeclared and has no local twin.
+# No import of https://hiltonroscoe.com/ns/gufo/xquery#, xdm#, or xml#.
+# No subclass of those classes. Each axiom annotation names the false owner axiom.
+
+<https://hiltonroscoe.com/ns/gufo/xqup#alignment> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "gUFO-XQuery Update Facility 1.0 alignment"@en ;
+    rdfs:comment """
+        Same-idea links under axioms that are false for this recommendation.
+        xquery31:XQuery31Language skos:definition: The formal language defined by the XQuery 3.1 recommendation. It embeds XPath 3.1 and supplies the static context and the dynamic context.
+        xquery31:QueryBody skos:definition: The expression that follows the prolog of a main module. Its value is one sequence.
+        xquery31:QueryRun skos:definition: An event in which a processor executes one query against one dynamic context and obtains one sequence. xquery31:hasQueryResult rdfs:range xdm:Sequence.
+        xquery31:XQueryStaticContext skos:definition: The static context of an XQuery module. It has every component of an XPath 3.1 static context, and it also carries boundary space, construction, ordering, empty order, and copy-namespaces.
+        xquery31:XQueryProcessor skos:definition: A processor that analyzes a query and runs it. It also analyzes and evaluates the XPath 3.1 expressions the query embeds.
+        xquery31:FunctionDeclaration skos:definition: A prolog declaration that names a function, its parameters, and either a body expression or an external implementation. The function item is the XDM class. xquery31:declaresFunction rdfs:range xdm:FunctionItem.
+        xml1:Element rdfs:subClassOf gufo:FunctionalComplex. skos:definition: A node of the logical tree, delimited by a start-tag and an end-tag or by an empty-element tag, and classified by exactly one element type. Tags are not omitted.
+        xdm:Sequence is the range of a 3.1 query result. A pending update list is not that sequence. XDM here is the Second Edition of 14 December 2010, not XDM 3.1.
+    """@en .
+
+[ a owl:Axiom ;
+    owl:annotatedSource xqup:UpdateFacilityLanguage ;
+    owl:annotatedProperty markup:alignsWith ;
+    owl:annotatedTarget <https://hiltonroscoe.com/ns/gufo/xquery#XQuery31Language> ;
+    rdfs:comment "False axiom: xquery31:XQuery31Language skos:definition states that the language is the XQuery 3.1 recommendation and that it embeds XPath 3.1."
+] .
+
+[ a owl:Axiom ;
+    owl:annotatedSource xqup:Expression ;
+    owl:annotatedProperty markup:alignsWith ;
+    owl:annotatedTarget <https://hiltonroscoe.com/ns/gufo/xquery#QueryBody> ;
+    rdfs:comment "False axiom: xquery31:QueryBody skos:definition states that its value is one sequence."
+] .
+
+[ a owl:Axiom ;
+    owl:annotatedSource xqup:UpdateModule ;
+    owl:annotatedProperty markup:alignsWith ;
+    owl:annotatedTarget <https://hiltonroscoe.com/ns/gufo/xquery#Query> ;
+    rdfs:comment "False axiom: xquery31:QueryBody skos:definition states that the body of a main module has a value that is one sequence. An update module is the same idea of a main-module text under that false result."
+] .
+
+[ a owl:Axiom ;
+    owl:annotatedSource xqup:UpdateRun ;
+    owl:annotatedProperty markup:alignsWith ;
+    owl:annotatedTarget <https://hiltonroscoe.com/ns/gufo/xquery#QueryRun> ;
+    rdfs:comment "False axiom: xquery31:QueryRun skos:definition states that a run obtains one sequence, and xquery31:hasQueryResult rdfs:range xdm:Sequence."
+] .
+
+[ a owl:Axiom ;
+    owl:annotatedSource xqup:UpdateStaticContext ;
+    owl:annotatedProperty markup:alignsWith ;
+    owl:annotatedTarget <https://hiltonroscoe.com/ns/gufo/xquery#XQueryStaticContext> ;
+    rdfs:comment "False axiom: xquery31:XQueryStaticContext skos:definition states that the context has every component of an XPath 3.1 static context. This context adds a revalidation mode to XQuery 1.0."
+] .
+
+[ a owl:Axiom ;
+    owl:annotatedSource xqup:UpdateProcessor ;
+    owl:annotatedProperty markup:alignsWith ;
+    owl:annotatedTarget <https://hiltonroscoe.com/ns/gufo/xquery#XQueryProcessor> ;
+    rdfs:comment "False axiom: xquery31:XQueryProcessor skos:definition states that the processor evaluates the XPath 3.1 expressions the query embeds."
+] .
+
+[ a owl:Axiom ;
+    owl:annotatedSource xqup:UpdatingFunctionDeclaration ;
+    owl:annotatedProperty markup:alignsWith ;
+    owl:annotatedTarget <https://hiltonroscoe.com/ns/gufo/xquery#FunctionDeclaration> ;
+    rdfs:comment "False axiom: xquery31:FunctionDeclaration skos:definition states that the function item is the XDM class, and xquery31:declaresFunction rdfs:range xdm:FunctionItem. An updating function returns a pending update list and must not declare a return type."
+] .
+
+[ a owl:Axiom ;
+    owl:annotatedSource xqup:PendingUpdateList ;
+    owl:annotatedProperty markup:alignsWith ;
+    owl:annotatedTarget <https://hiltonroscoe.com/ns/gufo/xdm#Sequence> ;
+    rdfs:comment "False axiom: xquery31:hasQueryResult rdfs:range xdm:Sequence. The cited data model is XDM Second Edition, 14 December 2010, not the modeled XDM 3.1. A pending update list is not that sequence."
+] .
+
+[ a owl:Axiom ;
+    owl:annotatedSource xqup:InsertExpression ;
+    owl:annotatedProperty markup:alignsWith ;
+    owl:annotatedTarget <https://hiltonroscoe.com/ns/gufo/xml#Element> ;
+    rdfs:comment "False axiom: xml1:Element rdfs:subClassOf gufo:FunctionalComplex, and its definition states that it is a tagged logical node. An XQueryX insert element spells this expression. The expression is not that node. This recommendation does not name XML 1.0 Fifth Edition, 26 November 2008."
+] .
+
+[ a owl:Axiom ;
+    owl:annotatedSource xqup:DeleteExpression ;
+    owl:annotatedProperty markup:alignsWith ;
+    owl:annotatedTarget <https://hiltonroscoe.com/ns/gufo/xml#Element> ;
+    rdfs:comment "False axiom: xml1:Element rdfs:subClassOf gufo:FunctionalComplex, and its definition states that it is a tagged logical node. An XQueryX delete element spells this expression."
+] .
+
+[ a owl:Axiom ;
+    owl:annotatedSource xqup:ReplaceExpression ;
+    owl:annotatedProperty markup:alignsWith ;
+    owl:annotatedTarget <https://hiltonroscoe.com/ns/gufo/xml#Element> ;
+    rdfs:comment "False axiom: xml1:Element rdfs:subClassOf gufo:FunctionalComplex, and its definition states that it is a tagged logical node. An XQueryX replace element spells this expression."
+] .
+
+[ a owl:Axiom ;
+    owl:annotatedSource xqup:RenameExpression ;
+    owl:annotatedProperty markup:alignsWith ;
+    owl:annotatedTarget <https://hiltonroscoe.com/ns/gufo/xml#Element> ;
+    rdfs:comment "False axiom: xml1:Element rdfs:subClassOf gufo:FunctionalComplex, and its definition states that it is a tagged logical node. An XQueryX rename element spells this expression."
+] .
+
+[ a owl:Axiom ;
+    owl:annotatedSource xqup:TransformExpression ;
+    owl:annotatedProperty markup:alignsWith ;
+    owl:annotatedTarget <https://hiltonroscoe.com/ns/gufo/xml#Element> ;
+    rdfs:comment "False axiom: xml1:Element rdfs:subClassOf gufo:FunctionalComplex, and its definition states that it is a tagged logical node. An XQueryX transform element spells this expression."
+] .
