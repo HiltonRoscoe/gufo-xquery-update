@@ -1,0 +1,20 @@
+context XqupApply /* Shallow carriers for upd:applyUpdates. Snapshot is xqup:Snapshot. PendingUpdateList is xqup:PendingUpdateList. RevalidationMode copies the three individuals of xqup:RevalidationMode and no others. Phase is machine state for an open snapshot and a snapshot that apply has ended. The language module does not import this file. */
+
+sets
+  Snapshot /* Individuals of xqup:Snapshot. */
+  PendingUpdateList /* Individuals of xqup:PendingUpdateList. */
+  RevalidationMode /* The closed revalidation-mode enumeration. */
+  Phase /* Open or ended. Not an OWL class. */
+
+constants
+  open
+  ended
+  strictRevalidation
+  laxRevalidation
+  skipRevalidation
+
+axioms
+  @phases partition(Phase,{open},{ended}) /* An open snapshot is distinct from one that apply has ended. */
+  @modes partition(RevalidationMode,{strictRevalidation},{laxRevalidation},{skipRevalidation}) /* The three individuals already named on xqup:RevalidationMode. */
+
+end

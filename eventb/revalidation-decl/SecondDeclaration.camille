@@ -1,0 +1,26 @@
+machine SecondDeclaration /* Abstract machine for clause 2.2.1. A further revalidation declaration is enabled only when one declaration is already present, and that further declaration is rejected. The machine does not choose a revalidation mode. */
+
+sees XqupDeclaration
+
+variables
+  phase /* Whether a declaration is already present. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ single
+  end
+
+  event reject_second /* Enabled only from a single declaration. The declaration stays distinct from any mode. */
+  any d
+  where
+  @grd_phase phase=single
+  @grd_d d∈Declaration
+  then
+  @act_phase phase ≔ rejected
+  end
+
+end

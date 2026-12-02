@@ -1,0 +1,74 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix xqup: <https://hiltonroscoe.com/ns/gufo/xqup#> .
+
+# Second revalidation declaration of XQuery Update Facility 1.0 clause 2.2.1.
+# Not part of the reasoned ontology.
+
+<https://hiltonroscoe.com/ns/gufo/xqup#revalidation-eventb> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "XQuery Update Facility revalidation-declaration Event-B coverage"@en ;
+    rdfs:comment "Sentences of eventb/revalidation-decl/. The development does not import the language module."@en .
+
+xqup:EventB-decl-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-2-1-revalidation-declaration" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "XqupDeclaration.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: one declaration already present before a further declaration, rejected after. Phase is machine state. It is not a gUFO class and not the revalidation-mode enumeration."@en ;
+    rdfs:label "declaration phase Event-B coverage"@en .
+
+xqup:EventB-decl-set a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-2-1-revalidation-declaration" ;
+    ebcov:status "context" ;
+    ebcov:subject xqup:RevalidationDeclaration ;
+    ebcov:rodinComponent "XqupDeclaration.buc" ;
+    ebcov:rodinElement "Declaration" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xqup#RevalidationDeclaration; class: Transition; claim: the declaration individual a second setter names. The declaration stays distinct from the mode it would select."@en ;
+    rdfs:label "revalidation-declaration carrier Event-B coverage"@en .
+
+xqup:EventB-decl-reject a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-2-1-revalidation-declaration" ;
+    ebcov:status "machine" ;
+    ebcov:subject xqup:RevalidationDeclaration ;
+    ebcov:rodinComponent "SecondDeclaration.bum" ;
+    ebcov:rodinElement "reject_second" ;
+    ebcov:guard "phase=single" ;
+    ebcov:guard "d∈Declaration" ;
+    ebcov:action "phase ≔ rejected" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xqup#RevalidationDeclaration; class: Transition; claim: phase=single before a further declaration; phase=rejected after. Clause 2.2.1 raises XUST0003 when a prolog contains more than one revalidation declaration. The code is that guard's failure. xqup:UpdateErrorCode is not the subject. The machine assigns no revalidation mode."@en ;
+    rdfs:label "second-declaration event Event-B coverage"@en .
+
+xqup:EventB-decl-reject-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-2-1-revalidation-declaration" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xqup:RevalidationDeclaration ;
+    ebcov:rodinComponent "SecondDeclaration_error.bum" ;
+    ebcov:rodinElement "reject_second" ;
+    ebcov:refines "reject_second" ;
+    ebcov:guard "phase=single" ;
+    ebcov:guard "d∈Declaration" ;
+    ebcov:action "phase ≔ rejected" ;
+    ebcov:action "secondError ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xqup#RevalidationDeclaration; class: Transition; claim: phase=single before; phase=rejected and secondError=TRUE after. The concrete event refines reject_second. XUST0003 stays the name of the failure, not a carrier."@en ;
+    rdfs:label "second-declaration refinement Event-B coverage"@en .
+
+xqup:EventB-decl-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-2-1-revalidation-declaration" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xqup:RevalidationDeclaration ;
+    ebcov:rodinComponent "SecondDeclaration_error.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xqup#RevalidationDeclaration; class: Transition; claim: phase=rejected exactly when secondError=TRUE. phase is retained, so the equality is a gluing invariant."@en ;
+    rdfs:label "second-declaration gluing invariant"@en .
+
+xqup:EventB-decl-error a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-2-1-revalidation-declaration" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xqup:UpdateViolation ;
+    ebcov:rodinComponent "SecondDeclaration_error.bum" ;
+    ebcov:rodinElement "secondError" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xqup#UpdateViolation; class: Transition; claim: the flag is the violation brought about by a second declaration. The violation stays a situation. The flag is not a second error-code class."@en ;
+    rdfs:label "second-declaration flag Event-B coverage"@en .
