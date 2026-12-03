@@ -1,0 +1,28 @@
+machine ApplySnapshot /* Abstract machine for the snapshot law. apply is xqup:ApplyUpdates. Clause 2.1 and clause 3.2.2. Apply is enabled only while the snapshot is open, and the invocation ends that snapshot. Node-state changes stay out of this machine. */
+
+sees XqupApply
+
+variables
+  phase /* Current snapshot phase. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ open
+  end
+
+  event apply /* xqup:ApplyUpdates. Enabled from open. Ends the snapshot. The mode parameter is one of the three revalidation individuals. */
+  any s pul mode
+  where
+  @grd_phase phase=open
+  @grd_s s∈Snapshot
+  @grd_pul pul∈PendingUpdateList
+  @grd_mode mode∈RevalidationMode
+  then
+  @act_phase phase ≔ ended
+  end
+
+end

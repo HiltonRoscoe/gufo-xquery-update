@@ -1,0 +1,36 @@
+machine UpdateExecution_included /* Superposition refinement. phase is retained. includedApply is new. run refines run. The gluing invariant is phase = included exactly when includedApply is TRUE. */
+
+refines UpdateExecution
+
+sees XqupRun
+
+variables
+  phase /* Retained from UpdateExecution. */
+  includedApply /* Machine view that the run has included apply. Not a new OWL class. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_included includedApply∈BOOL
+  @glue phase=included⇔includedApply=TRUE /* Gluing invariant. Apply has been included exactly when the flag is set. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ idle
+  @init_included includedApply ≔ FALSE
+  end
+
+  event run /* Same guards as the abstract run. Sets the flag as apply is included. */
+  refines run
+  any m p pul
+  where
+  @grd_phase phase=idle
+  @grd_m m∈UpdateModule
+  @grd_p p∈UpdateProcessor
+  @grd_pul pul∈PendingUpdateList
+  then
+  @act_phase phase ≔ included
+  @act_included includedApply ≔ TRUE
+  end
+
+end
