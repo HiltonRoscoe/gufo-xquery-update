@@ -1,0 +1,94 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix xqup: <https://hiltonroscoe.com/ns/gufo/xqup#> .
+
+# Update-run law of XQuery Update Facility 1.0. Not part of the reasoned ontology.
+
+<https://hiltonroscoe.com/ns/gufo/xqup#run-eventb> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "XQuery Update Facility update-run Event-B coverage"@en ;
+    rdfs:comment "Sentences of eventb/update-run/. The development does not import the language module."@en .
+
+xqup:EventB-run-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "dt-vacuous-expression" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "XqupRun.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xqup#UpdateRun; carrier: none; class: Transition; claim: idle before a yielded list is included, included after. Phase is machine state. It is not a gUFO class."@en ;
+    rdfs:label "run phase Event-B coverage"@en .
+
+xqup:EventB-run-module a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "dt-vacuous-expression" ;
+    ebcov:status "context" ;
+    ebcov:subject xqup:UpdateModule ;
+    ebcov:rodinComponent "XqupRun.buc" ;
+    ebcov:rodinElement "UpdateModule" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xqup#UpdateRun; carrier: https://hiltonroscoe.com/ns/gufo/xqup#UpdateModule; class: Transition; claim: the module text the run executes. The text stays a different individual from the run."@en ;
+    rdfs:label "update-module carrier Event-B coverage"@en .
+
+xqup:EventB-run-processor a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "dt-vacuous-expression" ;
+    ebcov:status "context" ;
+    ebcov:subject xqup:UpdateProcessor ;
+    ebcov:rodinComponent "XqupRun.buc" ;
+    ebcov:rodinElement "UpdateProcessor" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xqup#UpdateRun; carrier: https://hiltonroscoe.com/ns/gufo/xqup#UpdateProcessor; class: Transition; claim: the processor that performs the run. The processor stays distinct from the run and from the module."@en ;
+    rdfs:label "update-processor carrier Event-B coverage"@en .
+
+xqup:EventB-run-list a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "dt-vacuous-expression" ;
+    ebcov:status "context" ;
+    ebcov:subject xqup:PendingUpdateList ;
+    ebcov:rodinComponent "XqupRun.buc" ;
+    ebcov:rodinElement "PendingUpdateList" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xqup#UpdateRun; carrier: https://hiltonroscoe.com/ns/gufo/xqup#PendingUpdateList; class: Transition; claim: a yielded pending update list enables the run to include apply. The list is not an XDM sequence."@en ;
+    rdfs:label "run list carrier Event-B coverage"@en .
+
+xqup:EventB-run a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "dt-vacuous-expression" ;
+    ebcov:status "machine" ;
+    ebcov:subject xqup:PendingUpdateList ;
+    ebcov:rodinComponent "UpdateExecution.bum" ;
+    ebcov:rodinElement "run" ;
+    ebcov:guard "phase=idle" ;
+    ebcov:guard "m∈UpdateModule" ;
+    ebcov:guard "p∈UpdateProcessor" ;
+    ebcov:guard "pul∈PendingUpdateList" ;
+    ebcov:action "phase ≔ included" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xqup#UpdateRun; carrier: https://hiltonroscoe.com/ns/gufo/xqup#PendingUpdateList; class: Transition; claim: phase=idle and a pending update list before; phase=included after. Clause 2.1 invokes apply when the outermost expression returns a pending update list. The run, the module, and the processor stay distinct. A result whose value is a data-model instance is another sentence."@en ;
+    rdfs:label "update-run event Event-B coverage"@en .
+
+xqup:EventB-run-included a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "dt-vacuous-expression" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xqup:PendingUpdateList ;
+    ebcov:rodinComponent "UpdateExecution_included.bum" ;
+    ebcov:rodinElement "run" ;
+    ebcov:refines "run" ;
+    ebcov:guard "phase=idle" ;
+    ebcov:guard "m∈UpdateModule" ;
+    ebcov:guard "p∈UpdateProcessor" ;
+    ebcov:guard "pul∈PendingUpdateList" ;
+    ebcov:action "phase ≔ included" ;
+    ebcov:action "includedApply ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xqup#UpdateRun; carrier: https://hiltonroscoe.com/ns/gufo/xqup#PendingUpdateList; class: Transition; claim: phase=idle and a pending update list before; phase=included and includedApply=TRUE after. The concrete event refines run and adds the flag."@en ;
+    rdfs:label "update-run refinement Event-B coverage"@en .
+
+xqup:EventB-run-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "dt-vacuous-expression" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xqup:PendingUpdateList ;
+    ebcov:rodinComponent "UpdateExecution_included.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xqup#UpdateRun; carrier: https://hiltonroscoe.com/ns/gufo/xqup#PendingUpdateList; class: Transition; claim: phase=included exactly when includedApply=TRUE. phase is retained, so the equality is a gluing invariant."@en ;
+    rdfs:label "update-run gluing invariant"@en .
+
+xqup:EventB-run-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "dt-vacuous-expression" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "UpdateExecution_included.bum" ;
+    ebcov:rodinElement "includedApply" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xqup#UpdateRun; carrier: none; class: Transition; claim: the flag records that the run has included apply. It is machine state. It is not xqup:ApplyUpdates and not a second run class."@en ;
+    rdfs:label "update-run flag Event-B coverage"@en .

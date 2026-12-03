@@ -1,0 +1,16 @@
+context XqupRun /* Shallow carriers for an update run. UpdateModule is xqup:UpdateModule. UpdateProcessor is xqup:UpdateProcessor. PendingUpdateList is xqup:PendingUpdateList. Phase is machine state. The run is not the module and not the processor. The language module does not import this file. */
+
+sets
+  UpdateModule /* Individuals of xqup:UpdateModule. */
+  UpdateProcessor /* Individuals of xqup:UpdateProcessor. */
+  PendingUpdateList /* Individuals of xqup:PendingUpdateList. */
+  Phase /* Idle, or the run has included apply. Not an OWL class. */
+
+constants
+  idle
+  included
+
+axioms
+  @phases partition(Phase,{idle},{included}) /* The run has not yet included apply, or it has. */
+
+end

@@ -1,0 +1,36 @@
+machine ApplySnapshot_done /* Superposition refinement. phase is retained. applied is new. apply refines apply. The gluing invariant is phase = ended exactly when applied is TRUE. */
+
+refines ApplySnapshot
+
+sees XqupApply
+
+variables
+  phase /* Retained from ApplySnapshot. */
+  applied /* Machine view that the invocation has ended the snapshot. Not a new OWL class. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_applied applied∈BOOL
+  @glue phase=ended⇔applied=TRUE /* Gluing invariant. The snapshot has ended exactly when the flag is set. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ open
+  @init_applied applied ≔ FALSE
+  end
+
+  event apply /* Same guards as the abstract apply. Sets the flag as the snapshot ends. */
+  refines apply
+  any s pul mode
+  where
+  @grd_phase phase=open
+  @grd_s s∈Snapshot
+  @grd_pul pul∈PendingUpdateList
+  @grd_mode mode∈RevalidationMode
+  then
+  @act_phase phase ≔ ended
+  @act_applied applied ≔ TRUE
+  end
+
+end

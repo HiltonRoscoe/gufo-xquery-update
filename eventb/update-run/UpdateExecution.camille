@@ -1,0 +1,28 @@
+machine UpdateExecution /* Abstract machine for xqup:UpdateRun. Clause 2.1. The run is enabled from idle when a pending update list has been yielded, and afterwards the run has included apply. A result that is only a data-model instance is not a carrier here. */
+
+sees XqupRun
+
+variables
+  phase /* Current run phase. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ idle
+  end
+
+  event run /* xqup:UpdateRun. The module, the processor, and the yielded list stay distinct parameters. */
+  any m p pul
+  where
+  @grd_phase phase=idle
+  @grd_m m∈UpdateModule
+  @grd_p p∈UpdateProcessor
+  @grd_pul pul∈PendingUpdateList
+  then
+  @act_phase phase ≔ included
+  end
+
+end
