@@ -1,0 +1,14 @@
+context XqupDeclaration /* Shallow carriers for a second revalidation declaration. Declaration is xqup:RevalidationDeclaration. Phase is machine state: one declaration is already present, or a further declaration has been rejected. The declaration is not the revalidation mode. The language module does not import this file. */
+
+sets
+  Declaration /* Individuals of xqup:RevalidationDeclaration. */
+  Phase /* One declaration present, or a second declaration rejected. Not an OWL class. */
+
+constants
+  single
+  rejected
+
+axioms
+  @phases partition(Phase,{single},{rejected}) /* A single declaration is distinct from the rejected second declaration. */
+
+end

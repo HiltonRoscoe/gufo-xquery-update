@@ -1,0 +1,374 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix xqup: <https://hiltonroscoe.com/ns/gufo/xqup#> .
+
+# Sentences of XQuery Update Facility 1.0 that are not events of the three developments.
+# Not part of the reasoned ontology. Does not import the language module.
+
+<https://hiltonroscoe.com/ns/gufo/xqup#obligations-eventb> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "XQuery Update Facility Event-B obligations"@en ;
+    rdfs:comment "Recorded and left-in-owl sentences. The machines are the other registries."@en .
+
+xqup:EventB-pub-recommendation a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "xquery-update-facility-1-0" ;
+    ebcov:clauseNumber "w3c-recommendation-17-march-2011" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xqup:UpdateFacilityRecommendation ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xqup#UpdateFacilityRecommendation; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/markup#Recommendation. The recommendation of 17 March 2011 is a publication. It is present together with the language it states, and it has no before-state."@en ;
+    rdfs:label "pub-recommendation Event-B coverage"@en .
+
+xqup:EventB-pub-language a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "xquery-update-facility-1-0" ;
+    ebcov:clauseNumber "abstract" ;
+    ebcov:clauseNumber "1-introduction" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xqup:UpdateFacilityLanguage ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xqup#UpdateFacilityLanguage; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/markup#FormalLanguage. The abstract names the language. The language is not a run and not a snapshot."@en ;
+    rdfs:label "pub-language Event-B coverage"@en .
+
+xqup:EventB-categories a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "dt-conflict" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xqup:Expression ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xqup#Expression; class: Classification; claim: disjoint https://hiltonroscoe.com/ns/gufo/xqup#UpdatingExpression https://hiltonroscoe.com/ns/gufo/xqup#SimpleExpression. Clause 2 and the introduction classify expressions as updating, simple, vacuous, or basic. Those links have no before and no after. A vacuous expression is simple and not updating."@en ;
+    rdfs:label "categories Event-B coverage"@en .
+
+xqup:EventB-namespace-binding a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1-1-terminology" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xqup:ImpliedNamespaceBinding ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xqup#ImpliedNamespaceBinding; class: Classification; claim: subclass http://purl.org/nemo/gufo#AbstractIndividual. Clause 1.1 defines an implied namespace binding as an association that is present with the inserted name. It is not a phase."@en ;
+    rdfs:label "namespace-binding Event-B coverage"@en .
+
+xqup:EventB-namespace-conflict a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1-1-terminology" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xqup:NamespaceBindingConflict ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xqup#NamespaceBindingConflict; class: Classification; claim: subclass http://purl.org/nemo/gufo#Situation. Clause 1.1 defines a conflict as the situation in which two implied bindings assign different URIs to one prefix. The situation is not an event. Raising that conflict from node primitives is a separate sentence."@en ;
+    rdfs:label "namespace-conflict Event-B coverage"@en .
+
+xqup:EventB-xdm-result a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "dt-vacuous-expression" ;
+    ebcov:clauseNumber "2-2-3-function-declaration" ;
+    ebcov:clauseNumber "doc-xquery-ExprSingle" ;
+    ebcov:clauseNumber "doc-xquery-TargetExpr" ;
+    ebcov:clauseNumber "noid_d4e1449.doc-xquery-_no-id" ;
+    ebcov:clauseNumber "2-4-3-2-replacing-the-value-of-a-node" ;
+    ebcov:clauseNumber "2-4-4-rename" ;
+    ebcov:clauseNumber "doc-xquery-NewNameExpr" ;
+    ebcov:clauseNumber "2-5-6-function-call" ;
+    ebcov:clauseNumber "2-6-1-fn-put" ;
+    ebcov:clauseNumber "3-1-update-primitives" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xdm#. Clause 2.1 says an expression result consists of a data-model instance and a pending update list. The instance is an XDM class. This closure imports gUFO and markup only, and https://hiltonroscoe.com/ns/gufo/xdm# is not imported because it models XDM 3.1 rather than the cited Second Edition of 14 December 2010. Clause 2.2.3 says an external updating function must not return a non-empty data-model instance, and a non-updating external function must not return a non-empty pending update list. The data-model instance is not in this closure, and the non-updating function is a host declaration of the unimported XQuery edition. Clause 2.4.1 evaluates a source and a target and records an insert primitive. The target and the inserted nodes are XDM classes this closure does not import. XUTY0004, XUTY0005, XUTY0006, XUDY0027, and XUDY0029 name those node failures and are not a second passage. Clause 2.4.2 selects target nodes and records a delete primitive. The nodes are an XDM class this closure does not import. XUTY0007 names a node-test failure and is not a second passage. Clause 2.4.3.1 replaces a target node with a sequence of nodes. Both are XDM classes this closure does not import. Clause 2.4.3.2 replaces the value of a target node. The node and the value are XDM classes this closure does not import. XUTY0008 and XUDY0023 name node failures and are not a second passage. Clause 2.4.4 gives a target node a new name. The node is an XDM class this closure does not import. XUTY0012 names a node-kind failure and is not a second passage. Clause 2.4.5 copies a source node, applies the modify list to those copies, and returns a data-model result. The copied nodes and the result are XDM classes this closure does not import. XUTY0013 and XUDY0014 name node failures and are not a second passage. XUST0001 and XUST0002 name the simple-source, simple-return, and updating-modify constraints, which stay with the expression classes. Clause 2.5.6 returns the pending update list of the called function and an empty data-model instance. That instance is an XDM class this closure does not import. Clause 2.6.1 returns an empty data-model instance and a pending list that holds upd:put of a node. The node and the empty instance are XDM classes this closure does not import. FOUP0001 and FOUP0002 name value failures of the node kind and the URI and are not a second passage. Clause 3.1 represents a primitive's node operands by node identity while the primitive is pending. Node identity is an XDM class this closure does not import."@en ;
+    rdfs:label "xdm-result Event-B coverage"@en .
+
+xqup:EventB-xdm-exclusive a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "dt-vacuous-expression" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xqup#PendingUpdateList; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xdm#. Clause 2.1 says no expression returns both a non-empty data-model instance and a non-empty pending update list. The exclusion names the XDM instance, which this closure does not import."@en ;
+    rdfs:label "xdm-exclusive Event-B coverage"@en .
+
+xqup:EventB-xdm-fixed a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "dt-vacuous-expression" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xqup#ApplyUpdates; carrier: https://hiltonroscoe.com/ns/gufo/xqup#Snapshot; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xdm#. Clause 2.1 evaluates expressions against a fixed data-model instance while updates stay pending. The fixed instance is an XDM class outside this closure. The pending phase itself is the apply machine."@en ;
+    rdfs:label "xdm-fixed Event-B coverage"@en .
+
+xqup:EventB-store-beyond a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "dt-vacuous-expression" ;
+    ebcov:clauseNumber "3-2-2-upd-applyupdates" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xqup#ApplyUpdates; carrier: none; class: Undetermined; claim: unresolved. Clause 2.1 and clause 3.2.2 leave propagation of an update into a persistent store beyond this recommendation, so that after-state is not chosen. Clause 3.2.2 says the node identity of a text node merged from adjacent text is implementation-dependent. No single identity is chosen."@en ;
+    rdfs:label "store-beyond Event-B coverage"@en .
+
+xqup:EventB-prolog-heading a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "dt-snapshot" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "event: none; carrier: none; class: Classification; claim: cardinality no declaration of its own. The prolog heading in clause 2.2 states no transition of its own. The declaration clauses carry their own sentences."@en ;
+    rdfs:label "prolog-heading Event-B coverage"@en .
+
+xqup:EventB-mode-unresolved a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-2-1-revalidation-declaration" ;
+    ebcov:clauseNumber "dt-updating-function" ;
+    ebcov:clauseNumber "prod-xquery-CommentContents" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xqup:RevalidationMode ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xqup#RevalidationMode; class: Undetermined; claim: unresolved. Clause 2.2.1 and clause 2.3 leave the supported revalidation modes, and the implementation default that a declaration overrides, implementation-defined. A declaration therefore has no single after-state: the named mode, or XUST0026 when that mode is unsupported. The three individuals themselves stay the enumeration copied for the apply guard."@en ;
+    rdfs:label "mode-unresolved Event-B coverage"@en .
+
+xqup:EventB-var-simple a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "dt-revalidation-decl" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xqup:SimpleVariableInitializer ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xqup#SimpleVariableInitializer; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/markup#Constraint. Clause 2.2.2 requires the initializing expression to be simple. That constraint has no before and no after. XUST0001 names the failure; the code names a value computation."@en ;
+    rdfs:label "var-simple Event-B coverage"@en .
+
+xqup:EventB-fn-decl a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-2-3-function-declaration" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xqup:UpdatingFunctionDeclaration ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xqup#UpdatingFunctionDeclaration; class: Classification; claim: cardinality zero return type. Clause 2.2.3 says an updating function declares no return type and, unless external, its body is updating or vacuous. Those links are part of the declaration. XUST0028 and XUST0002 name the failures."@en ;
+    rdfs:label "fn-decl Event-B coverage"@en .
+
+xqup:EventB-fn-external-means a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-2-3-function-declaration" ;
+    ebcov:clauseNumber "prod-xquery-CommentContents" ;
+    ebcov:clauseNumber "2-6-1-fn-put" ;
+    ebcov:clauseNumber "3-1-12-upd-put" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xqup:ImplementationDefinedItem ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xqup#ImplementationDefinedItem; class: Undetermined; claim: unresolved. Clause 2.2.3 says the means by which an external function returns an instance or a pending update list is implementation-defined. That is the external-function item. No single after-state is chosen. Clause 2.6.1 and the put primitive leave the external storage effect implementation-defined. No single after-state is chosen for what a later query can read."@en ;
+    rdfs:label "fn-external-means Event-B coverage"@en .
+
+xqup:EventB-expr-kinds a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "dt-revalidation-mode" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xqup:BasicUpdatingExpression ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xqup#BasicUpdatingExpression; class: Classification; claim: disjoint https://hiltonroscoe.com/ns/gufo/xqup#InsertExpression https://hiltonroscoe.com/ns/gufo/xqup#DeleteExpression https://hiltonroscoe.com/ns/gufo/xqup#ReplaceExpression https://hiltonroscoe.com/ns/gufo/xqup#RenameExpression https://hiltonroscoe.com/ns/gufo/xqup#UpdatingFunctionCall. Clause 2.4 introduces the five expression kinds. Insert, delete, replace, rename, and an updating call are disjoint basic updating expressions. A transform is simple. Those links have no before and no after."@en ;
+    rdfs:label "expr-kinds Event-B coverage"@en .
+
+xqup:EventB-insert-class a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "doc-xquery-ExprSingle" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xqup:InsertExpression ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xqup#InsertExpression; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/xqup#BasicUpdatingExpression. Clause 2.4.1 classifies an insert expression as a basic updating expression. The classification does not apply the insert."@en ;
+    rdfs:label "insert-class Event-B coverage"@en .
+
+xqup:EventB-delete-class a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "doc-xquery-TargetExpr" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xqup:DeleteExpression ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xqup#DeleteExpression; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/xqup#BasicUpdatingExpression. Clause 2.4.2 classifies a delete expression as a basic updating expression."@en ;
+    rdfs:label "delete-class Event-B coverage"@en .
+
+xqup:EventB-replace-class a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "noid_d4e1339.doc-xquery-_no-id" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xqup:ReplaceExpression ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xqup#ReplaceExpression; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/xqup#BasicUpdatingExpression. Clause 2.4.3 classifies replace as a basic updating expression with two disjoint forms."@en ;
+    rdfs:label "replace-class Event-B coverage"@en .
+
+xqup:EventB-replace-node-class a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "noid_d4e1449.doc-xquery-_no-id" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xqup:ReplaceNodeExpression ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xqup#ReplaceNodeExpression; class: Classification; claim: disjoint https://hiltonroscoe.com/ns/gufo/xqup#ReplaceValueExpression. Clause 2.4.3.1 classifies replace-node as distinct from replace-value."@en ;
+    rdfs:label "replace-node-class Event-B coverage"@en .
+
+xqup:EventB-replace-value-class a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-4-3-2-replacing-the-value-of-a-node" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xqup:ReplaceValueExpression ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xqup#ReplaceValueExpression; class: Classification; claim: disjoint https://hiltonroscoe.com/ns/gufo/xqup#ReplaceNodeExpression. Clause 2.4.3.2 classifies replace-value as leaving node identity in place. The identity itself is not redeclared here."@en ;
+    rdfs:label "replace-value-class Event-B coverage"@en .
+
+xqup:EventB-rename-class a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-4-4-rename" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xqup:RenameExpression ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xqup#RenameExpression; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/xqup#BasicUpdatingExpression. Clause 2.4.4 classifies a rename expression as a basic updating expression. The new name is not a second QName class."@en ;
+    rdfs:label "rename-class Event-B coverage"@en .
+
+xqup:EventB-transform-class a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "doc-xquery-NewNameExpr" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xqup:TransformExpression ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xqup#TransformExpression; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/xqup#SimpleExpression. Clause 2.4.5 classifies a transform as a simple expression even when its modify clause is updating. The modify link stays functional in the module."@en ;
+    rdfs:label "transform-class Event-B coverage"@en .
+
+xqup:EventB-compat-class a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "doc-xquery-TransformExpr" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xqup:CompatibilityConstraint ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xqup#CompatibilityConstraint; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/markup#Constraint. The compatibility constraint, for a modify clause and an updating function body, is true of those individuals with no before and no after. Positions that are host expressions are a separate sentence."@en ;
+    rdfs:label "compat-class Event-B coverage"@en .
+
+xqup:EventB-compat-nodes a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "doc-xquery-TransformExpr" ;
+    ebcov:clauseNumber "3-2-2-upd-applyupdates" ;
+    ebcov:clauseNumber "3-2-1-upd-mergeupdates" ;
+    ebcov:clauseNumber "3-1-1-upd-insertbefore" ;
+    ebcov:clauseNumber "3-1-2-upd-insertafter" ;
+    ebcov:clauseNumber "3-1-3-upd-insertinto" ;
+    ebcov:clauseNumber "3-1-4-upd-insertintoasfirst" ;
+    ebcov:clauseNumber "3-1-5-upd-insertintoaslast" ;
+    ebcov:clauseNumber "3-1-6-upd-insertattributes" ;
+    ebcov:clauseNumber "3-1-7-upd-delete" ;
+    ebcov:clauseNumber "3-1-8-upd-replacenode" ;
+    ebcov:clauseNumber "3-1-9-upd-replacevalue" ;
+    ebcov:clauseNumber "3-1-10-upd-replaceelementcontent" ;
+    ebcov:clauseNumber "3-1-11-upd-rename" ;
+    ebcov:clauseNumber "3-1-12-upd-put" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xqup#ApplyUpdates; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xdm#. Clause 2.4.6 and clause 3.2.2 raise a dynamic error when two primitives share a target node or create conflicting namespace bindings on one element, and clause 3.2.2 does the same for two put primitives with one URI. The target node is an XDM class this closure does not import. XUDY0015, XUDY0016, XUDY0017, XUDY0024, and XUDY0031 name those failures and are not a second passage. The primitive inserts nodes as preceding siblings. That effect is a change to an XDM node, and this closure does not import the node class. The primitive stays pending until apply; that timing is the apply machine. The primitive inserts nodes as following siblings. That effect is a change to an XDM node, and this closure does not import the node class. The primitive stays pending until apply; that timing is the apply machine. The primitive inserts nodes as children without fixing them first or last. That effect is a change to an XDM node, and this closure does not import the node class. The primitive stays pending until apply; that timing is the apply machine. The primitive inserts nodes as the first children. That effect is a change to an XDM node, and this closure does not import the node class. The primitive stays pending until apply; that timing is the apply machine. The primitive inserts nodes as the last children. That effect is a change to an XDM node, and this closure does not import the node class. The primitive stays pending until apply; that timing is the apply machine. The primitive inserts attribute nodes on an element. That effect is a change to an XDM node, and this closure does not import the node class. The primitive stays pending until apply; that timing is the apply machine. The primitive deletes target nodes. That effect is a change to an XDM node, and this closure does not import the node class. The primitive stays pending until apply; that timing is the apply machine. The primitive replaces a target node with other nodes. That effect is a change to an XDM node, and this closure does not import the node class. The primitive stays pending until apply; that timing is the apply machine. The primitive replaces the string value of a target node. That effect is a change to an XDM node, and this closure does not import the node class. The primitive stays pending until apply; that timing is the apply machine. The primitive replaces the children of an element. That effect is a change to an XDM node, and this closure does not import the node class. The primitive stays pending until apply; that timing is the apply machine. The primitive changes the name of a target node. That effect is a change to an XDM node, and this closure does not import the node class. The primitive stays pending until apply; that timing is the apply machine. The primitive records a node and a URI for later storage. That effect is a change to an XDM node, and this closure does not import the node class. The primitive stays pending until apply; that timing is the apply machine. Clause 3.2.2 applies non-put primitives in a fixed order of groups, then merges adjacent text, deletes empty text, checks data-model constraints, propagates namespaces, revalidates, and applies put. Each group replaces node state. The non-normative precedence note restates that order. The node state is an XDM class this closure does not import. Clause 3.2.2 raises XUDY0021 when an XDM constraint still fails after the non-put primitives. The constraint is a property of the unimported data-model instance. The code names that failure and is not a second passage. Clause 3.2.2 says a normal end leaves the data-model instance reflecting every primitive, and an error leaves it reflecting none. Both after-states are the XDM instance this closure does not import."@en ;
+    rdfs:label "compat-nodes Event-B coverage"@en .
+
+xqup:EventB-call-class a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-5-6-function-call" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xqup:UpdatingFunctionCall ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xqup#UpdatingFunctionCall; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/xqup#BasicUpdatingExpression. Clause 2.5.6 classifies a call to an updating function as a basic updating expression. The host function-call expression is not redeclared."@en ;
+    rdfs:label "call-class Event-B coverage"@en .
+
+xqup:EventB-put-class a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-6-extensions-to-built-in-function-library" ;
+    ebcov:clauseNumber "2-6-1-fn-put" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xqup:PutCall ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xqup#PutCall; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/xqup#UpdatingFunctionCall. Clause 2.6 classifies fn:put as an updating function defined by this recommendation. Other Functions and Operators functions are not declared here."@en ;
+    rdfs:label "put-class Event-B coverage"@en .
+
+xqup:EventB-ops-split a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3-update-operations" ;
+    ebcov:clauseNumber "3-2-update-routines" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xqup:UpdateRoutine ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xqup#UpdateRoutine; class: Classification; claim: disjoint https://hiltonroscoe.com/ns/gufo/xqup#UpdatePrimitive. Clause 3 and clause 3.2 distinguish primitives, which can appear on a pending list, from routines, which do not. That distinction has no before and no after."@en ;
+    rdfs:label "ops-split Event-B coverage"@en .
+
+xqup:EventB-prim-kinds a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3-1-update-primitives" ;
+    ebcov:clauseNumber "3-1-1-upd-insertbefore" ;
+    ebcov:clauseNumber "3-1-2-upd-insertafter" ;
+    ebcov:clauseNumber "3-1-3-upd-insertinto" ;
+    ebcov:clauseNumber "3-1-4-upd-insertintoasfirst" ;
+    ebcov:clauseNumber "3-1-5-upd-insertintoaslast" ;
+    ebcov:clauseNumber "3-1-6-upd-insertattributes" ;
+    ebcov:clauseNumber "3-1-7-upd-delete" ;
+    ebcov:clauseNumber "3-1-8-upd-replacenode" ;
+    ebcov:clauseNumber "3-1-9-upd-replacevalue" ;
+    ebcov:clauseNumber "3-1-10-upd-replaceelementcontent" ;
+    ebcov:clauseNumber "3-1-11-upd-rename" ;
+    ebcov:clauseNumber "3-1-12-upd-put" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xqup:UpdatePrimitive ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xqup#UpdatePrimitive; class: Classification; claim: disjoint https://hiltonroscoe.com/ns/gufo/xqup#InsertBefore https://hiltonroscoe.com/ns/gufo/xqup#InsertAfter https://hiltonroscoe.com/ns/gufo/xqup#InsertInto https://hiltonroscoe.com/ns/gufo/xqup#InsertIntoAsFirst https://hiltonroscoe.com/ns/gufo/xqup#InsertIntoAsLast https://hiltonroscoe.com/ns/gufo/xqup#InsertAttributes https://hiltonroscoe.com/ns/gufo/xqup#DeleteNodes https://hiltonroscoe.com/ns/gufo/xqup#ReplaceNodePrimitive https://hiltonroscoe.com/ns/gufo/xqup#ReplaceValuePrimitive https://hiltonroscoe.com/ns/gufo/xqup#ReplaceElementContent https://hiltonroscoe.com/ns/gufo/xqup#RenamePrimitive https://hiltonroscoe.com/ns/gufo/xqup#PutPrimitive. Clause 3.1 and its twelve subsections classify each primitive kind as a disjoint subclass of update primitive. The kinds are present together on the list. They are not phases."@en ;
+    rdfs:label "prim-kinds Event-B coverage"@en .
+
+xqup:EventB-merge-class a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3-2-1-upd-mergeupdates" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xqup:MergeUpdates ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xqup#MergeUpdates; carrier: https://hiltonroscoe.com/ns/gufo/xqup#MergeUpdates; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/xqup#UpdateRoutine. Clause 3.2.1 classifies merge-updates as a routine. The routine is not a primitive and not the apply event."@en ;
+    rdfs:label "merge-class Event-B coverage"@en .
+
+xqup:EventB-merge-union a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3-2-1-upd-mergeupdates" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xqup#MergeUpdates; carrier: https://hiltonroscoe.com/ns/gufo/xqup#PendingUpdateList; class: Transition; claim: two pending update lists before, one list containing every primitive of both after. Clause 3.2.1 returns one pending update list containing every primitive of both arguments. Stating that after-state needs the union of the two primitive sets. com.hiltonroscoe.gufo.harness.eventb.EventBText rejects that union, so the sentence is recorded."@en ;
+    rdfs:label "merge-union Event-B coverage"@en .
+
+xqup:EventB-merge-optional a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3-2-1-upd-mergeupdates" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xqup#MergeUpdates; carrier: none; class: Undetermined; claim: unresolved. Clause 3.2.1 says merge may optionally raise a dynamic error when conflicting primitives are detected. The edition does not choose whether that check runs at merge time."@en ;
+    rdfs:label "merge-optional Event-B coverage"@en .
+
+xqup:EventB-keywords a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5-conformance" ;
+    ebcov:clauseNumber "f-glossary-non-normative" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xqup:RequirementKeyword ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xqup#RequirementKeyword; class: Classification; claim: enumeration https://hiltonroscoe.com/ns/gufo/xqup#mustLevel https://hiltonroscoe.com/ns/gufo/xqup#mayLevel https://hiltonroscoe.com/ns/gufo/xqup#shouldLevel. Clause 5 and the glossary use MUST, MAY, and SHOULD as the three requirement keywords. The glossary restates definitions and adds no after-state. The enumeration is closed."@en ;
+    rdfs:label "keywords Event-B coverage"@en .
+
+xqup:EventB-minimal a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5-conformance" ;
+    ebcov:clauseNumber "should" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xqup:MinimalConformance ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xqup#MinimalConformance; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/markup#Constraint. Clause 5.1 is the constraint that a processor implement every feature this recommendation does not mark optional, including minimal conformance to the incorporated XQuery 1.0, and that it state that claim. The constraint is not a run."@en ;
+    rdfs:label "minimal Event-B coverage"@en .
+
+xqup:EventB-static-feature a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5-2-1-update-facility-static-typing-feature" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xqup:StaticTypingFeature ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xqup#StaticTypingFeature; class: Classification; claim: inherence http://purl.org/nemo/gufo#inheresIn. Clause 5.2.1 is an optional mode of one update processor. The mode inheres in the processor. The inference rules are the section 4 sentence, not this inherence."@en ;
+    rdfs:label "static-feature Event-B coverage"@en .
+
+xqup:EventB-xqueryx-constraint a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "upd-static-typing-feature" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xqup:XQueryXConformance ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xqup#XQueryXConformance; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/markup#Constraint. The XQueryX conformance clause is a constraint on a processor that claims the XML syntax. The syntax is not a second language, and the spelling element is not a functional complex."@en ;
+    rdfs:label "xqueryx-constraint Event-B coverage"@en .
+
+xqup:EventB-error-names a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "xquery-update-10-use-cases" ;
+    ebcov:clauseNumber "d-1-new-error-codes" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xqup:UpdateErrorCode ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xqup#UpdateErrorCode; class: Classification; claim: functional https://hiltonroscoe.com/ns/gufo/xqup#signals. Appendix D lists the new error codes. The code names a value computation. A code that disables an in-closure event is a guard on that event's row and is not repeated here. xqup:UpdateViolation stays the situation."@en ;
+    rdfs:label "error-names Event-B coverage"@en .
+
+xqup:EventB-transform-shape a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "doc-xquery-NewNameExpr" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xqup:TransformExpression ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xqup#TransformExpression; class: Shape; claim: order copy modify return. Clause 2.4.5 lists the copy clause, the modify clause, and the return clause as parts of one transform. Those parts are present together. The shape is not a phase. Copying a node and returning a data-model instance are a separate sentence."@en ;
+    rdfs:label "transform-shape Event-B coverage"@en .
+
+xqup:EventB-unaddressed a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "status-of-this-document" ;
+    ebcov:clauseNumber "table-of-contents" ;
+    ebcov:clauseNumber "appendices" ;
+    ebcov:clauseNumber "section" ;
+    ebcov:clauseNumber "section-2" ;
+    ebcov:clauseNumber "section-3" ;
+    ebcov:clauseNumber "section-4" ;
+    ebcov:clauseNumber "section-5" ;
+    ebcov:clauseNumber "section-6" ;
+    ebcov:clauseNumber "section-7" ;
+    ebcov:clauseNumber "section-8" ;
+    ebcov:clauseNumber "2-5-extensions-to-existing-expressions" ;
+    ebcov:clauseNumber "2-5-1-flwor-expression" ;
+    ebcov:clauseNumber "2-5-2-typeswitch-expression" ;
+    ebcov:clauseNumber "2-5-3-conditional-expression" ;
+    ebcov:clauseNumber "2-5-4-comma-expression" ;
+    ebcov:clauseNumber "2-5-5-parenthesized-expression" ;
+    ebcov:clauseNumber "2-5-7-other-expressions" ;
+    ebcov:clauseNumber "3-2-3-upd-revalidate" ;
+    ebcov:clauseNumber "3-2-4-upd-removetype" ;
+    ebcov:clauseNumber "dt-mark" ;
+    ebcov:clauseNumber "3-2-6-upd-propagatenamespace" ;
+    ebcov:clauseNumber "4-static-typing-feature" ;
+    ebcov:clauseNumber "4-1-overview-and-notations" ;
+    ebcov:clauseNumber "jd_has_type" ;
+    ebcov:clauseNumber "4-3-core-grammar" ;
+    ebcov:clauseNumber "section-9" ;
+    ebcov:clauseNumber "prod-core-VarName" ;
+    ebcov:clauseNumber "4-5-xquery-update-facility-1-0-expressions" ;
+    ebcov:clauseNumber "4-5-1-insert" ;
+    ebcov:clauseNumber "4-5-2-delete" ;
+    ebcov:clauseNumber "4-5-3-replace" ;
+    ebcov:clauseNumber "4-5-4-rename" ;
+    ebcov:clauseNumber "4-5-5-transform" ;
+    ebcov:clauseNumber "4-5-6-examples" ;
+    ebcov:clauseNumber "5-2-optional-features" ;
+    ebcov:clauseNumber "a-ebnf-for-xquery-1-0-grammar-with-update-extensions" ;
+    ebcov:clauseNumber "section-10" ;
+    ebcov:clauseNumber "prod-xquery-TransformExpr" ;
+    ebcov:clauseNumber "section-11" ;
+    ebcov:clauseNumber "prod-xquery-Char" ;
+    ebcov:clauseNumber "c-references" ;
+    ebcov:clauseNumber "c-1-normative-references" ;
+    ebcov:clauseNumber "RFC2119" ;
+    ebcov:clauseNumber "ERRFOUP0002" ;
+    ebcov:clauseNumber "ERRXQDY0074" ;
+    ebcov:clauseNumber "e-1-schema" ;
+    ebcov:clauseNumber "e-2-stylesheet" ;
+    ebcov:clauseNumber "e-3-example" ;
+    ebcov:clauseNumber "e-3-1-xquery-representation" ;
+    ebcov:clauseNumber "e-3-2-xqueryx-representation" ;
+    ebcov:clauseNumber "e-3-3-transformed-xquery-representation" ;
+    ebcov:clauseNumber "GLdt-vacuous-expression" ;
+    ebcov:clauseNumber "h-revision-log-non-normative" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. The leaf addresses no term, and no class declared in https://hiltonroscoe.com/ns/gufo/xqup# or in https://hiltonroscoe.com/ns/gufo/xqup#language carries the clause number, so the closure document is not chosen. The procedure stops before a carrier is taken from either document. The status section, the contents list, the appendices heading, and the revision log name no event and no after-state. Empty grammar headings and the character production only order symbols, and the shape is not a phase. Appendix A repeats host productions of XQuery 1.0 Second Edition together with the update terminals. The host classes are not declared in either document, and that symbol order is not a phase. Clauses 2.5, 2.5.1, 2.5.2, 2.5.3, 2.5.4, 2.5.5, and 2.5.7 extend host expressions of that XQuery edition. An updating FLWOR, typeswitch, conditional, comma expression, or parenthesized expression merges pending update lists, and the remaining host positions refuse an updating expression. Those expression classes are not declared here, and https://hiltonroscoe.com/ns/gufo/xquery# models XQuery 3.1 rather than the cited Second Edition of 14 December 2010. Clause 5.2 permits optional features of that incorporated XQuery edition. Appendix D.2 amends error codes of that edition, and those codes are not individuals of xqup:UpdateErrorCode. Clause 3.2.3 rewrites type annotations and may insert validation nodes. Clause 3.2.4 removes type information from a node and its ancestors. Clause 3.2.5 sets an element or attribute to untyped. Clause 3.2.6 copies a namespace binding onto descendant elements. Each after-state is a node of XDM Second Edition, 14 December 2010, and https://hiltonroscoe.com/ns/gufo/xdm# models XDM 3.1. Section 4, including the core grammar, the prolog judgment, and the six expression examples, is normalization and static typing of the formal semantics of 14 December 2010. https://hiltonroscoe.com/ns/gufo/xqsem# is not imported, because its owner axioms are false of an updating body. The reference sections and the RFC 2119 citation name other documents and add no before-state. Appendix E publishes a schema, a stylesheet, and one example written three ways. Those parts co-exist, and the shape is not a phase. This module does not state an XML Schema content model or an XSLT transform. The non-normative precedence note restates the order in which apply changes nodes. That order is the apply sentence whose node state lies outside this closure."@en ;
+    rdfs:label "unaddressed Event-B coverage"@en .
+

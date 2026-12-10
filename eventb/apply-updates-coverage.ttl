@@ -1,0 +1,100 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix xqup: <https://hiltonroscoe.com/ns/gufo/xqup#> .
+
+# Snapshot law of XQuery Update Facility 1.0. Not part of the reasoned ontology.
+# The language module does not import this document or the vocabulary.
+
+<https://hiltonroscoe.com/ns/gufo/xqup#apply-eventb> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "XQuery Update Facility apply-updates Event-B coverage"@en ;
+    rdfs:comment "Sentences of eventb/apply-updates/. The development does not import the language module."@en .
+
+xqup:EventB-apply-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "dt-vacuous-expression" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "XqupApply.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xqup#ApplyUpdates; carrier: none; class: Transition; claim: open before apply, ended after. Phase is machine state for that pair. It is not a gUFO class and not a second enumeration of an OWL one."@en ;
+    rdfs:label "apply phase Event-B coverage"@en .
+
+xqup:EventB-apply-snapshot a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "dt-vacuous-expression" ;
+    ebcov:status "context" ;
+    ebcov:subject xqup:Snapshot ;
+    ebcov:rodinComponent "XqupApply.buc" ;
+    ebcov:rodinElement "Snapshot" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xqup#ApplyUpdates; carrier: https://hiltonroscoe.com/ns/gufo/xqup#Snapshot; class: Transition; claim: the snapshot individual the invocation ends. The set is that class. The snapshot stays distinct from the apply event."@en ;
+    rdfs:label "snapshot carrier Event-B coverage"@en .
+
+xqup:EventB-apply-list a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3-1-update-primitives" ;
+    ebcov:status "context" ;
+    ebcov:subject xqup:PendingUpdateList ;
+    ebcov:rodinComponent "XqupApply.buc" ;
+    ebcov:rodinElement "PendingUpdateList" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xqup#ApplyUpdates; carrier: https://hiltonroscoe.com/ns/gufo/xqup#PendingUpdateList; class: Transition; claim: primitives stay on the list until apply. The list is the carrier a guard quantifies over. It is not the snapshot and not a primitive."@en ;
+    rdfs:label "pending-list carrier Event-B coverage"@en .
+
+xqup:EventB-apply-mode a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "dt-updating-function" ;
+    ebcov:clauseNumber "2-2-1-revalidation-declaration" ;
+    ebcov:status "context" ;
+    ebcov:subject xqup:RevalidationMode ;
+    ebcov:rodinComponent "XqupApply.buc" ;
+    ebcov:rodinElement "RevalidationMode" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xqup#RevalidationMode; class: Classification; claim: enumeration strictRevalidation laxRevalidation skipRevalidation. The partition copies those three individuals and no other. Which of them an implementation supports stays unresolved on another row."@en ;
+    rdfs:label "revalidation-mode enumeration Event-B coverage"@en .
+
+xqup:EventB-apply a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "dt-vacuous-expression" ;
+    ebcov:clauseNumber "3-2-2-upd-applyupdates" ;
+    ebcov:clauseNumber "3-1-update-primitives" ;
+    ebcov:clauseNumber "2-6-1-fn-put" ;
+    ebcov:status "machine" ;
+    ebcov:subject xqup:Snapshot ;
+    ebcov:rodinComponent "ApplySnapshot.bum" ;
+    ebcov:rodinElement "apply" ;
+    ebcov:guard "phase=open" ;
+    ebcov:guard "s∈Snapshot" ;
+    ebcov:guard "pul∈PendingUpdateList" ;
+    ebcov:guard "mode∈RevalidationMode" ;
+    ebcov:action "phase ≔ ended" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xqup#ApplyUpdates; carrier: https://hiltonroscoe.com/ns/gufo/xqup#Snapshot; class: Transition; claim: phase=open, with a snapshot, a pending update list, and a revalidation mode, before; phase=ended after. Clause 2.1 terminates a snapshot by the invocation. Clause 3.2.2 ends the snapshot. Clause 3.1 holds primitives until that invocation. Clause 2.6.1 keeps fn:put ineffective until the snapshot completes. The mode guard uses the closed enumeration. Node changes, atomicity, and revalidation rewrites are other sentences."@en ;
+    rdfs:label "apply event Event-B coverage"@en .
+
+xqup:EventB-apply-done a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3-2-2-upd-applyupdates" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xqup:Snapshot ;
+    ebcov:rodinComponent "ApplySnapshot_done.bum" ;
+    ebcov:rodinElement "apply" ;
+    ebcov:refines "apply" ;
+    ebcov:guard "phase=open" ;
+    ebcov:guard "s∈Snapshot" ;
+    ebcov:guard "pul∈PendingUpdateList" ;
+    ebcov:guard "mode∈RevalidationMode" ;
+    ebcov:action "phase ≔ ended" ;
+    ebcov:action "applied ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xqup#ApplyUpdates; carrier: https://hiltonroscoe.com/ns/gufo/xqup#Snapshot; class: Transition; claim: phase=open before; phase=ended and applied=TRUE after. The concrete event refines apply and adds the flag. The snapshot individual stays distinct from the event."@en ;
+    rdfs:label "apply refinement Event-B coverage"@en .
+
+xqup:EventB-apply-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "dt-vacuous-expression" ;
+    ebcov:clauseNumber "3-2-2-upd-applyupdates" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xqup:Snapshot ;
+    ebcov:rodinComponent "ApplySnapshot_done.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xqup#ApplyUpdates; carrier: https://hiltonroscoe.com/ns/gufo/xqup#Snapshot; class: Transition; claim: phase=ended exactly when applied=TRUE. phase is retained, so the equality is a gluing invariant."@en ;
+    rdfs:label "apply gluing invariant"@en .
+
+xqup:EventB-apply-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3-2-2-upd-applyupdates" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ApplySnapshot_done.bum" ;
+    ebcov:rodinElement "applied" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xqup#ApplyUpdates; carrier: none; class: Transition; claim: the flag records that the invocation ended the snapshot. It is machine state, not a second snapshot class and not an XDM instance."@en ;
+    rdfs:label "apply flag Event-B coverage"@en .
